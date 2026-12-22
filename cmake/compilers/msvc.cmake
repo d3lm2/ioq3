@@ -1,6 +1,6 @@
 # MSVC compiler specific settings
 
-if(NOT CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+if(NOT CMAKE_C_COMPILER_FRONTEND_VARIANT MATCHES "MSVC")
     return()
 endif()
 
@@ -22,6 +22,12 @@ if(ARCH MATCHES "x86_64")
         PROPERTIES COMPILE_DEFINITIONS "idx64")
 endif()
 
+
+add_compile_options("$<$<COMPILE_LANGUAGE:C>:/Zc:__STDC__>")
+add_compile_options("$<$<COMPILE_LANGUAGE:C>:/Zc:preprocessor>")
+add_compile_options("$<$<COMPILE_LANGUAGE:C>:/std:clatest>")
+add_compile_options("$<$<COMPILE_LANGUAGE:C>:/openmp:experimental>")
+add_compile_options("$<$<COMPILE_LANGUAGE:C>:/Gv>")
 # Baseline warnings
 add_compile_options("$<$<COMPILE_LANGUAGE:C>:/W4>")
 
@@ -46,3 +52,5 @@ add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
 
 # The sockets platform abstraction layer necessarily uses deprecated APIs
 add_compile_definitions(_WINSOCK_DEPRECATED_NO_WARNINGS)
+
+add_compile_options("$<$<COMPILE_LANGUAGE:C>:/Tc>")

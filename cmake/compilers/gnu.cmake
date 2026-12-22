@@ -1,8 +1,10 @@
 # GNU style (GCC/Clang) compiler specific settings
 
-if(NOT CMAKE_C_COMPILER_ID STREQUAL "GNU" AND NOT CMAKE_C_COMPILER_ID MATCHES "^(Apple)?Clang$")
+if(NOT CMAKE_C_COMPILER_FRONTEND_VARIANT MATCHES "GNU")
     return()
 endif()
+
+include(utils/arch)
 
 enable_language(ASM)
 
@@ -25,3 +27,20 @@ add_compile_options(-fno-strict-aliasing)
 # This is necessary to hide all symbols unless explicitly exported
 # via the Q_EXPORT macro
 add_compile_options(-fvisibility=hidden)
+
+if(NOT CMAKE_CROSSCOMPILING)
+	add_compile_options(-march=native)
+	if(ARCH MATCHES "AMD64|x86_64|x64")
+		add_compile_options(-mfpmath=sse)
+	endif()
+endif()
+
+add_compile_options(-Os -ftree-vectorize -ffunction-sections -fdata-sections)
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU")
+	add_compile_options(-fexpensive-optimizations -fopenmp-simd)
+else()
+	add_compile_options(-fopenmp -Wno-gnu-alignof-expression)
+endif()
+
+add_link_options(-Wl,--gc-sections -Wl,--print-gc-sections -Wl,-s)
