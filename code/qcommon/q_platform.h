@@ -89,7 +89,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define OS_STRING "win_mingw64"
 #endif
 
-#define ID_INLINE __inline
+#define ID_INLINE [[msvc::flatten]] [[msvc::force_inline]] __inline
 #define PATH_SEP '\\'
 
 #if defined(__x86_64__) || defined(_M_X64)
@@ -119,7 +119,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define OS_STRING "win_mingw"
 #endif
 
-#define ID_INLINE __inline
+#define ID_INLINE [[msvc::flatten]] [[msvc::forceinline]] __inline
 #define PATH_SEP '\\'
 
 #if defined( _M_IX86 ) || defined( __i386__ )
@@ -141,7 +141,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #if defined(__APPLE__) || defined(__APPLE_CC__)
 
 #define OS_STRING "macosx"
-#define ID_INLINE inline
+#define ID_INLINE __attribute__((always_inline,flatten)) inline
 #define PATH_SEP '/'
 
 #ifdef __ppc__
@@ -181,7 +181,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define OS_STRING "GNU"
 #endif
 
-#define ID_INLINE inline
+#define ID_INLINE __attribute__((always_inline,flatten)) inline
 
 #define PATH_SEP '/'
 
@@ -240,7 +240,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define OS_STRING "netbsd"
 #endif
 
-#define ID_INLINE inline
+#define ID_INLINE __attribute__((always_inline,flatten)) inline
 #define PATH_SEP '/'
 
 #ifdef __i386__
@@ -273,7 +273,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include <sys/byteorder.h>
 
 #define OS_STRING "solaris"
-#define ID_INLINE inline
+#define ID_INLINE __attribute__((always_inline,flatten)) inline
 #define PATH_SEP '/'
 
 #ifdef __i386__
@@ -299,7 +299,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #ifdef __sgi
 
 #define OS_STRING "irix"
-#define ID_INLINE __inline
+#define ID_INLINE __attribute__((always_inline,flatten)) __inline
 #define PATH_SEP '/'
 
 #define ARCH_STRING "mips"
@@ -315,7 +315,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #ifdef __EMSCRIPTEN__
 
 #define OS_STRING "emscripten"
-#define ID_INLINE inline
+#define ID_INLINE __attribute__((always_inline,flatten)) inline
 #define PATH_SEP '/'
 
 #define ARCH_STRING "wasm32"

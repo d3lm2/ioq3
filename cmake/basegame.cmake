@@ -119,7 +119,6 @@ set(UI_BINARY_SOURCES ${SOURCE_DIR}/ui/ui_syscalls.c)
 set(UI_QVM_SOURCES ${SOURCE_DIR}/ui/ui_syscalls.asm)
 
 set(GAME_MODULE_SHARED_SOURCES
-    ${SOURCE_DIR}/qcommon/q_math.c
     ${SOURCE_DIR}/qcommon/q_shared.c
 )
 

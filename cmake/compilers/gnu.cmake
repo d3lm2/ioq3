@@ -16,7 +16,7 @@ set(ASM_SOURCES
 add_compile_options(-Wall -Wimplicit -Wshadow
     -Wstrict-prototypes -Wformat=2  -Wformat-security
     -Wstrict-aliasing=2 -Wmissing-format-attribute
-    -Wdisabled-optimization -Werror-implicit-function-declaration)
+    -Wdisabled-optimization -Werror-implicit-function-declaration -Wno-unused-variable)
 
 add_compile_options(-Wno-format-zero-length -Wno-format-nonliteral)
 
