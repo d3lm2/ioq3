@@ -12,9 +12,9 @@ typedef vec_t vec4_t[4];
 typedef vec_t vec5_t[5];
 typedef vec_t quat_t[4];
 
-typedef vec2_t mat2_t[2];
-typedef vec3_t mat3_t[3];
-typedef vec4_t mat4_t[4];
+typedef vec_t  mat2_t[4];
+typedef vec_t  mat3_t[9];
+typedef vec_t  mat4_t[16];
 
 typedef struct {
 	vec_t	v[2];
