@@ -1465,8 +1465,8 @@ static ID_INLINE void RotatePointAroundVector( vec3_t dst, const vec3_t dir, con
 	zrot[1][0] = -sin( rad );
 	zrot[1][1] = cos( rad );
 
-	MatrixMultiply( m, zrot, tmpmat );
-	MatrixMultiply( tmpmat, im, rot );
+	mat_mul(3, m, zrot, tmpmat );
+	mat_mul(3, tmpmat, im, rot );
 
 	for ( i = 0; i < 3; i++ ) {
 		dst[i] = rot[i][0] * point[0] + rot[i][1] * point[1] + rot[i][2] * point[2];

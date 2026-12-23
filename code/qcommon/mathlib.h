@@ -25,6 +25,14 @@ typedef struct {
 	vec_t	v[5];
 } vec5struct_t;
 
+typedef vec2_t mat2_t[2];
+typedef vec3_t mat3_t[3];
+typedef vec4_t mat4_t[4];
+
+typedef int ivec2_t[2];
+typedef int ivec3_t[3];
+typedef int ivec4_t[4];
+
 typedef	int	fixed4_t;
 typedef	int	fixed8_t;
 typedef	int	fixed16_t;
@@ -48,28 +56,47 @@ typedef	int	fixed16_t;
 #define	SnapVector(v) {v[0]=((int)(v[0]));v[1]=((int)(v[1]));v[2]=((int)(v[2]));}
 #define	Snap4Vector(v) {v[0]=((int)(v[0]));v[1]=((int)(v[1]));v[2]=((int)(v[2]));v[3]=((int)(v[3]));}
 
-#define Matrix2Multiply(in1,in2,out) \
+#define mat_set1(n,s,out) \
 do { \
 _Pragma("omp simd") \
-for(size_t R = 0; R < 2; R++) \
-	for(size_t C = 0; C < 2; C++) \
-		((vec2_t*)out)[R][C] = ((vec2_t*)in1)[R][C] * ((vec2_t*)in2)[C][R]; \
+for(size_t R = 0; R < n; R++) \
+	for(size_t C = 0; C < n; C++) \
+		((vec##n##_t *)out)[R][C] = (vec_t)s; \
 } while(0)
 
-#define MatrixMultiply(in1,in2,out) \
+#define mat_ne(n,out) mat_set1(n,0,out)
+#define mat_id(n,out) mat_set1(n,1,out)
+#define mat_cp(n,in,out) \
 do { \
 _Pragma("omp simd") \
-for(size_t R = 0; R < 3; R++) \
-	for(size_t C = 0; C < 3; C++) \
-		((vec3_t*)out)[R][C] = ((vec3_t*)in1)[R][C] * ((vec3_t*)in2)[C][R]; \
+for(size_t R = 0; R < n; R++) \
+	for(size_t C = 0; C < n; C++) \
+		((vec##n##_t *)out)[R][C] = ((vec##n##_t *)in)[R][C]; \
 } while(0)
 
-#define Matrix4Multiply(in1,in2,out) \
+#define mat_tp(n,in,out) \
 do { \
 _Pragma("omp simd") \
-for(size_t R = 0; R < 4; R++) \
-	for(size_t C = 0; C < 4; C++) \
-		((vec4_t*)out)[R][C] = ((vec4_t*)in1)[R][C] * ((vec4_t*)in2)[C][R]; \
+for(size_t R = 0; R < n; R++) \
+	for(size_t C = 0; C < n; C++) \
+		((vec##n##_t *)out)[R][C] = ((vec##n##_t *)in)[C][R]; \
 } while(0)
 
 
+#define mat_mul(n,in1,in2,out) \
+do { \
+_Pragma("omp simd") \
+for(size_t R = 0; R < n; R++) \
+	for(size_t C = 0; C < n; C++) \
+		((vec##n##_t *)out)[R][C] = ((vec##n##_t *)in1)[R][C] * ((vec##n##_t *)in2)[C][R]; \
+} while(0)
+
+/*
+void Mat4Transform( const mat4_t in1, const vec4_t in2, vec4_t out );
+qboolean Mat4Compare(const mat4_t a, const mat4_t b);
+void Mat4Dump( const mat4_t in );
+void Mat4Translation( vec3_t vec, mat4_t out );
+void Mat4Ortho( float left, float right, float bottom, float top, float znear, float zfar, mat4_t out );
+void Mat4View(vec3_t axes[3], vec3_t origin, mat4_t out);
+void Mat4SimpleInverse( const mat4_t in, mat4_t out);
+*/
