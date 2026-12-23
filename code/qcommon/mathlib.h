@@ -4,6 +4,27 @@
 #include <stddef.h>
 #include <stdbool.h>
 
+#define OffsetByteToFloat(a)    ((float)(a) * 1.0f/127.5f - 1.0f)
+#define FloatToOffsetByte(a)    (byte)((a) * 127.5f + 128.0f)
+#define ByteToFloat(a)          ((float)(a) * 1.0f/255.0f)
+#define FloatToByte(a)          (byte)((a) * 255.0f)
+#ifndef SGN
+#define SGN(x) (((x) >= 0) ? !!(x) : -1)
+#endif
+
+#ifndef MAX
+#define MAX(a,b) ((a) > (b) ? (a) : (b))
+#endif
+
+#ifndef MIN
+#define MIN(a,b) ((a) < (b) ? (a) : (b))
+#endif
+
+#ifndef CLAMP
+#define CLAMP(a,b,c) MIN(MAX((a),(b)),(c))
+#endif
+
+
 /* floating-point types */
 typedef float vec_t;
 typedef vec_t vec2_t[2];
@@ -55,6 +76,32 @@ static ID_INLINE int64_t ivec_dot(size_t n, const ivec_t a[n], const ivec_t b[n]
 	for(size_t i = 0; i < n; i++)
 		dst += a[i] * b[i];
 	return dst;
+}
+
+static ID_INLINE int VectorCompare(const vec3_t v1, const vec3_t v2)
+{
+	if(v1[0] != v2[0] || v1[1] != v2[1] || v1[2] != v2[2])
+	{
+		return 0;
+	}
+	return 1;
+}
+static ID_INLINE int VectorCompare4(const vec4_t v1, const vec4_t v2)
+{
+	if(v1[0] != v2[0] || v1[1] != v2[1] || v1[2] != v2[2] || v1[3] != v2[3])
+	{
+		return 0;
+	}
+	return 1;
+}
+
+static ID_INLINE int VectorCompare5(const vec5_t v1, const vec5_t v2)
+{
+	if(v1[0] != v2[0] || v1[1] != v2[1] || v1[2] != v2[2] || v1[3] != v2[3] || v1[4] != v2[4])
+	{
+		return 0;
+	}
+	return 1;
 }
 
 #define vec_bop(n,op,a,b,out) \
