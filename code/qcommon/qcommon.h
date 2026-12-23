@@ -785,7 +785,18 @@ typedef enum
   CF_3DNOW_EXT  = 1 << 4,
   CF_SSE        = 1 << 5,
   CF_SSE2       = 1 << 6,
-  CF_ALTIVEC    = 1 << 7
+  CF_ALTIVEC    = 1 << 7,
+  CF_SSE3       = 1 << 8,
+  CF_SSE41      = 1 << 9,
+  CF_SSE42      = 1 << 10,
+  CF_AVX        = 1 << 11,
+  CF_AVX2       = 1 << 12,
+  CF_AVX512F    = 1 << 13,
+  CF_LASX       = 1 << 14,
+  CF_LSX        = 1 << 15,
+  CF_SVE2       = 1 << 16,
+  CF_ARMSIMD    = 1 << 17,
+  CF_NEON       = 1 << 18
 } cpuFeatures_t;
 
 // centralized and cleaned, that's the max string you can send to a Com_Printf / Com_DPrintf (above gets truncated)

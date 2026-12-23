@@ -346,7 +346,20 @@ cpuFeatures_t Sys_GetProcessorFeatures( void )
 	if( SDL_HasMMX( ) )        features |= CF_MMX;
 	if( SDL_HasSSE( ) )        features |= CF_SSE;
 	if( SDL_HasSSE2( ) )       features |= CF_SSE2;
+	if( SDL_HasSSE3( ) )       features |= CF_SSE3;
+	if( SDL_HasSSE41( ) )      features |= CF_SSE41;
+	if( SDL_HasSSE42( ) )      features |= CF_SSE41;
+	if( SDL_HasAVX( ) )        features |= CF_AVX;
+	if( SDL_HasAVX2( ) )       features |= CF_AVX2;
+	if( SDL_HasAVX512F( ) )    features |= CF_AVX512F;
 	if( SDL_HasAltiVec( ) )    features |= CF_ALTIVEC;
+	if( SDL_HasARMSIMD( ) )    features |= CF_ARMSIMD;
+	if( SDL_HasNEON( ) )       features |= CF_NEON;
+#if SDL_VERSION_ATLEAST(3,6,0)
+	if( SDL_HasSVE2( ) )       features |= CF_SVE2;
+#endif
+	if( SDL_HasLASX( ) )       features |= CF_LASX;
+	if( SDL_HasLSX( ) )        features |= CF_LSX;
 #endif
 
 	return features;
