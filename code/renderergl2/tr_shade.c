@@ -122,7 +122,7 @@ static void DrawTris (shaderCommands_t *input) {
 		GLSL_BindProgram(sp);
 		
 		GLSL_SetUniformMat4(sp, UNIFORM_MODELVIEWPROJECTIONMATRIX, glState.modelviewProjection);
-		VectorSet4(color, 1, 1, 1, 1);
+		Vector4Set(color, 1, 1, 1, 1);
 		GLSL_SetUniformVec4(sp, UNIFORM_COLOR, color);
 		GLSL_SetUniformInt(sp, UNIFORM_ALPHATEST, 0);
 
@@ -253,7 +253,7 @@ static void DrawNormals (shaderCommands_t *input) {
 	GLSL_SetUniformMat4(program, UNIFORM_MODELVIEWPROJECTIONMATRIX, glState.modelviewProjection);
 
 	vec4_t white;
-	VectorSet4(white, 1, 1, 1, 1);
+	Vector4Set(white, 1, 1, 1, 1);
 	GLSL_SetUniformVec4(program, UNIFORM_COLOR, white);
 
 	// position at location 0 in this backend
@@ -743,7 +743,7 @@ static void ComputeFogValues(vec4_t fogDistanceVector, vec4_t fogDepthVector, fl
 	fogDistanceVector[3] = DotProduct( local, backEnd.viewParms.or.axis[0] );
 
 	// scale the fog vectors based on the fog's thickness
-	VectorScale4(fogDistanceVector, fog->tcScale, fogDistanceVector);
+	Vector4Scale(fogDistanceVector, fog->tcScale, fogDistanceVector);
 
 	// rotate the gradient vector for this orientation
 	if ( fog->hasSurface ) {
@@ -940,7 +940,7 @@ static void ForwardDlight( void ) {
 		{
 			vec4_t enableTextures;
 
-			VectorSet4(enableTextures, 0.0f, 0.0f, 0.0f, 0.0f);
+			Vector4Set(enableTextures, 0.0f, 0.0f, 0.0f, 0.0f);
 			GLSL_SetUniformVec4(sp, UNIFORM_ENABLETEXTURES, enableTextures);
 		}
 
@@ -1345,8 +1345,8 @@ static void RB_IterateStagesGeneric( shaderCommands_t *input )
 		if (r_lightmap->integer)
 		{
 			vec4_t st[2];
-			VectorSet4(st[0], 1.0f, 0.0f, 0.0f, 0.0f);
-			VectorSet4(st[1], 0.0f, 1.0f, 0.0f, 0.0f);
+			Vector4Set(st[0], 1.0f, 0.0f, 0.0f, 0.0f);
+			Vector4Set(st[1], 0.0f, 1.0f, 0.0f, 0.0f);
 			GLSL_SetUniformVec4(sp, UNIFORM_DIFFUSETEXMATRIX0, st[0]);
 			GLSL_SetUniformVec4(sp, UNIFORM_DIFFUSETEXMATRIX1, st[1]);
 			GLSL_SetUniformVec4(sp, UNIFORM_DIFFUSETEXMATRIX2, st[0]);
@@ -1439,7 +1439,7 @@ static void RB_IterateStagesGeneric( shaderCommands_t *input )
 				GLSL_SetUniformVec4(sp, UNIFORM_PRIMARYLIGHTORIGIN,  backEnd.refdef.sunDir);
 			}
 
-			VectorSet4(enableTextures, 0, 0, 0, 0);
+			Vector4Set(enableTextures, 0, 0, 0, 0);
 			if ((r_lightmap->integer == 1 || r_lightmap->integer == 2) && pStage->bundle[TB_LIGHTMAP].image[0])
 			{
 				for (i = 0; i < NUM_TEXTURE_BUNDLES; i++)
@@ -1540,7 +1540,7 @@ static void RB_IterateStagesGeneric( shaderCommands_t *input )
 			vec_sub(3,cubemap->origin, backEnd.viewParms.or.origin, vec);
 			vec[3] = 1.0f;
 
-			VectorScale4(vec, 1.0f / cubemap->parallaxRadius, vec);
+			Vector4Scale(vec, 1.0f / cubemap->parallaxRadius, vec);
 
 			GLSL_SetUniformVec4(sp, UNIFORM_CUBEMAPINFO, vec);
 		}

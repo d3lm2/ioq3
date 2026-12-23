@@ -716,15 +716,15 @@ void RE_StretchRaw (int x, int y, int w, int h, int cols, int rows, const byte *
 
 	RB_SetGL2D();
 
-	VectorSet4(quadVerts[0], x,     y,     0.0f, 1.0f);
-	VectorSet4(quadVerts[1], x + w, y,     0.0f, 1.0f);
-	VectorSet4(quadVerts[2], x + w, y + h, 0.0f, 1.0f);
-	VectorSet4(quadVerts[3], x,     y + h, 0.0f, 1.0f);
+	Vector4Set(quadVerts[0], x,     y,     0.0f, 1.0f);
+	Vector4Set(quadVerts[1], x + w, y,     0.0f, 1.0f);
+	Vector4Set(quadVerts[2], x + w, y + h, 0.0f, 1.0f);
+	Vector4Set(quadVerts[3], x,     y + h, 0.0f, 1.0f);
 
-	VectorSet2(texCoords[0], 0.5f / cols,          0.5f / rows);
-	VectorSet2(texCoords[1], (cols - 0.5f) / cols, 0.5f / rows);
-	VectorSet2(texCoords[2], (cols - 0.5f) / cols, (rows - 0.5f) / rows);
-	VectorSet2(texCoords[3], 0.5f / cols,          (rows - 0.5f) / rows);
+	Vector2Set(texCoords[0], 0.5f / cols,          0.5f / rows);
+	Vector2Set(texCoords[1], (cols - 0.5f) / cols, 0.5f / rows);
+	Vector2Set(texCoords[2], (cols - 0.5f) / cols, (rows - 0.5f) / rows);
+	Vector2Set(texCoords[3], 0.5f / cols,          (rows - 0.5f) / rows);
 
 	GLSL_BindProgram(&tr.textureColorShader);
 	
@@ -847,12 +847,12 @@ const void *RB_StretchPic ( const void *data ) {
 	{
 		uint16_t color[4];
 
-		VectorScale4(backEnd.color2D, 257, color);
+		Vector4Scale(backEnd.color2D, 257, color);
 
-		VectorCopy4(color, tess.color[ numVerts ]);
-		VectorCopy4(color, tess.color[ numVerts + 1]);
-		VectorCopy4(color, tess.color[ numVerts + 2]);
-		VectorCopy4(color, tess.color[ numVerts + 3 ]);
+		Vector4Copy(color, tess.color[ numVerts ]);
+		Vector4Copy(color, tess.color[ numVerts + 1]);
+		Vector4Copy(color, tess.color[ numVerts + 2]);
+		Vector4Copy(color, tess.color[ numVerts + 3 ]);
 	}
 
 	tess.xyz[ numVerts ][0] = cmd->x;
@@ -922,7 +922,7 @@ const void	*RB_DrawSurfs( const void *data ) {
 		FBO_t *oldFbo = glState.currentFBO;
 		vec4_t viewInfo;
 
-		VectorSet4(viewInfo, backEnd.viewParms.zFar / r_znear->value, backEnd.viewParms.zFar, 0.0, 0.0);
+		Vector4Set(viewInfo, backEnd.viewParms.zFar / r_znear->value, backEnd.viewParms.zFar, 0.0, 0.0);
 
 		backEnd.depthFill = qtrue;
 		qglColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
@@ -950,7 +950,7 @@ const void	*RB_DrawSurfs( const void *data ) {
 				// need the depth in a texture we can do GL_LINEAR sampling on, so copy it to an HDR image
 				vec4_t srcTexCoords;
 
-				VectorSet4(srcTexCoords, 0.0f, 0.0f, 1.0f, 1.0f);
+				Vector4Set(srcTexCoords, 0.0f, 0.0f, 1.0f, 1.0f);
 
 				FBO_BlitFromTexture(tr.renderDepthImage, srcTexCoords, NULL, tr.hdrDepthFbo, NULL, NULL, NULL, 0);
 			}
@@ -986,10 +986,10 @@ const void	*RB_DrawSurfs( const void *data ) {
 				box[2] = 1.0f;
 				box[3] = 1.0f;
 
-				VectorSet4(quadVerts[0], box[0], box[3], 0, 1);
-				VectorSet4(quadVerts[1], box[2], box[3], 0, 1);
-				VectorSet4(quadVerts[2], box[2], box[1], 0, 1);
-				VectorSet4(quadVerts[3], box[0], box[1], 0, 1);
+				Vector4Set(quadVerts[0], box[0], box[3], 0, 1);
+				Vector4Set(quadVerts[1], box[2], box[3], 0, 1);
+				Vector4Set(quadVerts[2], box[2], box[1], 0, 1);
+				Vector4Set(quadVerts[3], box[0], box[1], 0, 1);
 
 				GL_State(GLS_DEPTHTEST_DISABLE);
 
@@ -1078,10 +1078,10 @@ const void	*RB_DrawSurfs( const void *data ) {
 				qglViewport(0, 0, tr.quarterFbo[0]->width, tr.quarterFbo[0]->height);
 				qglScissor(0, 0, tr.quarterFbo[0]->width, tr.quarterFbo[0]->height);
 
-				VectorSet4(quadVerts[0], -1,  1, 0, 1);
-				VectorSet4(quadVerts[1],  1,  1, 0, 1);
-				VectorSet4(quadVerts[2],  1, -1, 0, 1);
-				VectorSet4(quadVerts[3], -1, -1, 0, 1);
+				Vector4Set(quadVerts[0], -1,  1, 0, 1);
+				Vector4Set(quadVerts[1],  1,  1, 0, 1);
+				Vector4Set(quadVerts[2],  1, -1, 0, 1);
+				Vector4Set(quadVerts[3], -1, -1, 0, 1);
 
 				texCoords[0][0] = 0; texCoords[0][1] = 1;
 				texCoords[1][0] = 1; texCoords[1][1] = 1;
@@ -1280,10 +1280,10 @@ void RB_ShowImages( void ) {
 
 			GL_BindToTMU(image, TB_COLORMAP);
 
-			VectorSet4(quadVerts[0], x, y, 0, 1);
-			VectorSet4(quadVerts[1], x + w, y, 0, 1);
-			VectorSet4(quadVerts[2], x + w, y + h, 0, 1);
-			VectorSet4(quadVerts[3], x, y + h, 0, 1);
+			Vector4Set(quadVerts[0], x, y, 0, 1);
+			Vector4Set(quadVerts[1], x + w, y, 0, 1);
+			Vector4Set(quadVerts[2], x + w, y + h, 0, 1);
+			Vector4Set(quadVerts[3], x, y + h, 0, 1);
 
 			RB_InstantQuad(quadVerts);
 		}
@@ -1648,24 +1648,24 @@ const void *RB_PostProcess(const void *data)
 		qglViewport(iQtrBox[0], iQtrBox[1], iQtrBox[2], iQtrBox[3]);
 		qglScissor(iQtrBox[0], iQtrBox[1], iQtrBox[2], iQtrBox[3]);
 
-		VectorSet4(box, 0.0f, 0.0f, 1.0f, 1.0f);
+		Vector4Set(box, 0.0f, 0.0f, 1.0f, 1.0f);
 
 		texCoords[0][0] = box[0]; texCoords[0][1] = box[3];
 		texCoords[1][0] = box[2]; texCoords[1][1] = box[3];
 		texCoords[2][0] = box[2]; texCoords[2][1] = box[1];
 		texCoords[3][0] = box[0]; texCoords[3][1] = box[1];
 
-		VectorSet4(box, -1.0f, -1.0f, 1.0f, 1.0f);
+		Vector4Set(box, -1.0f, -1.0f, 1.0f, 1.0f);
 
-		VectorSet4(quadVerts[0], box[0], box[3], 0, 1);
-		VectorSet4(quadVerts[1], box[2], box[3], 0, 1);
-		VectorSet4(quadVerts[2], box[2], box[1], 0, 1);
-		VectorSet4(quadVerts[3], box[0], box[1], 0, 1);
+		Vector4Set(quadVerts[0], box[0], box[3], 0, 1);
+		Vector4Set(quadVerts[1], box[2], box[3], 0, 1);
+		Vector4Set(quadVerts[2], box[2], box[1], 0, 1);
+		Vector4Set(quadVerts[3], box[0], box[1], 0, 1);
 
 		GL_State(GLS_DEPTHTEST_DISABLE);
 
 
-		VectorSet4(viewInfo, backEnd.viewParms.zFar / r_znear->value, backEnd.viewParms.zFar, 0.0, 0.0);
+		Vector4Set(viewInfo, backEnd.viewParms.zFar / r_znear->value, backEnd.viewParms.zFar, 0.0, 0.0);
 
 		viewInfo[2] = scale / (float)(tr.quarterImage[0]->width);
 		viewInfo[3] = scale / (float)(tr.quarterImage[0]->height);
@@ -1692,42 +1692,42 @@ const void *RB_PostProcess(const void *data)
 	if (0 && r_sunlightMode->integer)
 	{
 		ivec4_t dstBox2;
-		VectorSet4(dstBox2, 0, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 0, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.sunShadowDepthImage[0], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 128, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 128, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.sunShadowDepthImage[1], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 256, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 256, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.sunShadowDepthImage[2], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 384, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 384, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.sunShadowDepthImage[3], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
 	}
 
 	if (0 && r_shadows->integer == 4)
 	{
 		ivec4_t dstBox2;
-		VectorSet4(dstBox2, 512 + 0, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 512 + 0, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.pshadowMaps[0], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 512 + 128, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 512 + 128, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.pshadowMaps[1], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 512 + 256, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 512 + 256, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.pshadowMaps[2], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 512 + 384, glConfig.vidHeight - 128, 128, 128);
+		Vector4Set(dstBox2, 512 + 384, glConfig.vidHeight - 128, 128, 128);
 		FBO_BlitFromTexture(tr.pshadowMaps[3], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
 	}
 
 	if (0)
 	{
 		ivec4_t dstBox2;
-		VectorSet4(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
+		Vector4Set(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
 		FBO_BlitFromTexture(tr.renderDepthImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 512, glConfig.vidHeight - 256, 256, 256);
+		Vector4Set(dstBox2, 512, glConfig.vidHeight - 256, 256, 256);
 		FBO_BlitFromTexture(tr.screenShadowImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
 	}
 
 	if (0)
 	{
 		ivec4_t dstBox2;
-		VectorSet4(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
+		Vector4Set(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
 		FBO_BlitFromTexture(tr.sunRaysImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
 	}
 
@@ -1739,7 +1739,7 @@ const void *RB_PostProcess(const void *data)
 
 		if (cubemapIndex)
 		{
-			VectorSet4(dstBox, 0, glConfig.vidHeight - 256, 256, 256);
+			Vector4Set(dstBox, 0, glConfig.vidHeight - 256, 256, 256);
 			//FBO_BlitFromTexture(tr.renderCubeImage, NULL, NULL, dstFbo, dstBox, &tr.testcubeShader, NULL, 0);
 			FBO_BlitFromTexture(tr.cubemaps[cubemapIndex - 1].image, NULL, NULL, dstFbo, dstBox, &tr.testcubeShader, NULL, 0);
 		}

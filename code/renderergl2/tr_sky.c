@@ -465,8 +465,8 @@ static void DrawSkySide( struct image_s *image, const int mins[2], const int max
 		color[3] = 0.0f;
 		GLSL_SetUniformVec4(sp, UNIFORM_VERTCOLOR, color);
 
-		VectorSet4(st[0], 1.0f, 0.0f, 0.0f, 0.0f);
-		VectorSet4(st[1], 0.0f, 1.0f, 0.0f, 0.0f);
+		Vector4Set(st[0], 1.0f, 0.0f, 0.0f, 0.0f);
+		Vector4Set(st[1], 0.0f, 1.0f, 0.0f, 0.0f);
 		GLSL_SetUniformVec4(sp, UNIFORM_DIFFUSETEXMATRIX0, st[0]);
 		GLSL_SetUniformVec4(sp, UNIFORM_DIFFUSETEXMATRIX1, st[1]);
 		GLSL_SetUniformVec4(sp, UNIFORM_DIFFUSETEXMATRIX2, st[0]);

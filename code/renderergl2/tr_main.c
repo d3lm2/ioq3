@@ -844,7 +844,7 @@ void R_SetupProjectionZ(viewParms_t *dest)
 		q[2] = -1.0f;
 		q[3] = (1.0f + dest->projectionMatrix[10]) / dest->projectionMatrix[14];
 
-		VectorScale4(plane2, 2.0f / DotProduct4(plane2, q), c);
+		Vector4Scale(plane2, 2.0f / DotProduct4(plane2, q), c);
 
 		dest->projectionMatrix[2]  = c[0];
 		dest->projectionMatrix[6]  = c[1];
@@ -2235,13 +2235,13 @@ void R_RenderSunShadowMaps(const refdef_t *fd, int level)
 			lightCol[3] = 1.0f;
 		}
 
-		VectorCopy4(lightDir, tr.refdef.sunDir);
-		VectorCopy4(lightCol, tr.refdef.sunCol);
-		VectorScale4(lightCol, 0.2f, tr.refdef.sunAmbCol);
+		Vector4Copy(lightDir, tr.refdef.sunDir);
+		Vector4Copy(lightCol, tr.refdef.sunCol);
+		Vector4Scale(lightCol, 0.2f, tr.refdef.sunAmbCol);
 	}
 	else
 	{
-		VectorCopy4(tr.refdef.sunDir, lightDir);
+		Vector4Copy(tr.refdef.sunDir, lightDir);
 	}
 
 	viewZNear = r_shadowCascadeZNear->value;

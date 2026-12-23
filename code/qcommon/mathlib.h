@@ -60,26 +60,26 @@ static ID_INLINE int64_t ivec_dot(size_t n, const ivec_t a[n], const ivec_t b[n]
 #define vec_bop(n,op,a,b,out) \
 do { \
 _Pragma("omp simd") \
-for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+for(size_t _i = 0; _i < (size_t)n; _i++) \
 	(out)[_i] = (a)[_i] op (b)[_i]; \
 } while(0)
 #define vec_bops(n,op,a,s,out) \
 do { \
 _Pragma("omp simd") \
-for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+for(size_t _i = 0; _i < (size_t)n; _i++) \
 	(out)[_i] = (a)[_i] op (s); \
 } while(0)
 
 #define vec_uop(n,op,a,out) \
 do { \
 _Pragma("omp simd") \
-for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+for(size_t _i = 0; _i < (size_t)n; _i++) \
 	(out)[_i] = op (a)[_i]; \
 } while(0)
 #define vec_uops(n,op,s,out) \
 do { \
 _Pragma("omp simd") \
-for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+for(size_t _i = 0; _i < (size_t)n; _i++) \
 	(out)[_i] = op (s); \
 } while(0)
 
@@ -102,14 +102,19 @@ for(size_t _i = 0; _i < n; _i++) \
 #define DotProduct4(x,y)      vec_dot(4,x,y)
 #define VectorMul(a,b,c)      vec_bop(3,*,a,b,c)
 #define VectorDiv(a,b,c)      vec_bop(3,/,a,b,c)
+#define	Vector2Scale(v,s,o)    vec_bops(2,*,v,s,o)
 #define	VectorScale(v,s,o)    vec_bops(3,*,v,s,o)
+#define	Vector4Scale(v,s,o)   vec_bops(4,*,v,s,o)
 
-#define	VectorMA(v, s, b, o)	((o)[0]=(v)[0]+(b)[0]*(s),(o)[1]=(v)[1]+(b)[1]*(s),(o)[2]=(v)[2]+(b)[2]*(s))
-#define VectorSet(v, x, y, z)	((v)[0]=(x), (v)[1]=(y), (v)[2]=(z))
+#define	VectorMA(v, s, b, o)	  ((o)[0]=(v)[0]+(b)[0]*(s),(o)[1]=(v)[1]+(b)[1]*(s),(o)[2]=(v)[2]+(b)[2]*(s))
+#define Vector2Set(v, x, y)	  ((v)[0]=(x), (v)[1]=(y))
+#define VectorSet(v, x, y, z)	  ((v)[0]=(x), (v)[1]=(y), (v)[2]=(z))
+#define Vector4Set(v, x, y, z, w) ((v)[0]=(x), (v)[1]=(y), (v)[2]=(z), (v)[3]=(w))
 
 #define Vector2Copy(a,b)	(*(vec2struct_t *)(b)=*(vec2struct_t *)(a))
 #define VectorCopy(a,b)		(*(vec3struct_t *)(b)=*(vec3struct_t *)(a))
 #define Vector4Copy(a,b)	(*(vec4struct_t *)(b)=*(vec4struct_t *)(a))
+#define Vector5Copy(a,b)	(*(vec5struct_t *)(b)=*(vec5struct_t *)(a))
 #define Byte4Copy(a,b)		Vector4Copy(a,b)
 #define QuatCopy(a,b)		Vector4Copy(a,b)
 

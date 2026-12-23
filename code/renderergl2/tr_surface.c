@@ -126,33 +126,33 @@ void RB_AddQuadStampExt( vec3_t origin, vec3_t left, vec3_t up, float color[4], 
 
 	R_VaoPackNormal(iNormal, normal);
 
-	VectorCopy4(iNormal, tess.normal[ndx]);
-	VectorCopy4(iNormal, tess.normal[ndx + 1]);
-	VectorCopy4(iNormal, tess.normal[ndx + 2]);
-	VectorCopy4(iNormal, tess.normal[ndx + 3]);
+	Vector4Copy(iNormal, tess.normal[ndx]);
+	Vector4Copy(iNormal, tess.normal[ndx + 1]);
+	Vector4Copy(iNormal, tess.normal[ndx + 2]);
+	Vector4Copy(iNormal, tess.normal[ndx + 3]);
 
 	// standard square texture coordinates
-	VectorSet2(tess.texCoords[ndx], s1, t1);
-	VectorSet2(tess.lightCoords[ndx], s1, t1);
+	Vector2Set(tess.texCoords[ndx], s1, t1);
+	Vector2Set(tess.lightCoords[ndx], s1, t1);
 
-	VectorSet2(tess.texCoords[ndx+1], s2, t1);
-	VectorSet2(tess.lightCoords[ndx+1], s2, t1);
+	Vector2Set(tess.texCoords[ndx+1], s2, t1);
+	Vector2Set(tess.lightCoords[ndx+1], s2, t1);
 
-	VectorSet2(tess.texCoords[ndx+2], s2, t2);
-	VectorSet2(tess.lightCoords[ndx+2], s2, t2);
+	Vector2Set(tess.texCoords[ndx+2], s2, t2);
+	Vector2Set(tess.lightCoords[ndx+2], s2, t2);
 
-	VectorSet2(tess.texCoords[ndx+3], s1, t2);
-	VectorSet2(tess.lightCoords[ndx+3], s1, t2);
+	Vector2Set(tess.texCoords[ndx+3], s1, t2);
+	Vector2Set(tess.lightCoords[ndx+3], s1, t2);
 
 	// constant color all the way around
 	// should this be identity and let the shader specify from entity?
 
 	R_VaoPackColor(iColor, color);
 
-	VectorCopy4(iColor, tess.color[ndx]);
-	VectorCopy4(iColor, tess.color[ndx + 1]);
-	VectorCopy4(iColor, tess.color[ndx + 2]);
-	VectorCopy4(iColor, tess.color[ndx + 3]);
+	Vector4Copy(iColor, tess.color[ndx]);
+	Vector4Copy(iColor, tess.color[ndx + 1]);
+	Vector4Copy(iColor, tess.color[ndx + 2]);
+	Vector4Copy(iColor, tess.color[ndx + 3]);
 
 	tess.numVertexes += 4;
 	tess.numIndexes += 6;
@@ -183,20 +183,20 @@ void RB_InstantQuad2(vec4_t quadVerts[4], vec2_t texCoords[4])
 	tess.numIndexes = 0;
 	tess.firstIndex = 0;
 
-	VectorCopy4(quadVerts[0], tess.xyz[tess.numVertexes]);
-	VectorCopy2(texCoords[0], tess.texCoords[tess.numVertexes]);
+	Vector4Copy(quadVerts[0], tess.xyz[tess.numVertexes]);
+	Vector2Copy(texCoords[0], tess.texCoords[tess.numVertexes]);
 	tess.numVertexes++;
 
-	VectorCopy4(quadVerts[1], tess.xyz[tess.numVertexes]);
-	VectorCopy2(texCoords[1], tess.texCoords[tess.numVertexes]);
+	Vector4Copy(quadVerts[1], tess.xyz[tess.numVertexes]);
+	Vector2Copy(texCoords[1], tess.texCoords[tess.numVertexes]);
 	tess.numVertexes++;
 
-	VectorCopy4(quadVerts[2], tess.xyz[tess.numVertexes]);
-	VectorCopy2(texCoords[2], tess.texCoords[tess.numVertexes]);
+	Vector4Copy(quadVerts[2], tess.xyz[tess.numVertexes]);
+	Vector2Copy(texCoords[2], tess.texCoords[tess.numVertexes]);
 	tess.numVertexes++;
 
-	VectorCopy4(quadVerts[3], tess.xyz[tess.numVertexes]);
-	VectorCopy2(texCoords[3], tess.texCoords[tess.numVertexes]);
+	Vector4Copy(quadVerts[3], tess.xyz[tess.numVertexes]);
+	Vector2Copy(texCoords[3], tess.texCoords[tess.numVertexes]);
 	tess.numVertexes++;
 
 	tess.indexes[tess.numIndexes++] = 0;
@@ -220,10 +220,10 @@ void RB_InstantQuad(vec4_t quadVerts[4])
 {
 	vec2_t texCoords[4];
 
-	VectorSet2(texCoords[0], 0.0f, 0.0f);
-	VectorSet2(texCoords[1], 1.0f, 0.0f);
-	VectorSet2(texCoords[2], 1.0f, 1.0f);
-	VectorSet2(texCoords[3], 0.0f, 1.0f);
+	Vector2Set(texCoords[0], 0.0f, 0.0f);
+	Vector2Set(texCoords[1], 1.0f, 0.0f);
+	Vector2Set(texCoords[2], 1.0f, 1.0f);
+	Vector2Set(texCoords[3], 0.0f, 1.0f);
 
 	GLSL_BindProgram(&tr.textureColorShader);
 	
@@ -268,7 +268,7 @@ static void RB_SurfaceSprite( void ) {
 		vec_sub(3, vec3_origin, left, left );
 	}
 
-	VectorScale4(ent->e.shaderRGBA, 1.0f / 255.0f, colors);
+	Vector4Scale(ent->e.shaderRGBA, 1.0f / 255.0f, colors);
 
 	RB_AddQuadStamp( ent->e.origin, left, up, colors );
 }
@@ -348,7 +348,7 @@ static void RB_SurfaceVertsAndIndexes( int numVerts, srfVert_t *verts, int numIn
 		dv = verts;
 		normal = tess.normal[ tess.numVertexes ];
 		for ( i = 0 ; i < numVerts ; i++, dv++, normal+=4 )
-			VectorCopy4(dv->normal, normal);
+			Vector4Copy(dv->normal, normal);
 	}
 
 	if ( tess.shader->vertexAttribs & ATTR_TANGENT )
@@ -356,7 +356,7 @@ static void RB_SurfaceVertsAndIndexes( int numVerts, srfVert_t *verts, int numIn
 		dv = verts;
 		tangent = tess.tangent[ tess.numVertexes ];
 		for ( i = 0 ; i < numVerts ; i++, dv++, tangent+=4 )
-			VectorCopy4(dv->tangent, tangent);
+			Vector4Copy(dv->tangent, tangent);
 	}
 
 	if ( tess.shader->vertexAttribs & ATTR_TEXCOORD )
@@ -364,7 +364,7 @@ static void RB_SurfaceVertsAndIndexes( int numVerts, srfVert_t *verts, int numIn
 		dv = verts;
 		texCoords = tess.texCoords[tess.numVertexes];
 		for ( i = 0 ; i < numVerts ; i++, dv++, texCoords+=2 )
-			VectorCopy2(dv->st, texCoords);
+			Vector2Copy(dv->st, texCoords);
 	}
 
 	if ( tess.shader->vertexAttribs & ATTR_LIGHTCOORD )
@@ -372,7 +372,7 @@ static void RB_SurfaceVertsAndIndexes( int numVerts, srfVert_t *verts, int numIn
 		dv = verts;
 		lightCoords = tess.lightCoords[ tess.numVertexes ];
 		for ( i = 0 ; i < numVerts ; i++, dv++, lightCoords+=2 )
-			VectorCopy2(dv->lightmap, lightCoords);
+			Vector2Copy(dv->lightmap, lightCoords);
 	}
 
 	if ( tess.shader->vertexAttribs & ATTR_COLOR )
@@ -380,7 +380,7 @@ static void RB_SurfaceVertsAndIndexes( int numVerts, srfVert_t *verts, int numIn
 		dv = verts;
 		color = tess.color[ tess.numVertexes ];
 		for ( i = 0 ; i < numVerts ; i++, dv++, color+=4 )
-			VectorCopy4(dv->color, color);
+			Vector4Copy(dv->color, color);
 	}
 
 	if ( tess.shader->vertexAttribs & ATTR_LIGHTDIRECTION )
@@ -388,7 +388,7 @@ static void RB_SurfaceVertsAndIndexes( int numVerts, srfVert_t *verts, int numIn
 		dv = verts;
 		lightdir = tess.lightdir[ tess.numVertexes ];
 		for ( i = 0 ; i < numVerts ; i++, dv++, lightdir+=4 )
-			VectorCopy4(dv->lightdir, lightdir);
+			Vector4Copy(dv->lightdir, lightdir);
 	}
 
 #if 0  // nothing even uses vertex dlightbits
@@ -797,8 +797,8 @@ static void LerpMeshVertexes(mdvSurface_t *surf, float backlerp)
 		for (vertNum=0 ; vertNum < surf->numVerts ; vertNum++)
 		{
 			VectorCopy(newVerts->xyz,    outXyz);
-			VectorCopy4(newVerts->normal, outNormal);
-			VectorCopy4(newVerts->tangent, outTangent);
+			Vector4Copy(newVerts->normal, outNormal);
+			Vector4Copy(newVerts->tangent, outTangent);
 
 			newVerts++;
 			outXyz += 4;
@@ -1053,37 +1053,37 @@ static void RB_SurfaceGrid( srfBspSurface_t *srf ) {
 
 				if ( tess.shader->vertexAttribs & ATTR_NORMAL )
 				{
-					VectorCopy4(dv->normal, normal);
+					Vector4Copy(dv->normal, normal);
 					normal += 4;
 				}
 
 				if ( tess.shader->vertexAttribs & ATTR_TANGENT )
 				{
-					VectorCopy4(dv->tangent, tangent);
+					Vector4Copy(dv->tangent, tangent);
 					tangent += 4;
 				}
 
 				if ( tess.shader->vertexAttribs & ATTR_TEXCOORD )
 				{
-					VectorCopy2(dv->st, texCoords);
+					Vector2Copy(dv->st, texCoords);
 					texCoords += 2;
 				}
 
 				if ( tess.shader->vertexAttribs & ATTR_LIGHTCOORD )
 				{
-					VectorCopy2(dv->lightmap, lightCoords);
+					Vector2Copy(dv->lightmap, lightCoords);
 					lightCoords += 2;
 				}
 
 				if ( tess.shader->vertexAttribs & ATTR_COLOR )
 				{
-					VectorCopy4(dv->color, color);
+					Vector4Copy(dv->color, color);
 					color += 4;
 				}
 
 				if ( tess.shader->vertexAttribs & ATTR_LIGHTDIRECTION )
 				{
-					VectorCopy4(dv->lightdir, lightdir);
+					Vector4Copy(dv->lightdir, lightdir);
 					lightdir += 4;
 				}
 

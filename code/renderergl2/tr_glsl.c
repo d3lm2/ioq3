@@ -845,7 +845,7 @@ void GLSL_SetUniformVec4(shaderProgram_t *program, int uniformNum, const vec4_t 
 		return;
 	}
 
-	VectorCopy4(v, compare);
+	Vector4Copy(v, compare);
 
 	qglProgramUniform4fEXT(program->program, uniforms[uniformNum], v[0], v[1], v[2], v[3]);
 }
@@ -869,7 +869,7 @@ void GLSL_SetUniformFloat5(shaderProgram_t *program, int uniformNum, const vec5_
 		return;
 	}
 
-	VectorCopy5(v, compare);
+	Vector5Copy(v, compare);
 
 	qglProgramUniform1fvEXT(program->program, uniforms[uniformNum], 5, v);
 }

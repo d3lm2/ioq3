@@ -38,7 +38,7 @@ void RB_ToneMap(FBO_t *hdrFbo, ivec4_t hdrBox, FBO_t *ldrFbo, ivec4_t ldrBox, in
 
 			lastFrameCount = tr.frameCount;
 
-			VectorSet4(dstBox, 0, 0, size, size);
+			Vector4Set(dstBox, 0, 0, size, size);
 
 			FBO_Blit(hdrFbo, hdrBox, NULL, tr.textureScratchFbo[0], dstBox, &tr.calclevels4xShader[0], NULL, 0);
 
@@ -48,10 +48,10 @@ void RB_ToneMap(FBO_t *hdrFbo, ivec4_t hdrBox, FBO_t *ldrFbo, ivec4_t ldrBox, in
 			// downscale to 1x1 texture
 			while (size > 1)
 			{
-				VectorSet4(srcBox, 0, 0, size, size);
+				Vector4Set(srcBox, 0, 0, size, size);
 				//size >>= 2;
 				size >>= 1;
-				VectorSet4(dstBox, 0, 0, size, size);
+				Vector4Set(dstBox, 0, 0, size, size);
 
 				if (size == 1)
 					dstFbo = tr.targetLevelsFbo;
@@ -66,7 +66,7 @@ void RB_ToneMap(FBO_t *hdrFbo, ivec4_t hdrBox, FBO_t *ldrFbo, ivec4_t ldrBox, in
 		}
 
 		// blend with old log luminance for gradual change
-		VectorSet4(srcBox, 0, 0, 0, 0);
+		Vector4Set(srcBox, 0, 0, 0, 0);
 
 		color[0] = 
 		color[1] =
@@ -142,7 +142,7 @@ void RB_BokehBlur(FBO_t *src, ivec4_t srcBox, FBO_t *dst, ivec4_t dstBox, float 
 		if (blur > 0.0f && blur <= 1.0f)
 		{
 			// Crossfade original with quarter texture
-			VectorSet4(color, 1, 1, 1, blur);
+			Vector4Set(color, 1, 1, 1, blur);
 
 			FBO_Blit(tr.quarterFbo[0], NULL, NULL, dst, dstBox, NULL, color, GLS_SRCBLEND_SRC_ALPHA | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
 		}
@@ -153,7 +153,7 @@ void RB_BokehBlur(FBO_t *src, ivec4_t srcBox, FBO_t *dst, ivec4_t dstBox, float 
 			// crossfade quarter texture with 1/16th texture
 			FBO_Blit(tr.quarterFbo[0], NULL, NULL, dst, dstBox, NULL, NULL, 0);
 
-			VectorSet4(color, 1, 1, 1, blur - 1.0f);
+			Vector4Set(color, 1, 1, 1, blur - 1.0f);
 
 			FBO_Blit(tr.textureScratchFbo[0], NULL, NULL, dst, dstBox, NULL, color, GLS_SRCBLEND_SRC_ALPHA | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
 		}
@@ -194,7 +194,7 @@ void RB_BokehBlur(FBO_t *src, ivec4_t srcBox, FBO_t *dst, ivec4_t dstBox, float 
 			src = tr.quarterFbo[0];
 			dst = tr.quarterFbo[1];
 
-			VectorSet4(color, 0.5f, 0.5f, 0.5f, 1);
+			Vector4Set(color, 0.5f, 0.5f, 0.5f, 1);
 
 			for (i = 0; i < 2; i++)
 			{
@@ -234,14 +234,14 @@ static void RB_RadialBlur(FBO_t *srcFbo, FBO_t *dstFbo, int passes, float stretc
 	float scale;
 
 	alpha *= inc;
-	VectorSet4(color, alpha, alpha, alpha, 1.0f);
+	Vector4Set(color, alpha, alpha, alpha, 1.0f);
 
 	srcWidth  = srcFbo ? srcFbo->width  : glConfig.vidWidth;
 	srcHeight = srcFbo ? srcFbo->height : glConfig.vidHeight;
 
-	VectorSet4(srcBox, 0, 0, srcWidth, srcHeight);
+	Vector4Set(srcBox, 0, 0, srcWidth, srcHeight);
 
-	VectorSet4(dstBox, x, y, w, h);
+	Vector4Set(dstBox, x, y, w, h);
 	FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, 0);
 
 	--passes;
@@ -345,7 +345,7 @@ void RB_SunRays(FBO_t *srcFbo, ivec4_t srcBox, FBO_t *dstFbo, ivec4_t dstBox)
 		int srcWidth  = srcFbo ? srcFbo->width  : glConfig.vidWidth;
 		int srcHeight = srcFbo ? srcFbo->height : glConfig.vidHeight;
 
-		VectorSet4(color, mul, mul, mul, 1);
+		Vector4Set(color, mul, mul, mul, 1);
 
 		rayBox[0] = srcBox[0] * tr.sunRaysFbo->width  / srcWidth;
 		rayBox[1] = srcBox[1] * tr.sunRaysFbo->height / srcHeight;
@@ -385,7 +385,7 @@ void RB_SunRays(FBO_t *srcFbo, ivec4_t srcBox, FBO_t *dstFbo, ivec4_t dstBox)
 	{
 		float mul = 1.f;
 
-		VectorSet4(color, mul, mul, mul, 1);
+		Vector4Set(color, mul, mul, mul, 1);
 
 		FBO_Blit(tr.quarterFbo[0], NULL, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
 	}
@@ -416,25 +416,25 @@ static void RB_BlurAxis(FBO_t *srcFbo, FBO_t *dstFbo, float strength, qboolean h
 		ivec4_t srcBox, dstBox;
 		vec4_t color;
 
-		VectorSet4(color, weights[0], weights[0], weights[0], 1.0f);
-		VectorSet4(srcBox, 0, 0, srcFbo->width, srcFbo->height);
-		VectorSet4(dstBox, 0, 0, dstFbo->width, dstFbo->height);
+		Vector4Set(color, weights[0], weights[0], weights[0], 1.0f);
+		Vector4Set(srcBox, 0, 0, srcFbo->width, srcFbo->height);
+		Vector4Set(dstBox, 0, 0, dstFbo->width, dstFbo->height);
 		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, 0);
 
-		VectorSet4(color, weights[1], weights[1], weights[1], 1.0f);
+		Vector4Set(color, weights[1], weights[1], weights[1], 1.0f);
 		dx = offsets[1] * xmul;
 		dy = offsets[1] * ymul;
-		VectorSet4(srcBox, dx, dy, srcFbo->width, srcFbo->height);
+		Vector4Set(srcBox, dx, dy, srcFbo->width, srcFbo->height);
 		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
-		VectorSet4(srcBox, -dx, -dy, srcFbo->width, srcFbo->height);
+		Vector4Set(srcBox, -dx, -dy, srcFbo->width, srcFbo->height);
 		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
 
-		VectorSet4(color, weights[2], weights[2], weights[2], 1.0f);
+		Vector4Set(color, weights[2], weights[2], weights[2], 1.0f);
 		dx = offsets[2] * xmul;
 		dy = offsets[2] * ymul;
-		VectorSet4(srcBox, dx, dy, srcFbo->width, srcFbo->height);
+		Vector4Set(srcBox, dx, dy, srcFbo->width, srcFbo->height);
 		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
-		VectorSet4(srcBox, -dx, -dy, srcFbo->width, srcFbo->height);
+		Vector4Set(srcBox, -dx, -dy, srcFbo->width, srcFbo->height);
 		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
 	}
 }
@@ -461,7 +461,7 @@ void RB_GaussianBlur(FBO_t *srcFbo, FBO_t *dstFbo, float blur)
 		ivec4_t srcBox, dstBox;
 		vec4_t color;
 
-		VectorSet4(color, 1, 1, 1, 1);
+		Vector4Set(color, 1, 1, 1, 1);
 
 		// first, downsample the framebuffer
 		FBO_FastBlit(srcFbo, NULL, tr.quarterFbo[0], NULL, GL_COLOR_BUFFER_BIT, GL_LINEAR);
@@ -477,8 +477,8 @@ void RB_GaussianBlur(FBO_t *srcFbo, FBO_t *dstFbo, float blur)
 		RB_VBlur(tr.textureScratchFbo[1], tr.textureScratchFbo[0], factor);
 
 		// finally, merge back to framebuffer
-		VectorSet4(srcBox, 0, 0, tr.textureScratchFbo[0]->width, tr.textureScratchFbo[0]->height);
-		VectorSet4(dstBox, 0, 0, glConfig.vidWidth,              glConfig.vidHeight);
+		Vector4Set(srcBox, 0, 0, tr.textureScratchFbo[0]->width, tr.textureScratchFbo[0]->height);
+		Vector4Set(dstBox, 0, 0, glConfig.vidWidth,              glConfig.vidHeight);
 		color[3] = factor;
 		FBO_Blit(tr.textureScratchFbo[0], srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_SRC_ALPHA | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
 	}

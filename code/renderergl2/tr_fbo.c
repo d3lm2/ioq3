@@ -509,17 +509,17 @@ void FBO_BlitFromTexture(struct image_s *src, vec4_t inSrcTexCorners, vec2_t inS
 
 	if (inSrcTexCorners)
 	{
-		VectorSet2(texCoords[0], inSrcTexCorners[0], inSrcTexCorners[1]);
-		VectorSet2(texCoords[1], inSrcTexCorners[2], inSrcTexCorners[1]);
-		VectorSet2(texCoords[2], inSrcTexCorners[2], inSrcTexCorners[3]);
-		VectorSet2(texCoords[3], inSrcTexCorners[0], inSrcTexCorners[3]);
+		Vector2Set(texCoords[0], inSrcTexCorners[0], inSrcTexCorners[1]);
+		Vector2Set(texCoords[1], inSrcTexCorners[2], inSrcTexCorners[1]);
+		Vector2Set(texCoords[2], inSrcTexCorners[2], inSrcTexCorners[3]);
+		Vector2Set(texCoords[3], inSrcTexCorners[0], inSrcTexCorners[3]);
 	}
 	else
 	{
-		VectorSet2(texCoords[0], 0.0f, 1.0f);
-		VectorSet2(texCoords[1], 1.0f, 1.0f);
-		VectorSet2(texCoords[2], 1.0f, 0.0f);
-		VectorSet2(texCoords[3], 0.0f, 0.0f);
+		Vector2Set(texCoords[0], 0.0f, 1.0f);
+		Vector2Set(texCoords[1], 1.0f, 1.0f);
+		Vector2Set(texCoords[2], 1.0f, 0.0f);
+		Vector2Set(texCoords[3], 0.0f, 0.0f);
 	}
 
 	// framebuffers are 0 bottom, Y up.
@@ -532,25 +532,25 @@ void FBO_BlitFromTexture(struct image_s *src, vec4_t inSrcTexCorners, vec2_t inS
 	}
 	else
 	{
-		VectorSet4(dstBox, 0, height, width, 0);
+		Vector4Set(dstBox, 0, height, width, 0);
 	}
 
 	if (inSrcTexScale)
 	{
-		VectorCopy2(inSrcTexScale, invTexRes);
+		Vector2Copy(inSrcTexScale, invTexRes);
 	}
 	else
 	{
-		VectorSet2(invTexRes, 1.0f, 1.0f);
+		Vector2Set(invTexRes, 1.0f, 1.0f);
 	}
 
 	if (inColor)
 	{
-		VectorCopy4(inColor, color);
+		Vector4Copy(inColor, color);
 	}
 	else
 	{
-		VectorCopy4(colorWhite, color);
+		Vector4Copy(colorWhite, color);
 	}
 
 	if (!shaderProgram)
@@ -569,10 +569,10 @@ void FBO_BlitFromTexture(struct image_s *src, vec4_t inSrcTexCorners, vec2_t inS
 
 	GL_BindToTMU(src, TB_COLORMAP);
 
-	VectorSet4(quadVerts[0], dstBox[0], dstBox[1], 0.0f, 1.0f);
-	VectorSet4(quadVerts[1], dstBox[2], dstBox[1], 0.0f, 1.0f);
-	VectorSet4(quadVerts[2], dstBox[2], dstBox[3], 0.0f, 1.0f);
-	VectorSet4(quadVerts[3], dstBox[0], dstBox[3], 0.0f, 1.0f);
+	Vector4Set(quadVerts[0], dstBox[0], dstBox[1], 0.0f, 1.0f);
+	Vector4Set(quadVerts[1], dstBox[2], dstBox[1], 0.0f, 1.0f);
+	Vector4Set(quadVerts[2], dstBox[2], dstBox[3], 0.0f, 1.0f);
+	Vector4Set(quadVerts[3], dstBox[0], dstBox[3], 0.0f, 1.0f);
 
 	invTexRes[0] /= src->width;
 	invTexRes[1] /= src->height;
@@ -611,7 +611,7 @@ void FBO_Blit(const FBO_t *src, ivec4_t inSrcBox, vec2_t srcTexScale, FBO_t *dst
 	}
 	else
 	{
-		VectorSet4(srcTexCorners, 0.0f, 0.0f, 1.0f, 1.0f);
+		Vector4Set(srcTexCorners, 0.0f, 0.0f, 1.0f, 1.0f);
 	}
 
 	FBO_BlitFromTexture(src->colorImage[0], srcTexCorners, srcTexScale, dst, dstBox, shaderProgram, color, blend | GLS_DEPTHTEST_DISABLE);
@@ -636,11 +636,11 @@ void FBO_FastBlit(const FBO_t *src, ivec4_t srcBox, FBO_t *dst, ivec4_t dstBox, 
 		int width =  src ? src->width  : glConfig.vidWidth;
 		int height = src ? src->height : glConfig.vidHeight;
 
-		VectorSet4(srcBoxFinal, 0, 0, width, height);
+		Vector4Set(srcBoxFinal, 0, 0, width, height);
 	}
 	else
 	{
-		VectorSet4(srcBoxFinal, srcBox[0], srcBox[1], srcBox[0] + srcBox[2], srcBox[1] + srcBox[3]);
+		Vector4Set(srcBoxFinal, srcBox[0], srcBox[1], srcBox[0] + srcBox[2], srcBox[1] + srcBox[3]);
 	}
 
 	if (!dstBox)
@@ -650,7 +650,7 @@ void FBO_FastBlit(const FBO_t *src, ivec4_t srcBox, FBO_t *dst, ivec4_t dstBox, 
 
 		qglScissor(0, 0, width, height);
 
-		VectorSet4(dstBoxFinal, 0, 0, width, height);
+		Vector4Set(dstBoxFinal, 0, 0, width, height);
 	}
 	else
 	{
@@ -672,7 +672,7 @@ void FBO_FastBlit(const FBO_t *src, ivec4_t srcBox, FBO_t *dst, ivec4_t dstBox, 
 
 		qglScissor(scissorBox[0], scissorBox[1], scissorBox[2], scissorBox[3]);
 
-		VectorSet4(dstBoxFinal, dstBox[0], dstBox[1], dstBox[0] + dstBox[2], dstBox[1] + dstBox[3]);
+		Vector4Set(dstBoxFinal, dstBox[0], dstBox[1], dstBox[0] + dstBox[2], dstBox[1] + dstBox[3]);
 	}
 
 	GL_BindFramebuffer(GL_READ_FRAMEBUFFER, srcFb);
