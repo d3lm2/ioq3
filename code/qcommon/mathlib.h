@@ -90,10 +90,10 @@ for(size_t _i = 0; _i < n; _i++) \
 	(out)[_i] = (s); \
 } while(0)
 
-#define vec_ne(n,out) vec_set1(n,0,out)
-#define vec_id(n,out) vec_set1(n,1,out)
+#define vec_ne(n,out)         vec_set1(n,0,out)
+#define vec_id(n,out)         vec_set1(n,1,out)
 #define vec_neg(n,a,b)        vec_uop(n,-,a,b)
-#define vec_add(n,a,b,c)      vec_bop(3,+,a,b,c)
+#define vec_add(n,a,b,c)      vec_bop(n,+,a,b,c)
 #define vec_sub(n,a,b,c)      vec_bop(n,-,a,b,c)
 
 #define VectorClear(a)        vec_ne(3,a)
