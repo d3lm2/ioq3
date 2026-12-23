@@ -122,7 +122,7 @@ void RB_AddQuadStampExt( vec3_t origin, vec3_t left, vec3_t up, float color[4], 
 
 
 	// constant normal all the way around
-	VectorSubtract( vec3_origin, backEnd.viewParms.or.axis[0], normal );
+	vec_sub(3, vec3_origin, backEnd.viewParms.or.axis[0], normal );
 
 	R_VaoPackNormal(iNormal, normal);
 
@@ -265,7 +265,7 @@ static void RB_SurfaceSprite( void ) {
 		VectorMA( up, s * radius, backEnd.viewParms.or.axis[1], up );
 	}
 	if ( backEnd.viewParms.isMirror ) {
-		VectorSubtract( vec3_origin, left, left );
+		vec_sub(3, vec3_origin, left, left );
 	}
 
 	VectorScale4(ent->e.shaderRGBA, 1.0f / 255.0f, colors);
@@ -509,8 +509,8 @@ static void RB_SurfaceBeam( void )
 	for ( i = 0; i < NUM_BEAM_SEGS ; i++ )
 	{
 		RotatePointAroundVector( start_points[i], normalized_direction, perpvec, (360.0/NUM_BEAM_SEGS)*i );
-//		VectorAdd( start_points[i], origin, start_points[i] );
-		VectorAdd( start_points[i], direction, end_points[i] );
+//		vec_add(3,  start_points[i], origin, start_points[i] );
+		vec_add(3,  start_points[i], direction, end_points[i] );
 	}
 
 	GL_BindToTMU( tr.whiteImage, TB_COLORMAP );
@@ -637,12 +637,12 @@ static void DoRailDiscs( int numSegs, const vec3_t start, const vec3_t dir, cons
 		v[0] = ( right[0] * c + up[0] * s ) * scale * spanWidth;
 		v[1] = ( right[1] * c + up[1] * s ) * scale * spanWidth;
 		v[2] = ( right[2] * c + up[2] * s ) * scale * spanWidth;
-		VectorAdd( start, v, pos[i] );
+		vec_add(3,  start, v, pos[i] );
 
 		if ( numSegs > 1 )
 		{
 			// offset by 1 segment if we're doing a long distance shot
-			VectorAdd( pos[i], dir, pos[i] );
+			vec_add(3,  pos[i], dir, pos[i] );
 		}
 	}
 
@@ -664,7 +664,7 @@ static void DoRailDiscs( int numSegs, const vec3_t start, const vec3_t dir, cons
 			tess.color[tess.numVertexes][2] = backEnd.currentEntity->e.shaderRGBA[2] * 257;
 			tess.numVertexes++;
 
-			VectorAdd( pos[j], dir, pos[j] );
+			vec_add(3,  pos[j], dir, pos[j] );
 		}
 
 		tess.indexes[tess.numIndexes++] = tess.numVertexes - 4 + 0;
@@ -693,7 +693,7 @@ static void RB_SurfaceRailRings( void ) {
 	VectorCopy( e->origin, end );
 
 	// compute variables
-	VectorSubtract( end, start, vec );
+	vec_sub(3, end, start, vec );
 	len = VectorNormalize( vec );
 	MakeNormalVectors( vec, right, up );
 	numSegs = ( len ) / r_railSegmentLength->value;
@@ -722,13 +722,13 @@ static void RB_SurfaceRailCore( void ) {
 	VectorCopy( e->oldorigin, start );
 	VectorCopy( e->origin, end );
 
-	VectorSubtract( end, start, vec );
+	vec_sub(3, end, start, vec );
 	len = VectorNormalize( vec );
 
 	// compute side vector
-	VectorSubtract( start, backEnd.viewParms.or.origin, v1 );
+	vec_sub(3, start, backEnd.viewParms.or.origin, v1 );
 	VectorNormalize( v1 );
-	VectorSubtract( end, backEnd.viewParms.or.origin, v2 );
+	vec_sub(3, end, backEnd.viewParms.or.origin, v2 );
 	VectorNormalize( v2 );
 	CrossProduct( v1, v2, right );
 	VectorNormalize( right );
@@ -754,13 +754,13 @@ static void RB_SurfaceLightningBolt( void ) {
 	VectorCopy( e->origin, start );
 
 	// compute variables
-	VectorSubtract( end, start, vec );
+	vec_sub(3, end, start, vec );
 	len = VectorNormalize( vec );
 
 	// compute side vector
-	VectorSubtract( start, backEnd.viewParms.or.origin, v1 );
+	vec_sub(3, start, backEnd.viewParms.or.origin, v1 );
 	VectorNormalize( v1 );
-	VectorSubtract( end, backEnd.viewParms.or.origin, v2 );
+	vec_sub(3, end, backEnd.viewParms.or.origin, v2 );
 	VectorNormalize( v2 );
 	CrossProduct( v1, v2, right );
 	VectorNormalize( right );
@@ -919,7 +919,7 @@ static float	LodErrorForVolume( vec3_t local, float radius ) {
 	world[2] = local[0] * backEnd.or.axis[0][2] + local[1] * backEnd.or.axis[1][2] + 
 		local[2] * backEnd.or.axis[2][2] + backEnd.or.origin[2];
 
-	VectorSubtract( world, backEnd.viewParms.or.origin, world );
+	vec_sub(3, world, backEnd.viewParms.or.origin, world );
 	d = DotProduct( world, backEnd.viewParms.or.axis[0] );
 
 	if ( d < 0 ) {

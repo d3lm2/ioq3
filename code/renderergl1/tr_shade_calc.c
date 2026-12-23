@@ -247,7 +247,7 @@ void RB_CalcMoveVertexes( deformStage_t *ds ) {
 
 	xyz = ( float * ) tess.xyz;
 	for ( i = 0; i < tess.numVertexes; i++, xyz += 4 ) {
-		VectorAdd( xyz, offset, xyz );
+		vec_add(3,  xyz, offset, xyz );
 	}
 }
 
@@ -278,7 +278,7 @@ void DeformText( const char *text ) {
 	bottom = 999999;
 	top = -999999;
 	for ( i = 0 ; i < 4 ; i++ ) {
-		VectorAdd( tess.xyz[i], mid, mid );
+		vec_add(3,  tess.xyz[i], mid, mid );
 		if ( tess.xyz[i][2] < bottom ) {
 			bottom = tess.xyz[i][2];
 		}
@@ -382,14 +382,14 @@ static void AutospriteDeform( void ) {
 		mid[1] = 0.25f * (xyz[1] + xyz[5] + xyz[9] + xyz[13]);
 		mid[2] = 0.25f * (xyz[2] + xyz[6] + xyz[10] + xyz[14]);
 
-		VectorSubtract( xyz, mid, delta );
+		vec_sub(3, xyz, mid, delta );
 		radius = VectorLength( delta ) * 0.707f;		// / sqrt(2)
 
 		VectorScale( leftDir, radius, left );
 		VectorScale( upDir, radius, up );
 
 		if ( backEnd.viewParms.isMirror ) {
-			VectorSubtract( vec3_origin, left, left );
+			vec_sub(3, vec3_origin, left, left );
 		}
 
 	  // compensate for scale in the axes if necessary
@@ -469,7 +469,7 @@ static void Autosprite2Deform( void ) {
 			v1 = xyz + 4 * edgeVerts[j][0];
 			v2 = xyz + 4 * edgeVerts[j][1];
 
-			VectorSubtract( v1, v2, temp );
+			vec_sub(3, v1, v2, temp );
 			
 			l = DotProduct( temp, temp );
 			if ( l < lengths[0] ) {
@@ -493,7 +493,7 @@ static void Autosprite2Deform( void ) {
 		}
 
 		// find the vector of the major axis
-		VectorSubtract( mid[1], mid[0], major );
+		vec_sub(3, mid[1], mid[0], major );
 
 		// cross this with the view direction to get minor axis
 		CrossProduct( major, forward, minor );
@@ -815,7 +815,7 @@ void RB_CalcFogTexCoords( float *st ) {
 	fog = tr.world->fogs + tess.fogNum;
 
 	// all fogging distance is based on world Z units
-	VectorSubtract( backEnd.or.origin, backEnd.viewParms.or.origin, local );
+	vec_sub(3, backEnd.or.origin, backEnd.viewParms.or.origin, local );
 	fogDistanceVector[0] = -backEnd.or.modelMatrix[2];
 	fogDistanceVector[1] = -backEnd.or.modelMatrix[6];
 	fogDistanceVector[2] = -backEnd.or.modelMatrix[10];
@@ -897,7 +897,7 @@ void RB_CalcEnvironmentTexCoords( float *st )
 
 	for (i = 0 ; i < tess.numVertexes ; i++, v += 4, normal += 4, st += 2 ) 
 	{
-		VectorSubtract (backEnd.or.viewOrigin, v, viewer);
+		vec_sub(3,backEnd.or.viewOrigin, v, viewer);
 		VectorNormalizeFast (viewer);
 
 		d = DotProduct (normal, viewer);
@@ -1040,7 +1040,7 @@ void RB_CalcSpecularAlpha( unsigned char *alphas ) {
 	for (i = 0 ; i < numVertexes ; i++, v += 4, normal += 4, alphas += 4) {
 		float ilength;
 
-		VectorSubtract( lightOrigin, v, lightDir );
+		vec_sub(3, lightOrigin, v, lightDir );
 //		ilength = Q_rsqrt( DotProduct( lightDir, lightDir ) );
 		VectorNormalizeFast( lightDir );
 
@@ -1054,7 +1054,7 @@ void RB_CalcSpecularAlpha( unsigned char *alphas ) {
 		reflected[1] = normal[1]*2*d - lightDir[1];
 		reflected[2] = normal[2]*2*d - lightDir[2];
 
-		VectorSubtract (backEnd.or.viewOrigin, v, viewer);
+		vec_sub(3,backEnd.or.viewOrigin, v, viewer);
 		ilength = Q_rsqrt( DotProduct( viewer, viewer ) );
 		l = DotProduct (reflected, viewer);
 		l *= ilength;

@@ -361,7 +361,7 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 		//if the team mate is visible
 		if (BotEntityVisible(bs->entitynum, bs->eye, bs->viewangles, 360, bs->teammate)) {
 			//if close just stand still there
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(100)) {
 				trap_BotResetAvoidReach(bs->ms);
 				return qfalse;
@@ -408,7 +408,7 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 		if (BotEntityVisible(bs->entitynum, bs->eye, bs->viewangles, 360, bs->teammate)) {
 			//update visible time
 			bs->teammatevisible_time = FloatTime();
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(bs->formation_dist)) {
 				//
 				// if the client being followed bumps into this bot then
@@ -427,8 +427,8 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 								AngleVectors(entinfo.angles, dir, NULL, NULL);
 								dir[2] = 0;
 								VectorNormalize(dir);
-								//VectorSubtract(entinfo.origin, entinfo.lastvisorigin, dir);
-								VectorSubtract(bs->origin, entinfo.origin, dir2);
+								//vec_sub(3,entinfo.origin, entinfo.lastvisorigin, dir);
+								vec_sub(3,bs->origin, entinfo.origin, dir2);
 								VectorNormalize(dir2);
 								if (DotProduct(dir, dir2) > 0.7) {
 									// back up
@@ -470,14 +470,14 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 				}
 				//if just arrived look at the companion
 				if (bs->arrive_time > FloatTime() - 2) {
-					VectorSubtract(entinfo.origin, bs->origin, dir);
+					vec_sub(3,entinfo.origin, bs->origin, dir);
 					vectoangles(dir, bs->ideal_viewangles);
 					bs->ideal_viewangles[2] *= 0.5;
 				}
 				//else look strategically around for enemies
 				else if (random() < bs->thinktime * 0.8) {
 					BotRoamGoal(bs, target);
-					VectorSubtract(target, bs->origin, dir);
+					vec_sub(3,target, bs->origin, dir);
 					vectoangles(dir, bs->ideal_viewangles);
 					bs->ideal_viewangles[2] *= 0.5;
 				}
@@ -550,7 +550,7 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 			bs->ltgtype = 0;
 		}
 		//if very close... go away for some time
-		VectorSubtract(goal->origin, bs->origin, dir);
+		vec_sub(3,goal->origin, bs->origin, dir);
 		if (VectorLengthSquared(dir) < Square(70)) {
 			trap_BotResetAvoidReach(bs->ms);
 			bs->defendaway_time = FloatTime() + 3 + 3 * random();
@@ -641,7 +641,7 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 			bs->ltgtype = 0;
 		}
 		//if really near the camp spot
-		VectorSubtract(goal->origin, bs->origin, dir);
+		vec_sub(3,goal->origin, bs->origin, dir);
 		if (VectorLengthSquared(dir) < Square(60))
 		{
 			//if not arrived yet
@@ -656,7 +656,7 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 			//look strategically around for enemies
 			if (random() < bs->thinktime * 0.8) {
 				BotRoamGoal(bs, target);
-				VectorSubtract(target, bs->origin, dir);
+				vec_sub(3,target, bs->origin, dir);
 				vectoangles(dir, bs->ideal_viewangles);
 				bs->ideal_viewangles[2] *= 0.5;
 			}
@@ -944,7 +944,7 @@ int BotGetLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) 
 				bs->attackaway_time = FloatTime() + 3 + 5 * random();
 			}
 			// or very close to the obelisk
-			VectorSubtract(bs->origin, goal->origin, dir);
+			vec_sub(3,bs->origin, goal->origin, dir);
 			if (VectorLengthSquared(dir) < Square(60)) {
 				bs->attackaway_time = FloatTime() + 3 + 5 * random();
 			}
@@ -1086,7 +1086,7 @@ int BotLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) {
 			bs->leadbackup_time = FloatTime() + 2;
 		}
 		//distance towards the team mate
-		VectorSubtract(bs->origin, bs->lead_teamgoal.origin, dir);
+		vec_sub(3,bs->origin, bs->lead_teamgoal.origin, dir);
 		squaredist = VectorLengthSquared(dir);
 		//if backing up towards the team mate
 		if (bs->leadbackup_time > FloatTime()) {
@@ -1112,7 +1112,7 @@ int BotLongTermGoal(bot_state_t *bs, int tfl, int retreat, bot_goal_t *goal) {
 					bs->leadmessage_time = FloatTime();
 				}
 				//look at the team mate
-				VectorSubtract(entinfo.origin, bs->origin, dir);
+				vec_sub(3,entinfo.origin, bs->origin, dir);
 				vectoangles(dir, bs->ideal_viewangles);
 				bs->ideal_viewangles[2] *= 0.5;
 				//just wait for the team mate
@@ -1344,7 +1344,7 @@ void BotClearPath(bot_state_t *bs, bot_moveresult_t *moveresult) {
 			BotAI_GetEntityState(bs->kamikazebody, &state);
 			VectorCopy(state.pos.trBase, target);
 			target[2] += 8;
-			VectorSubtract(target, bs->eye, dir);
+			vec_sub(3,target, bs->eye, dir);
 			vectoangles(dir, moveresult->ideal_viewangles);
 			//
 			moveresult->weapon = BotSelectActivateWeapon(bs);
@@ -1381,7 +1381,7 @@ void BotClearPath(bot_state_t *bs, bot_moveresult_t *moveresult) {
 		bestmine = -1;
 		for (i = 0; i < bs->numproxmines; i++) {
 			BotAI_GetEntityState(bs->proxmines[i], &state);
-			VectorSubtract(state.pos.trBase, bs->origin, dir);
+			vec_sub(3,state.pos.trBase, bs->origin, dir);
 			dist = VectorLength(dir);
 			if (dist < bestdist) {
 				bestdist = dist;
@@ -1397,7 +1397,7 @@ void BotClearPath(bot_state_t *bs, bot_moveresult_t *moveresult) {
 			BotAI_GetEntityState(bs->proxmines[bestmine], &state);
 			VectorCopy(state.pos.trBase, target);
 			target[2] += 2;
-			VectorSubtract(target, bs->eye, dir);
+			vec_sub(3,target, bs->eye, dir);
 			vectoangles(dir, moveresult->ideal_viewangles);
 			// if the bot has a weapon that does splash damage
 			if (bs->inventory[INVENTORY_PLASMAGUN] > 0 && bs->inventory[INVENTORY_CELLS] > 0)
@@ -1498,7 +1498,7 @@ int AINode_Seek_ActivateEntity(bot_state_t *bs) {
 			targetvisible = qtrue;
 			// if holding the right weapon
 			if (bs->cur_ps.weapon == bs->activatestack->weapon) {
-				VectorSubtract(bs->activatestack->target, bs->eye, dir);
+				vec_sub(3,bs->activatestack->target, bs->eye, dir);
 				vectoangles(dir, ideal_viewangles);
 				// if the bot is pretty close with its aim
 				if (InFieldOfVision(bs->viewangles, 20, ideal_viewangles)) {
@@ -1580,7 +1580,7 @@ int AINode_Seek_ActivateEntity(bot_state_t *bs) {
 	if (bs->activatestack->shoot) {
 		// if the view angles aren't yet used for the movement
 		if (!(moveresult.flags & MOVERESULT_MOVEMENTVIEW)) {
-			VectorSubtract(bs->activatestack->target, bs->eye, dir);
+			vec_sub(3,bs->activatestack->target, bs->eye, dir);
 			vectoangles(dir, moveresult.ideal_viewangles);
 			moveresult.flags |= MOVERESULT_MOVEMENTVIEW;
 		}
@@ -1604,14 +1604,14 @@ int AINode_Seek_ActivateEntity(bot_state_t *bs) {
 	else if (moveresult.flags & MOVERESULT_WAITING) {
 		if (random() < bs->thinktime * 0.8) {
 			BotRoamGoal(bs, target);
-			VectorSubtract(target, bs->origin, dir);
+			vec_sub(3,target, bs->origin, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 			bs->ideal_viewangles[2] *= 0.5;
 		}
 	}
 	else if (!(bs->flags & BFL_IDEALVIEWSET)) {
 		if (trap_BotMovementViewTarget(bs->ms, goal, bs->tfl, 300, target)) {
-			VectorSubtract(target, bs->origin, dir);
+			vec_sub(3,target, bs->origin, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 		}
 		else {
@@ -1739,7 +1739,7 @@ int AINode_Seek_NBG(bot_state_t *bs) {
 	else if (moveresult.flags & MOVERESULT_WAITING) {
 		if (random() < bs->thinktime * 0.8) {
 			BotRoamGoal(bs, target);
-			VectorSubtract(target, bs->origin, dir);
+			vec_sub(3,target, bs->origin, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 			bs->ideal_viewangles[2] *= 0.5;
 		}
@@ -1747,7 +1747,7 @@ int AINode_Seek_NBG(bot_state_t *bs) {
 	else if (!(bs->flags & BFL_IDEALVIEWSET)) {
 		if (!trap_BotGetSecondGoal(bs->gs, &goal)) trap_BotGetTopGoal(bs->gs, &goal);
 		if (trap_BotMovementViewTarget(bs->ms, &goal, bs->tfl, 300, target)) {
-			VectorSubtract(target, bs->origin, dir);
+			vec_sub(3,target, bs->origin, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 		}
 		//FIXME: look at cluster portals?
@@ -1932,14 +1932,14 @@ int AINode_Seek_LTG(bot_state_t *bs)
 	else if (moveresult.flags & MOVERESULT_WAITING) {
 		if (random() < bs->thinktime * 0.8) {
 			BotRoamGoal(bs, target);
-			VectorSubtract(target, bs->origin, dir);
+			vec_sub(3,target, bs->origin, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 			bs->ideal_viewangles[2] *= 0.5;
 		}
 	}
 	else if (!(bs->flags & BFL_IDEALVIEWSET)) {
 		if (trap_BotMovementViewTarget(bs->ms, &goal, bs->tfl, 300, target)) {
-			VectorSubtract(target, bs->origin, dir);
+			vec_sub(3,target, bs->origin, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 		}
 		//FIXME: look at cluster portals?
@@ -1948,7 +1948,7 @@ int AINode_Seek_LTG(bot_state_t *bs)
 		}
 		else if (random() < bs->thinktime * 0.8) {
 			BotRoamGoal(bs, target);
-			VectorSubtract(target, bs->origin, dir);
+			vec_sub(3,target, bs->origin, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 			bs->ideal_viewangles[2] *= 0.5;
 		}
@@ -2263,7 +2263,7 @@ int AINode_Battle_Chase(bot_state_t *bs)
 		}
 		else {
 			if (trap_BotMovementViewTarget(bs->ms, &goal, bs->tfl, 300, target)) {
-				VectorSubtract(target, bs->origin, dir);
+				vec_sub(3,target, bs->origin, dir);
 				vectoangles(dir, bs->ideal_viewangles);
 			}
 			else {
@@ -2456,7 +2456,7 @@ int AINode_Battle_Retreat(bot_state_t *bs) {
 		}
 		else {
 			if (trap_BotMovementViewTarget(bs->ms, &goal, bs->tfl, 300, target)) {
-				VectorSubtract(target, bs->origin, dir);
+				vec_sub(3,target, bs->origin, dir);
 				vectoangles(dir, bs->ideal_viewangles);
 			}
 			else {
@@ -2603,7 +2603,7 @@ int AINode_Battle_NBG(bot_state_t *bs) {
 		}
 		else {
 			if (trap_BotMovementViewTarget(bs->ms, &goal, bs->tfl, 300, target)) {
-				VectorSubtract(target, bs->origin, dir);
+				vec_sub(3,target, bs->origin, dir);
 				vectoangles(dir, bs->ideal_viewangles);
 			}
 			else {

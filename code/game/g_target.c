@@ -260,7 +260,7 @@ void target_laser_think (gentity_t *self) {
 	if ( self->enemy ) {
 		VectorMA (self->enemy->s.origin, 0.5, self->enemy->r.mins, point);
 		VectorMA (point, 0.5, self->enemy->r.maxs, point);
-		VectorSubtract (point, self->s.origin, self->movedir);
+		vec_sub(3,point, self->s.origin, self->movedir);
 		VectorNormalize (self->movedir);
 	}
 

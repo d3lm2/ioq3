@@ -546,7 +546,7 @@ static float UI_MovedirAdjustment( playerInfo_t *pi ) {
 	vec3_t		relativeAngles;
 	vec3_t		moveVector;
 
-	VectorSubtract( pi->viewAngles, pi->moveAngles, relativeAngles );
+	vec_sub(3, pi->viewAngles, pi->moveAngles, relativeAngles );
 	AngleVectors( relativeAngles, moveVector, NULL, NULL );
 	if ( Q_fabs( moveVector[0] ) < 0.01 ) {
 		moveVector[0] = 0.0;

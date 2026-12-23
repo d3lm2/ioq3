@@ -168,7 +168,7 @@ qboolean SpheresIntersect(vec3_t origin1, float radius1, vec3_t origin2, float r
 	float radiusSum = radius1 + radius2;
 	vec3_t diff;
 	
-	VectorSubtract(origin1, origin2, diff);
+	vec_sub(3,origin1, origin2, diff);
 
 	if (DotProduct(diff, diff) <= radiusSum * radiusSum)
 	{
@@ -185,7 +185,7 @@ void BoundingSphereOfSpheres(vec3_t origin1, float radius1, vec3_t origin2, floa
 	VectorScale(origin1, 0.5f, origin3);
 	VectorMA(origin3, 0.5f, origin2, origin3);
 
-	VectorSubtract(origin1, origin2, diff);
+	vec_sub(3,origin1, origin2, diff);
 	*radius3 = VectorLength(diff) * 0.5f + MAX(radius1, radius2);
 }
 

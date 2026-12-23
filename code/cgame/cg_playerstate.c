@@ -132,7 +132,7 @@ void CG_DamageFeedback( int yawByte, int pitchByte, int damage ) {
 		angles[ROLL] = 0;
 
 		AngleVectors( angles, dir, NULL, NULL );
-		VectorSubtract( vec3_origin, dir, dir );
+		vec_sub(3, vec3_origin, dir, dir );
 
 		front = DotProduct (dir, cg.refdef.viewaxis[0] );
 		left = DotProduct (dir, cg.refdef.viewaxis[1] );

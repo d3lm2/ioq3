@@ -92,8 +92,8 @@ void	RemoveColinearPoints (winding_t *w)
 	{
 		j = (i+1)%w->numpoints;
 		k = (i+w->numpoints-1)%w->numpoints;
-		VectorSubtract (w->p[j], w->p[i], v1);
-		VectorSubtract (w->p[i], w->p[k], v2);
+		vec_sub(3,w->p[j], w->p[i], v1);
+		vec_sub(3,w->p[i], w->p[k], v2);
 		VectorNormalize2(v1,v1);
 		VectorNormalize2(v2,v2);
 		if (DotProduct(v1, v2) < 0.999)
@@ -120,8 +120,8 @@ void WindingPlane (winding_t *w, vec3_t normal, vec_t *dist)
 {
 	vec3_t	v1, v2;
 
-	VectorSubtract (w->p[1], w->p[0], v1);
-	VectorSubtract (w->p[2], w->p[0], v2);
+	vec_sub(3,w->p[1], w->p[0], v1);
+	vec_sub(3,w->p[2], w->p[0], v2);
 	CrossProduct (v2, v1, normal);
 	VectorNormalize2(normal, normal);
 	*dist = DotProduct (w->p[0], normal);
@@ -142,8 +142,8 @@ vec_t	WindingArea (winding_t *w)
 	total = 0;
 	for (i=2 ; i<w->numpoints ; i++)
 	{
-		VectorSubtract (w->p[i-1], w->p[0], d1);
-		VectorSubtract (w->p[i], w->p[0], d2);
+		vec_sub(3,w->p[i-1], w->p[0], d1);
+		vec_sub(3,w->p[i], w->p[0], d2);
 		CrossProduct (d1, d2, cross);
 		total += 0.5 * VectorLength ( cross );
 	}
@@ -188,7 +188,7 @@ void	WindingCenter (winding_t *w, vec3_t center)
 
 	VectorCopy (vec3_origin, center);
 	for (i=0 ; i<w->numpoints ; i++)
-		VectorAdd (w->p[i], center, center);
+		vec_add(3, w->p[i], center, center);
 
 	scale = 1.0/w->numpoints;
 	VectorScale (center, scale, center);
@@ -248,17 +248,17 @@ winding_t *BaseWindingForPlane (vec3_t normal, vec_t dist)
 // project a really big	axis aligned box onto the plane
 	w = AllocWinding (4);
 	
-	VectorSubtract (org, vright, w->p[0]);
-	VectorAdd (w->p[0], vup, w->p[0]);
+	vec_sub(3, org, vright, w->p[0]);
+	vec_add(3, w->p[0], vup, w->p[0]);
 	
-	VectorAdd (org, vright, w->p[1]);
-	VectorAdd (w->p[1], vup, w->p[1]);
+	vec_add(3, org, vright, w->p[1]);
+	vec_add(3, w->p[1], vup, w->p[1]);
 	
-	VectorAdd (org, vright, w->p[2]);
-	VectorSubtract (w->p[2], vup, w->p[2]);
+	vec_add(3, org, vright, w->p[2]);
+	vec_sub(3, w->p[2], vup, w->p[2]);
 	
-	VectorSubtract (org, vright, w->p[3]);
-	VectorSubtract (w->p[3], vup, w->p[3]);
+	vec_sub(3, org, vright, w->p[3]);
+	vec_sub(3, w->p[3], vup, w->p[3]);
 	
 	w->numpoints = 4;
 	
@@ -576,7 +576,7 @@ void CheckWinding (winding_t *w)
 	
 	// check the edge isn't degenerate
 		p2 = w->p[j];
-		VectorSubtract (p2, p1, dir);
+		vec_sub(3,p2, p1, dir);
 		
 		if (VectorLength (dir) < ON_EPSILON)
 			Com_Error (ERR_DROP, "CheckWinding: degenerate edge");
@@ -674,14 +674,14 @@ void	AddWindingToConvexHull( winding_t *w, winding_t **hull, vec3_t normal ) {
 		for ( j = 0 ; j < numHullPoints ; j++ ) {
 			k = ( j + 1 ) % numHullPoints;
 
-			VectorSubtract( hullPoints[k], hullPoints[j], dir );
+			vec_sub(3, hullPoints[k], hullPoints[j], dir );
 			VectorNormalize2( dir, dir );
 			CrossProduct( normal, dir, hullDirs[j] );
 		}
 
 		outside = qfalse;
 		for ( j = 0 ; j < numHullPoints ; j++ ) {
-			VectorSubtract( p, hullPoints[j], dir );
+			vec_sub(3, p, hullPoints[j], dir );
 			d = DotProduct( dir, hullDirs[j] );
 			if ( d >= ON_EPSILON ) {
 				outside = qtrue;

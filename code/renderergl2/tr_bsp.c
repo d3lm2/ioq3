@@ -843,9 +843,9 @@ static void ParseMesh ( dsurface_t *ds, drawVert_t *verts, float *hdrVertColors,
 		bounds[0][i] = LittleFloat( ds->lightmapVecs[0][i] );
 		bounds[1][i] = LittleFloat( ds->lightmapVecs[1][i] );
 	}
-	VectorAdd( bounds[0], bounds[1], bounds[1] );
+	vec_add(3,  bounds[0], bounds[1], bounds[1] );
 	VectorScale( bounds[1], 0.5f, grid->lodOrigin );
-	VectorSubtract( bounds[0], grid->lodOrigin, tmpVec );
+	vec_sub(3, bounds[0], grid->lodOrigin, tmpVec );
 	grid->lodRadius = VectorLength( tmpVec );
 
 	surf->cullinfo.type = CULLINFO_BOX | CULLINFO_SPHERE;
@@ -2147,7 +2147,7 @@ static	void R_LoadFogs( lump_t *l, lump_t *brushesLump, lump_t *sidesLump ) {
 		} else {
 			out->hasSurface = qtrue;
 			planeNum = LittleLong( sides[ firstSide + sideNum ].planeNum );
-			VectorSubtract( vec3_origin, s_worldData.planes[ planeNum ].normal, out->surface );
+			vec_sub(3, vec3_origin, s_worldData.planes[ planeNum ].normal, out->surface );
 			out->surface[3] = -s_worldData.planes[ planeNum ].dist;
 		}
 
@@ -2912,13 +2912,13 @@ void RE_LoadWorldMap( const char *name ) {
 				int ibounds[2][3], x, y, z, goodSamples, numSamples;
 				vec3_t lightOrigin;
 
-				VectorSubtract( ci->bounds[0], w->lightGridOrigin, lightOrigin );
+				vec_sub(3, ci->bounds[0], w->lightGridOrigin, lightOrigin );
 
 				ibounds[0][0] = floor(lightOrigin[0] * w->lightGridInverseSize[0]);
 				ibounds[0][1] = floor(lightOrigin[1] * w->lightGridInverseSize[1]);
 				ibounds[0][2] = floor(lightOrigin[2] * w->lightGridInverseSize[2]);
 
-				VectorSubtract( ci->bounds[1], w->lightGridOrigin, lightOrigin );
+				vec_sub(3, ci->bounds[1], w->lightGridOrigin, lightOrigin );
 
 				ibounds[1][0] = ceil(lightOrigin[0] * w->lightGridInverseSize[0]);
 				ibounds[1][1] = ceil(lightOrigin[1] * w->lightGridInverseSize[1]);

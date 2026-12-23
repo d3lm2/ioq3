@@ -128,8 +128,8 @@ float AAS_FaceArea(aas_face_t *face)
 		edgenum = aasworld.edgeindex[face->firstedge + i];
 		side = edgenum < 0;
 		edge = &aasworld.edges[abs(edgenum)];
-		VectorSubtract(aasworld.vertexes[edge->v[side]], v, d1);
-		VectorSubtract(aasworld.vertexes[edge->v[!side]], v, d2);
+		vec_sub(3,aasworld.vertexes[edge->v[side]], v, d1);
+		vec_sub(3,aasworld.vertexes[edge->v[!side]], v, d2);
 		CrossProduct(d1, d2, cross);
 		total += 0.5 * VectorLength(cross);
 	} //end for
@@ -228,9 +228,9 @@ int AAS_GetJumpPadInfo(int ent, vec3_t areastart, vec3_t absmins, vec3_t absmaxs
 	if (model[0]) modelnum = atoi(model+1);
 	else modelnum = 0;
 	AAS_BSPModelMinsMaxsOrigin(modelnum, angles, absmins, absmaxs, origin);
-	VectorAdd(origin, absmins, absmins);
-	VectorAdd(origin, absmaxs, absmaxs);
-	VectorAdd(absmins, absmaxs, origin);
+	vec_add(3, origin, absmins, absmins);
+	vec_add(3, origin, absmaxs, absmaxs);
+	vec_add(3, absmins, absmaxs, origin);
 	VectorScale (origin, 0.5, origin);
 
 	//get the start areas
@@ -272,7 +272,7 @@ int AAS_GetJumpPadInfo(int ent, vec3_t areastart, vec3_t absmins, vec3_t absmaxs
 		return qfalse;
 	} //end if
 	// set s.origin2 to the push velocity
-	VectorSubtract ( ent2origin, origin, velocity);
+	vec_sub(3, ent2origin, origin, velocity);
 	dist = VectorNormalize( velocity);
 	forward = dist / time;
 	//FIXME: why multiply by 1.1
@@ -302,8 +302,8 @@ int AAS_BestReachableFromJumpPadArea(vec3_t origin, vec3_t mins, vec3_t maxs)
 #else
 	bot_visualizejumppads = LibVarValue("bot_visualizejumppads", "0");
 #endif
-	VectorAdd(origin, mins, bboxmins);
-	VectorAdd(origin, maxs, bboxmaxs);
+	vec_add(3, origin, mins, bboxmins);
+	vec_add(3, origin, maxs, bboxmaxs);
 	for (ent = AAS_NextBSPEntity(0); ent; ent = AAS_NextBSPEntity(ent))
 	{
 		if (!AAS_ValueForBSPEpairKey(ent, "classname", classname, MAX_EPAIRKEY)) continue;
@@ -432,11 +432,11 @@ int AAS_BestReachableArea(vec3_t origin, vec3_t mins, vec3_t maxs, vec3_t goalor
 	// because the bot will have to move towards the item origin anyway
 	VectorCopy(origin, goalorigin);
 	//
-	VectorAdd(origin, mins, absmins);
-	VectorAdd(origin, maxs, absmaxs);
+	vec_add(3, origin, mins, absmins);
+	vec_add(3, origin, maxs, absmaxs);
 	//add bounding box size
-	//VectorSubtract(absmins, bbmaxs, absmins);
-	//VectorSubtract(absmaxs, bbmins, absmaxs);
+	//vec_sub(3,absmins, bbmaxs, absmins);
+	//vec_sub(3,absmaxs, bbmins, absmaxs);
 	//link an invalid (-1) entity
 	areas = AAS_LinkEntityClientBBox(absmins, absmaxs, -1, PRESENCE_CROUCH);
 	//get the reachable link area
@@ -573,8 +573,8 @@ void AAS_FaceCenter(int facenum, vec3_t center)
 	for (i = 0; i < face->numedges; i++)
 	{
 		edge = &aasworld.edges[abs(aasworld.edgeindex[face->firstedge + i])];
-		VectorAdd(center, aasworld.vertexes[edge->v[0]], center);
-		VectorAdd(center, aasworld.vertexes[edge->v[1]], center);
+		vec_add(3, center, aasworld.vertexes[edge->v[0]], center);
+		vec_add(3, center, aasworld.vertexes[edge->v[1]], center);
 	} //end for
 	scale = 0.5 / face->numedges;
 	VectorScale(center, scale, center);
@@ -805,7 +805,7 @@ int AAS_NearbySolidOrGap(vec3_t start, vec3_t end)
 	vec3_t dir, testpoint;
 	int areanum;
 
-	VectorSubtract(end, start, dir);
+	vec_sub(3,end, start, dir);
 	dir[2] = 0;
 	VectorNormalize(dir);
 	VectorMA(end, 48, dir, testpoint);
@@ -963,11 +963,11 @@ int AAS_Reachability_EqualFloorHeight(int area1num, int area2num)
 					side = edgenum < 0;
 					edge = &aasworld.edges[abs(edgenum)];
 					//get the length of the edge
-					VectorSubtract(aasworld.vertexes[edge->v[1]],
+					vec_sub(3,aasworld.vertexes[edge->v[1]],
 								aasworld.vertexes[edge->v[0]], dir);
 					length = VectorLength(dir);
 					//get the start point
-					VectorAdd(aasworld.vertexes[edge->v[0]],
+					vec_add(3, aasworld.vertexes[edge->v[0]],
 								aasworld.vertexes[edge->v[1]], start);
 					VectorScale(start, 0.5, start);
 					VectorCopy(start, end);
@@ -975,7 +975,7 @@ int AAS_Reachability_EqualFloorHeight(int area1num, int area2num)
 					//and the start point several units inside area1
 					//NOTE: normal is pointing into area2 because the
 					//face edges are stored counter clockwise
-					VectorSubtract(aasworld.vertexes[edge->v[side]],
+					vec_sub(3,aasworld.vertexes[edge->v[side]],
 								aasworld.vertexes[edge->v[!side]], edgevec);
 					plane2 = &aasworld.planes[face2->planenum];
 					CrossProduct(edgevec, plane2->normal, normal);
@@ -1140,7 +1140,7 @@ int AAS_Reachability_Step_Barrier_WaterJump_WalkOffLedge(int area1num, int area2
 			//get a vertical plane through the edge
 			//NOTE: normal is pointing into area 2 because the
 			//face edges are stored counter clockwise
-			VectorSubtract(v2, v1, edgevec);
+			vec_sub(3,v2, v1, edgevec);
 			CrossProduct(edgevec, invgravity, normal);
 			VectorNormalize(normal);
 			dist = DotProduct(normal, v1);
@@ -1267,9 +1267,9 @@ int AAS_Reachability_Step_Barrier_WaterJump_WalkOffLedge(int area1num, int area2
 					if (dist1 > dist2 - 1 && dist1 < dist2 + 1)
 					{
 						dist = dist1;
-						VectorAdd(p1area1, p2area1, start);
+						vec_add(3, p1area1, p2area1, start);
 						VectorScale(start, 0.5, start);
-						VectorAdd(p1area2, p2area2, end);
+						vec_add(3, p1area2, p2area2, end);
 						VectorScale(end, 0.5, end);
 					} //end if
 					else if (dist1 < dist2)
@@ -1285,7 +1285,7 @@ int AAS_Reachability_Step_Barrier_WaterJump_WalkOffLedge(int area1num, int area2
 						VectorCopy(p2area2, end);
 					} //end else
 					//get the length of the overlapping part of the edges of the two areas
-					VectorSubtract(p2area2, p1area2, dir);
+					vec_sub(3,p2area2, p1area2, dir);
 					length = VectorLength(dir);
 					//
 					if (groundface1->faceflags & FACE_GROUND)
@@ -1607,7 +1607,7 @@ float VectorDistance(vec3_t v1, vec3_t v2)
 {
 	vec3_t dir;
 
-	VectorSubtract(v2, v1, dir);
+	vec_sub(3,v2, v1, dir);
 	return VectorLength(dir);
 } //end of the function VectorDistance
 //===========================================================================
@@ -1621,8 +1621,8 @@ int VectorBetweenVectors(vec3_t v, vec3_t v1, vec3_t v2)
 {
 	vec3_t dir1, dir2;
 
-	VectorSubtract(v, v1, dir1);
-	VectorSubtract(v, v2, dir2);
+	vec_sub(3,v, v1, dir1);
+	vec_sub(3,v, v2, dir2);
 	return (DotProduct(dir1, dir2) <= 0);
 } //end of the function VectorBetweenVectors
 //===========================================================================
@@ -1634,7 +1634,7 @@ int VectorBetweenVectors(vec3_t v, vec3_t v1, vec3_t v2)
 //===========================================================================
 void VectorMiddle(vec3_t v1, vec3_t v2, vec3_t middle)
 {
-	VectorAdd(v1, v2, middle);
+	vec_add(3, v1, v2, middle);
 	VectorScale(middle, 0.5, middle);
 } //end of the function VectorMiddle
 //===========================================================================
@@ -1658,8 +1658,8 @@ float AAS_ClosestEdgePoints(vec3_t v1, vec3_t v2, vec3_t v3, vec3_t v4,
 	int founddist;
 
 	//edge vectors
-	VectorSubtract(v2, v1, dir1);
-	VectorSubtract(v4, v3, dir2);
+	vec_sub(3,v2, v1, dir1);
+	vec_sub(3,v4, v3, dir2);
 	//get the horizontal directions
 	dir1[2] = 0;
 	dir2[2] = 0;
@@ -1834,8 +1834,8 @@ float AAS_ClosestEdgePoints(vec3_t v1, vec3_t v2, vec3_t v3, vec3_t v4,
 	int founddist;
 
 	//edge vectors
-	VectorSubtract(v2, v1, dir1);
-	VectorSubtract(v4, v3, dir2);
+	vec_sub(3,v2, v1, dir1);
+	vec_sub(3,v4, v3, dir2);
 	//get the horizontal directions
 	dir1[2] = 0;
 	dir2[2] = 0;
@@ -2207,13 +2207,13 @@ int AAS_Reachability_Jump(int area1num, int area2num)
 			traveltype = TRAVEL_JUMP;
 			//
 			//NOTE: test if the horizontal distance isn't too small
-			VectorSubtract(bestend, beststart, dir);
+			vec_sub(3,bestend, beststart, dir);
 			dir[2] = 0;
 			if (VectorLength(dir) < 10)
 				return qfalse;
 		} //end if
 		//
-		VectorSubtract(bestend, beststart, dir);
+		vec_sub(3,bestend, beststart, dir);
 		VectorNormalize(dir);
 		VectorMA(beststart, 1, dir, teststart);
 		//
@@ -2268,7 +2268,7 @@ int AAS_Reachability_Jump(int area1num, int area2num)
 		else
 			cmdmove[2] = 0;
 		//
-		VectorSubtract(bestend, beststart, dir);
+		vec_sub(3,bestend, beststart, dir);
 		dir[2] = 0;
 		VectorNormalize(dir);
 		CrossProduct(dir, up, sidewards);
@@ -2281,12 +2281,12 @@ int AAS_Reachability_Jump(int area1num, int area2num)
 		{
 			//
 			if (i == 1)
-				VectorAdd(testend, sidewards, testend);
+				vec_add(3, testend, sidewards, testend);
 			else if (i == 2)
-				VectorSubtract(bestend, sidewards, testend);
+				vec_sub(3,bestend, sidewards, testend);
 			else
 				VectorCopy(bestend, testend);
-			VectorSubtract(testend, beststart, dir);
+			vec_sub(3,testend, beststart, dir);
 			dir[2] = 0;
 			VectorNormalize(dir);
 			VectorScale(dir, speed, velocity);
@@ -2333,7 +2333,7 @@ int AAS_Reachability_Jump(int area1num, int area2num)
 		VectorCopy(bestend, lreach->end);
 		lreach->traveltype = traveltype;
 
-		VectorSubtract(bestend, beststart, dir);
+		vec_sub(3,bestend, beststart, dir);
 		height = dir[2];
 		dir[2] = 0;
 		if ((traveltype & TRAVELTYPE_MASK) == TRAVEL_WALKOFFLEDGE && height > VectorLength(dir))
@@ -2449,7 +2449,7 @@ int AAS_Reachability_Ladder(int area1num, int area2num)
 		//
 		VectorCopy(aasworld.vertexes[sharededge->v[firstv]], v1);
 		VectorCopy(aasworld.vertexes[sharededge->v[!firstv]], v2);
-		VectorAdd(v1, v2, area1point);
+		vec_add(3, v1, v2, area1point);
 		VectorScale(area1point, 0.5, area1point);
 		VectorCopy(area1point, area2point);
 		//
@@ -2458,7 +2458,7 @@ int AAS_Reachability_Ladder(int area1num, int area2num)
 		plane2 = &aasworld.planes[ladderface2->planenum ^ (ladderface2num < 0)];
 		//
 		//get the points really into the areas
-		VectorSubtract(v2, v1, sharededgevec);
+		vec_sub(3,v2, v1, sharededgevec);
 		CrossProduct(plane1->normal, sharededgevec, dir);
 		VectorNormalize(dir);
 		//NOTE: 32 because that's larger than 16 (bot bbox x,y)
@@ -2560,7 +2560,7 @@ int AAS_Reachability_Ladder(int area1num, int area2num)
 				VectorCopy(aasworld.vertexes[edge1->v[0]], v1);
 				VectorCopy(aasworld.vertexes[edge1->v[1]], v2);
 				//
-				VectorAdd(v1, v2, mid);
+				vec_add(3, v1, v2, mid);
 				VectorScale(mid, 0.5, mid);
 				//
 				if (mid[2] < lowestpoint[2])
@@ -2888,10 +2888,10 @@ void AAS_Reachability_Teleport(void)
 		//botimport.Print(PRT_MESSAGE, "teleporter brush origin at %f %f %f\n", origin[0], origin[1], origin[2]);
 		//botimport.Print(PRT_MESSAGE, "teleporter brush mins = %f %f %f\n", mins[0], mins[1], mins[2]);
 		//botimport.Print(PRT_MESSAGE, "teleporter brush maxs = %f %f %f\n", maxs[0], maxs[1], maxs[2]);
-		VectorAdd(origin, mins, mins);
-		VectorAdd(origin, maxs, maxs);
+		vec_add(3, origin, mins, mins);
+		vec_add(3, origin, maxs, maxs);
 		//
-		VectorAdd(mins, maxs, mid);
+		vec_add(3, mins, maxs, mid);
 		VectorScale(mid, 0.5, mid);
 		//link an invalid (-1) entity
 		areas = AAS_LinkEntityClientBBox(mins, maxs, -1, PRESENCE_CROUCH);
@@ -2989,11 +2989,11 @@ void AAS_Reachability_Elevator(void)
 			pos2[2] -= height;
 			//
 			//get a point just above the plat in the bottom position
-			VectorAdd(mins, maxs, mids);
+			vec_add(3, mins, maxs, mids);
 			VectorMA(pos2, 0.5, mids, platbottom);
 			platbottom[2] = maxs[2] - (pos1[2] - pos2[2]) + 2;
 			//get a point just above the plat in the top position
-			VectorAdd(mins, maxs, mids);
+			vec_add(3, mins, maxs, mids);
 			VectorMA(pos2, 0.5, mids, plattop);
 			plattop[2] = maxs[2] + 2;
 			//
@@ -3011,7 +3011,7 @@ void AAS_Reachability_Elevator(void)
 			//
 			//botimport.Print(PRT_MESSAGE, "platbottom[2] = %1.1f plattop[2] = %1.1f\n", platbottom[2], plattop[2]);
 			//
-			VectorAdd(mins, maxs, mids);
+			vec_add(3, mins, maxs, mids);
 			VectorScale(mids, 0.5, mids);
 			//
 			xvals[0] = mins[0]; xvals[1] = mids[0]; xvals[2] = maxs[0]; xvals[3] = mids[0];
@@ -3101,7 +3101,7 @@ void AAS_Reachability_Elevator(void)
 						//if there already exists reachability between the areas
 						if (AAS_ReachabilityExists(area1num, area2num)) continue;
 						//if the reachability start is within the elevator bounding box
-						VectorSubtract(bottomorg, platbottom, dir);
+						vec_sub(3,bottomorg, platbottom, dir);
 						VectorNormalize(dir);
 						dir[0] = bottomorg[0] + 24 * dir[0];
 						dir[1] = bottomorg[1] + 24 * dir[1];
@@ -3216,7 +3216,7 @@ aas_lreachability_t *AAS_FindFaceReachabilities(vec3_t *facepoints, int numpoint
 			VectorCopy(tmp, bestend);
 		} //end if
 		//
-		VectorSubtract(bestend, beststart, hordir);
+		vec_sub(3,bestend, beststart, hordir);
 		hordir[2] = 0;
 		hordist = VectorLength(hordir);
 		//
@@ -3310,10 +3310,10 @@ void AAS_Reachability_FuncBobbing(void)
 		//
 		AAS_BSPModelMinsMaxsOrigin(modelnum, angles, mins, maxs, NULL);
 		//
-		VectorAdd(mins, origin, mins);
-		VectorAdd(maxs, origin, maxs);
+		vec_add(3, mins, origin, mins);
+		vec_add(3, maxs, origin, maxs);
 		//
-		VectorAdd(mins, maxs, mid);
+		vec_add(3, mins, maxs, mid);
 		VectorScale(mid, 0.5, mid);
 		VectorCopy(mid, origin);
 		//
@@ -3426,7 +3426,7 @@ void AAS_Reachability_FuncBobbing(void)
 					//
 					if (i == 0) VectorCopy(move_start_top, org);
 					else VectorCopy(move_end_top, org);
-					VectorSubtract(startreach->start, org, dir);
+					vec_sub(3,startreach->start, org, dir);
 					dir[2] = 0;
 					VectorNormalize(dir);
 					VectorCopy(startreach->start, start);
@@ -3527,14 +3527,14 @@ void AAS_Reachability_JumpPad(void)
 		if (model[0]) modelnum = atoi(model+1);
 		else modelnum = 0;
 		AAS_BSPModelMinsMaxsOrigin(modelnum, angles, absmins, absmaxs, origin);
-		VectorAdd(origin, absmins, absmins);
-		VectorAdd(origin, absmaxs, absmaxs);
+		vec_add(3, origin, absmins, absmins);
+		vec_add(3, origin, absmaxs, absmaxs);
 		//
 #ifdef REACH_DEBUG
 		botimport.Print(PRT_MESSAGE, "absmins = %f %f %f\n", absmins[0], absmins[1], absmins[2]);
 		botimport.Print(PRT_MESSAGE, "absmaxs = %f %f %f\n", absmaxs[0], absmaxs[1], absmaxs[2]);
 #endif REACH_DEBUG
-		VectorAdd(absmins, absmaxs, origin);
+		vec_add(3, absmins, absmaxs, origin);
 		VectorScale (origin, 0.5, origin);
 
 		//get the start areas
@@ -3576,7 +3576,7 @@ void AAS_Reachability_JumpPad(void)
 			continue;
 		} //end if
 		// set s.origin2 to the push velocity
-		VectorSubtract ( ent2origin, origin, velocity);
+		vec_sub(3, ent2origin, origin, velocity);
 		dist = VectorNormalize( velocity);
 		forward = dist / time;
 		//FIXME: why multiply by 1.1
@@ -3710,7 +3710,7 @@ void AAS_Reachability_JumpPad(void)
 				if (ret && speed < 150)
 				{
 					//direction towards the face center
-					VectorSubtract(facecenter, areastart, dir);
+					vec_sub(3,facecenter, areastart, dir);
 					dir[2] = 0;
 					//hordist = VectorNormalize(dir);
 					//if (hordist < 1.6 * facecenter[2] - areastart[2])
@@ -3830,7 +3830,7 @@ int AAS_Reachability_Grapple(int area1num, int area2num)
 		if (!(face2->faceflags & FACE_SOLID)) continue;
 		//direction towards the first vertex of the face
 		v = aasworld.vertexes[aasworld.edges[abs(aasworld.edgeindex[face2->firstedge])].v[0]];
-		VectorSubtract(v, areastart, dir);
+		vec_sub(3,v, areastart, dir);
 		//if the face plane is facing away
 		if (DotProduct(aasworld.planes[face2->planenum].normal, dir) > 0) continue;
 		//get the center of the face
@@ -3840,7 +3840,7 @@ int AAS_Reachability_Grapple(int area1num, int area2num)
 		//only use vertical faces or downward facing faces
 		if (DotProduct(aasworld.planes[face2->planenum].normal, down) < 0) continue;
 		//direction towards the face center
-		VectorSubtract(facecenter, areastart, dir);
+		vec_sub(3,facecenter, areastart, dir);
 		//
 		z = dir[2];
 		dir[2] = 0;
@@ -3860,12 +3860,12 @@ int AAS_Reachability_Grapple(int area1num, int area2num)
 		if ((bsptrace.surface.flags & SURF_SKY) || (bsptrace.fraction * 500 > 32)) continue;
 		//trace a full bounding box from the area center on the ground to
 		//the center of the face
-		VectorSubtract(facecenter, areastart, dir);
+		vec_sub(3,facecenter, areastart, dir);
 		VectorNormalize(dir);
 		VectorMA(areastart, 4, dir, start);
 		VectorCopy(bsptrace.endpos, end);
 		trace = AAS_TraceClientBBox(start, end, PRESENCE_NORMAL, -1);
-		VectorSubtract(trace.endpos, facecenter, dir);
+		vec_sub(3,trace.endpos, facecenter, dir);
 		if (VectorLength(dir) > 24) continue;
 		//
 		VectorCopy(trace.endpos, start);
@@ -3904,7 +3904,7 @@ int AAS_Reachability_Grapple(int area1num, int area2num)
 		//VectorCopy(facecenter, lreach->end);
 		VectorCopy(bsptrace.endpos, lreach->end);
 		lreach->traveltype = TRAVEL_GRAPPLEHOOK;
-		VectorSubtract(lreach->end, lreach->start, dir);
+		vec_sub(3,lreach->end, lreach->start, dir);
 		lreach->traveltime = aassettings.rs_startgrapple + VectorLength(dir) * 0.25;
 		lreach->next = areareachability[area1num];
 		areareachability[area1num] = lreach;
@@ -4054,7 +4054,7 @@ int AAS_Reachability_WeaponJump(int area1num, int area2num)
 			if (ret && speed < 300)
 			{
 				//direction towards the face center
-				VectorSubtract(facecenter, areastart, dir);
+				vec_sub(3,facecenter, areastart, dir);
 				dir[2] = 0;
 				//hordist = VectorNormalize(dir);
 				//if (hordist < 1.6 * (facecenter[2] - areastart[2]))
@@ -4212,11 +4212,11 @@ void AAS_Reachability_WalkOffLedge(int areanum)
 						//
 						plane = &aasworld.planes[face1->planenum];
 						//get the points really into the areas
-						VectorSubtract(v2, v1, sharededgevec);
+						vec_sub(3,v2, v1, sharededgevec);
 						CrossProduct(plane->normal, sharededgevec, dir);
 						VectorNormalize(dir);
 						//
-						VectorAdd(v1, v2, mid);
+						vec_add(3, v1, v2, mid);
 						VectorScale(mid, 0.5, mid);
 						VectorMA(mid, 8, dir, mid);
 						//

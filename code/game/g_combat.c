@@ -218,9 +218,9 @@ void LookAtKiller( gentity_t *self, gentity_t *inflictor, gentity_t *attacker ) 
 	vec3_t		dir;
 
 	if ( attacker && attacker != self ) {
-		VectorSubtract (attacker->s.pos.trBase, self->s.pos.trBase, dir);
+		vec_sub(3,attacker->s.pos.trBase, self->s.pos.trBase, dir);
 	} else if ( inflictor && inflictor != self ) {
-		VectorSubtract (inflictor->s.pos.trBase, self->s.pos.trBase, dir);
+		vec_sub(3,inflictor->s.pos.trBase, self->s.pos.trBase, dir);
 	} else {
 		self->client->ps.stats[STAT_DEAD_YAW] = self->s.angles[YAW];
 		return;
@@ -382,7 +382,7 @@ void CheckAlmostCapture( gentity_t *self, gentity_t *attacker ) {
 		// if we found the destination flag and it's not picked up
 		if (ent && !(ent->r.svFlags & SVF_NOCLIENT) ) {
 			// if the player was *very* close
-			VectorSubtract( self->client->ps.origin, ent->s.origin, dir );
+			vec_sub(3, self->client->ps.origin, ent->s.origin, dir );
 			if ( VectorLength(dir) < 200 ) {
 				self->client->ps.persistant[PERS_PLAYEREVENTS] ^= PLAYEREVENT_HOLYSHIT;
 				if ( attacker->client ) {
@@ -415,7 +415,7 @@ void CheckAlmostScored( gentity_t *self, gentity_t *attacker ) {
 		// if we found the destination obelisk
 		if ( ent ) {
 			// if the player was *very* close
-			VectorSubtract( self->client->ps.origin, ent->s.origin, dir );
+			vec_sub(3, self->client->ps.origin, ent->s.origin, dir );
 			if ( VectorLength(dir) < 200 ) {
 				self->client->ps.persistant[PERS_PLAYEREVENTS] ^= PLAYEREVENT_HOLYSHIT;
 				if ( attacker->client ) {
@@ -756,7 +756,7 @@ int G_InvulnerabilityEffect( gentity_t *targ, vec3_t dir, vec3_t point, vec3_t i
 	n = RaySphereIntersections( targ->client->ps.origin, INVUL_RADIUS, point, vec, intersections);
 	if (n > 0) {
 		impact = G_TempEntity( targ->client->ps.origin, EV_INVUL_IMPACT );
-		VectorSubtract(intersections[0], targ->client->ps.origin, vec);
+		vec_sub(3,intersections[0], targ->client->ps.origin, vec);
 		vectoangles(vec, impact->s.angles);
 		impact->s.angles[0] += 90;
 		if (impact->s.angles[0] > 360)
@@ -893,7 +893,7 @@ void G_Damage( gentity_t *targ, gentity_t *inflictor, gentity_t *attacker,
 		mass = 200;
 
 		VectorScale (dir, g_knockback.value * (float)knockback / mass, kvel);
-		VectorAdd (targ->client->ps.velocity, kvel, targ->client->ps.velocity);
+		vec_add(3, targ->client->ps.velocity, kvel, targ->client->ps.velocity);
 
 		// set the timer so that the other client can't cancel
 		// out the movement immediately
@@ -1064,7 +1064,7 @@ qboolean CanDamage (gentity_t *targ, vec3_t origin) {
 
 	// use the midpoint of the bounds instead of the origin, because
 	// bmodels may have their origin is 0,0,0
-	VectorAdd (targ->r.absmin, targ->r.absmax, midpoint);
+	vec_add(3, targ->r.absmin, targ->r.absmax, midpoint);
 	VectorScale (midpoint, 0.5, midpoint);
 
 	VectorCopy(midpoint, dest);
@@ -1209,7 +1209,7 @@ qboolean G_RadiusDamage ( vec3_t origin, gentity_t *attacker, float damage, floa
 			if( LogAccuracyHit( ent, attacker ) ) {
 				hitClient = qtrue;
 			}
-			VectorSubtract (ent->r.currentOrigin, origin, dir);
+			vec_sub(3,ent->r.currentOrigin, origin, dir);
 			// push the center of mass higher than the origin so players
 			// get knocked into the air more
 			dir[2] += 24;

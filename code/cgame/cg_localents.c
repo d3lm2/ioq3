@@ -378,7 +378,7 @@ static void CG_AddMoveScaleFade( localEntity_t *le ) {
 
 	// if the view would be "inside" the sprite, kill the sprite
 	// so it doesn't add too much overdraw
-	VectorSubtract( re->origin, cg.refdef.vieworg, delta );
+	vec_sub(3, re->origin, cg.refdef.vieworg, delta );
 	len = VectorLength( delta );
 	if ( len < le->radius ) {
 		CG_FreeLocalEntity( le );
@@ -414,7 +414,7 @@ static void CG_AddScaleFade( localEntity_t *le ) {
 
 	// if the view would be "inside" the sprite, kill the sprite
 	// so it doesn't add too much overdraw
-	VectorSubtract( re->origin, cg.refdef.vieworg, delta );
+	vec_sub(3, re->origin, cg.refdef.vieworg, delta );
 	len = VectorLength( delta );
 	if ( len < le->radius ) {
 		CG_FreeLocalEntity( le );
@@ -454,7 +454,7 @@ static void CG_AddFallScaleFade( localEntity_t *le ) {
 
 	// if the view would be "inside" the sprite, kill the sprite
 	// so it doesn't add too much overdraw
-	VectorSubtract( re->origin, cg.refdef.vieworg, delta );
+	vec_sub(3, re->origin, cg.refdef.vieworg, delta );
 	len = VectorLength( delta );
 	if ( len < le->radius ) {
 		CG_FreeLocalEntity( le );
@@ -756,7 +756,7 @@ void CG_AddScorePlum( localEntity_t *le ) {
 	VectorCopy(le->pos.trBase, origin);
 	origin[2] += 110 - c * 100;
 
-	VectorSubtract(cg.refdef.vieworg, origin, dir);
+	vec_sub(3,cg.refdef.vieworg, origin, dir);
 	CrossProduct(dir, up, vec);
 	VectorNormalize(vec);
 
@@ -764,7 +764,7 @@ void CG_AddScorePlum( localEntity_t *le ) {
 
 	// if the view would be "inside" the sprite, kill the sprite
 	// so it doesn't add too much overdraw
-	VectorSubtract( origin, cg.refdef.vieworg, delta );
+	vec_sub(3, origin, cg.refdef.vieworg, delta );
 	len = VectorLength( delta );
 	if ( len < 20 ) {
 		CG_FreeLocalEntity( le );

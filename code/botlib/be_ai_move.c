@@ -274,7 +274,7 @@ int BotFuzzyPointReachabilityArea(vec3_t origin)
 				{
 					if (AAS_AreaReachability(areas[j]))
 					{
-						VectorSubtract(points[j], origin, v);
+						vec_sub(3,points[j], origin, v);
 						dist = VectorLength(v);
 						if (dist < bestdist)
 						{
@@ -411,7 +411,7 @@ int BotReachabilityArea(vec3_t origin, int testground)
 					{
 						if (AAS_AreaReachability(areas[j]))
 						{
-							VectorSubtract(points[j], org, v);
+							vec_sub(3,points[j], org, v);
 							dist = VectorLength(v);
 							if (dist < bestdist)
 							{
@@ -622,12 +622,12 @@ float DistanceFromLineSquared(vec3_t p, vec3_t lp1, vec3_t lp2)
 			break;
 	if (j < 3) {
 		if (fabs(proj[j] - lp1[j]) < fabs(proj[j] - lp2[j]))
-			VectorSubtract(p, lp1, dir);
+			vec_sub(3,p, lp1, dir);
 		else
-			VectorSubtract(p, lp2, dir);
+			vec_sub(3,p, lp2, dir);
 		return VectorLengthSquared(dir);
 	}
-	VectorSubtract(p, proj, dir);
+	vec_sub(3,p, proj, dir);
 	return VectorLengthSquared(dir);
 } //end of the function DistanceFromLineSquared
 //===========================================================================
@@ -639,7 +639,7 @@ float DistanceFromLineSquared(vec3_t p, vec3_t lp1, vec3_t lp2)
 float VectorDistanceSquared(vec3_t p1, vec3_t p2)
 {
 	vec3_t dir;
-	VectorSubtract(p2, p1, dir);
+	vec_sub(3,p2, p1, dir);
 	return VectorLengthSquared(dir);
 } //end of the function VectorDistanceSquared
 //===========================================================================
@@ -821,7 +821,7 @@ int BotAddToTarget(vec3_t start, vec3_t end, float maxdist, float *dist, vec3_t 
 	vec3_t dir;
 	float curdist;
 
-	VectorSubtract(end, start, dir);
+	vec_sub(3,end, start, dir);
 	curdist = VectorNormalize(dir);
 	if (*dist + curdist < maxdist)
 	{
@@ -983,7 +983,7 @@ void MoverBottomCenter(aas_reachability_t *reach, vec3_t bottomcenter)
 		botimport.Print(PRT_MESSAGE, "no entity with model %d\n", modelnum);
 	} //end if
 	//get a point just above the plat in the bottom position
-	VectorAdd(mins, maxs, mids);
+	vec_add(3, mins, maxs, mids);
 	VectorMA(origin, 0.5, mids, bottomcenter);
 	bottomcenter[2] = reach->start[2];
 } //end of the function MoverBottomCenter
@@ -1509,7 +1509,7 @@ bot_moveresult_t BotTravel_Swim(bot_movestate_t *ms, aas_reachability_t *reach)
 	bot_moveresult_t_cleared( result );
 
 	//swim straight to reachability end
-	VectorSubtract(reach->start, ms->origin, dir);
+	vec_sub(3,reach->start, ms->origin, dir);
 	VectorNormalize(dir);
 	//
 	BotCheckBlocked(ms, dir, qtrue, &result);
@@ -1535,7 +1535,7 @@ bot_moveresult_t BotTravel_WaterJump(bot_movestate_t *ms, aas_reachability_t *re
 	bot_moveresult_t_cleared( result );
 
 	//swim straight to reachability end
-	VectorSubtract(reach->end, ms->origin, dir);
+	vec_sub(3,reach->end, ms->origin, dir);
 	VectorCopy(dir, hordir);
 	hordir[2] = 0;
 	dir[2] += 15 + crandom() * 40;
@@ -1575,7 +1575,7 @@ bot_moveresult_t BotFinishTravel_WaterJump(bot_movestate_t *ms, aas_reachability
 	pnt[2] -= 32;	//extra for q2dm4 near red armor/mega health
 	if (!(AAS_PointContents(pnt) & (CONTENTS_LAVA|CONTENTS_SLIME|CONTENTS_WATER))) return result;
 	//swim straight to reachability end
-	VectorSubtract(reach->end, ms->origin, dir);
+	vec_sub(3,reach->end, ms->origin, dir);
 	dir[0] += crandom() * 10;
 	dir[1] += crandom() * 10;
 	dir[2] += 70 + crandom() * 10;
@@ -1602,11 +1602,11 @@ bot_moveresult_t BotTravel_WalkOffLedge(bot_movestate_t *ms, aas_reachability_t 
 	bot_moveresult_t_cleared( result );
 
 	//check if the bot is blocked by anything
-	VectorSubtract(reach->start, ms->origin, dir);
+	vec_sub(3,reach->start, ms->origin, dir);
 	VectorNormalize(dir);
 	BotCheckBlocked(ms, dir, qtrue, &result);
 	//if the reachability start and end are practically above each other
-	VectorSubtract(reach->end, reach->start, dir);
+	vec_sub(3,reach->end, reach->start, dir);
 	dir[2] = 0;
 	reachhordist = VectorLength(dir);
 	//walk straight to the reachability start
@@ -1672,8 +1672,8 @@ int BotAirControl(vec3_t origin, vec3_t velocity, vec3_t goal, vec3_t dir, float
 		if (vel[2] < 0 && org[2] + vel[2] < goal[2])
 		{
 			VectorScale(vel, (goal[2] - org[2]) / vel[2], vel);
-			VectorAdd(org, vel, org);
-			VectorSubtract(goal, org, dir);
+			vec_add(3, org, vel, org);
+			vec_sub(3,goal, org, dir);
 			dist = VectorNormalize(dir);
 			if (dist > 32) dist = 32;
 			*speed = 400 - (400 - 13 * dist);
@@ -1681,7 +1681,7 @@ int BotAirControl(vec3_t origin, vec3_t velocity, vec3_t goal, vec3_t dir, float
 		} //end if
 		else
 		{
-			VectorAdd(org, vel, org);
+			vec_add(3, org, vel, org);
 		} //end else
 	} //end for
 	VectorSet(dir, 0, 0, 0);
@@ -1701,10 +1701,10 @@ bot_moveresult_t BotFinishTravel_WalkOffLedge(bot_movestate_t *ms, aas_reachabil
 	bot_moveresult_t_cleared( result );
 
 	//
-	VectorSubtract(reach->end, ms->origin, dir);
+	vec_sub(3,reach->end, ms->origin, dir);
 	BotCheckBlocked(ms, dir, qtrue, &result);
 	//
-	VectorSubtract(reach->end, ms->origin, v);
+	vec_sub(3,reach->end, ms->origin, v);
 	v[2] = 0;
 	dist = VectorNormalize(v);
 	if (dist > 16) VectorMA(reach->end, 16, v, end);
@@ -1813,10 +1813,10 @@ bot_moveresult_t BotTravel_Jump(bot_movestate_t *ms, aas_reachability_t *reach)
 //	dist1 = BotGapDistance(start, hordir, ms->entitynum);
 //	if (dist1 && dist1 <= trace.fraction * 80) VectorMA(reach->start, dist1-20, hordir, trace.endpos);
 	//
-	VectorSubtract(ms->origin, reach->start, dir1);
+	vec_sub(3,ms->origin, reach->start, dir1);
 	dir1[2] = 0;
 	dist1 = VectorNormalize(dir1);
-	VectorSubtract(ms->origin, trace.endpos, dir2);
+	vec_sub(3,ms->origin, trace.endpos, dir2);
 	dir2[2] = 0;
 	dist2 = VectorNormalize(dir2);
 	//if just before the reachability start
@@ -1879,10 +1879,10 @@ bot_moveresult_t BotTravel_Jump(bot_movestate_t *ms, aas_reachability_t *reach)
 	} //end for
 	if (gapdist < 80) VectorMA(reach->start, gapdist, hordir, runstart);
 	//
-	VectorSubtract(ms->origin, reach->start, dir1);
+	vec_sub(3,ms->origin, reach->start, dir1);
 	dir1[2] = 0;
 	dist1 = VectorNormalize(dir1);
-	VectorSubtract(ms->origin, runstart, dir2);
+	vec_sub(3,ms->origin, runstart, dir2);
 	dir2[2] = 0;
 	dist2 = VectorNormalize(dir2);
 	//if just before the reachability start
@@ -1970,7 +1970,7 @@ bot_moveresult_t BotTravel_Ladder(bot_movestate_t *ms, aas_reachability_t *reach
 		// || !(ms->moveflags & MFL_ONGROUND))
 	{
 		//botimport.Print(PRT_MESSAGE, "against ladder or not on ground\n");
-		VectorSubtract(reach->end, ms->origin, dir);
+		vec_sub(3,reach->end, ms->origin, dir);
 		VectorNormalize(dir);
 		//set the ideal view angles, facing the ladder up or down
 		viewdir[0] = dir[0];
@@ -1986,7 +1986,7 @@ bot_moveresult_t BotTravel_Ladder(bot_movestate_t *ms, aas_reachability_t *reach
 /*	else
 	{
 		//botimport.Print(PRT_MESSAGE, "moving towards ladder\n");
-		VectorSubtract(reach->end, ms->origin, dir);
+		vec_sub(3,reach->end, ms->origin, dir);
 		//make sure the horizontal movement is large enough
 		VectorCopy(dir, hordir);
 		hordir[2] = 0;
@@ -2021,7 +2021,7 @@ bot_moveresult_t BotTravel_Teleport(bot_movestate_t *ms, aas_reachability_t *rea
 	if (ms->moveflags & MFL_TELEPORTED) return result;
 
 	//walk straight to center of the teleporter
-	VectorSubtract(reach->start, ms->origin, hordir);
+	vec_sub(3,reach->start, ms->origin, hordir);
 	if (!(ms->moveflags & MFL_SWIMMING)) hordir[2] = 0;
 	dist = VectorNormalize(hordir);
 	//
@@ -2060,7 +2060,7 @@ bot_moveresult_t BotTravel_Elevator(bot_movestate_t *ms, aas_reachability_t *rea
 			botimport.Print(PRT_MESSAGE, "bot moving to end\n");
 #endif //DEBUG_ELEVATOR
 			//move to the end point
-			VectorSubtract(reach->end, ms->origin, hordir);
+			vec_sub(3,reach->end, ms->origin, hordir);
 			hordir[2] = 0;
 			VectorNormalize(hordir);
 			if (!BotCheckBarrierJump(ms, hordir, 100))
@@ -2073,7 +2073,7 @@ bot_moveresult_t BotTravel_Elevator(bot_movestate_t *ms, aas_reachability_t *rea
 		else
 		{
 			MoverBottomCenter(reach, bottomcenter);
-			VectorSubtract(bottomcenter, ms->origin, hordir);
+			vec_sub(3,bottomcenter, ms->origin, hordir);
 			hordir[2] = 0;
 			dist = VectorNormalize(hordir);
 			//
@@ -2097,7 +2097,7 @@ bot_moveresult_t BotTravel_Elevator(bot_movestate_t *ms, aas_reachability_t *rea
 		botimport.Print(PRT_MESSAGE, "bot not on elevator\n");
 #endif //DEBUG_ELEVATOR
 		//if very near the reachability end
-		VectorSubtract(reach->end, ms->origin, dir);
+		vec_sub(3,reach->end, ms->origin, dir);
 		dist = VectorLength(dir);
 		if (dist < 64)
 		{
@@ -2116,7 +2116,7 @@ bot_moveresult_t BotTravel_Elevator(bot_movestate_t *ms, aas_reachability_t *rea
 			return result;
 		} //end if
 		//get direction and distance to reachability start
-		VectorSubtract(reach->start, ms->origin, dir1);
+		vec_sub(3,reach->start, ms->origin, dir1);
 		if (!(ms->moveflags & MFL_SWIMMING)) dir1[2] = 0;
 		dist1 = VectorNormalize(dir1);
 		//if the elevator isn't down
@@ -2147,7 +2147,7 @@ bot_moveresult_t BotTravel_Elevator(bot_movestate_t *ms, aas_reachability_t *rea
 		} //end if
 		//get direction and distance to elevator bottom center
 		MoverBottomCenter(reach, bottomcenter);
-		VectorSubtract(bottomcenter, ms->origin, dir2);
+		vec_sub(3,bottomcenter, ms->origin, dir2);
 		if (!(ms->moveflags & MFL_SWIMMING)) dir2[2] = 0;
 		dist2 = VectorNormalize(dir2);
 		//if very close to the reachability start or
@@ -2198,9 +2198,9 @@ bot_moveresult_t BotFinishTravel_Elevator(bot_movestate_t *ms, aas_reachability_
 
 	//
 	MoverBottomCenter(reach, bottomcenter);
-	VectorSubtract(bottomcenter, ms->origin, bottomdir);
+	vec_sub(3,bottomcenter, ms->origin, bottomdir);
 	//
-	VectorSubtract(reach->end, ms->origin, topdir);
+	vec_sub(3,reach->end, ms->origin, topdir);
 	//
 	if (fabs(bottomdir[2]) < fabs(topdir[2]))
 	{
@@ -2235,7 +2235,7 @@ void BotFuncBobStartEnd(aas_reachability_t *reach, vec3_t start, vec3_t end, vec
 		return;
 	} //end if
 	AAS_BSPModelMinsMaxsOrigin(modelnum, angles, mins, maxs, NULL);
-	VectorAdd(mins, maxs, mid);
+	vec_add(3, mins, maxs, mid);
 	VectorScale(mid, 0.5, mid);
 	VectorCopy(mid, start);
 	VectorCopy(mid, end);
@@ -2293,14 +2293,14 @@ bot_moveresult_t BotTravel_FuncBobbing(bot_movestate_t *ms, aas_reachability_t *
 		botimport.Print(PRT_MESSAGE, "bot on func_bobbing\n");
 #endif
 		//if near end point of reachability
-		VectorSubtract(bob_origin, bob_end, dir);
+		vec_sub(3,bob_origin, bob_end, dir);
 		if (VectorLength(dir) < 24)
 		{
 #ifdef DEBUG_FUNCBOB
 			botimport.Print(PRT_MESSAGE, "bot moving to reachability end\n");
 #endif
 			//move to the end point
-			VectorSubtract(reach->end, ms->origin, hordir);
+			vec_sub(3,reach->end, ms->origin, hordir);
 			hordir[2] = 0;
 			VectorNormalize(hordir);
 			if (!BotCheckBarrierJump(ms, hordir, 100))
@@ -2313,7 +2313,7 @@ bot_moveresult_t BotTravel_FuncBobbing(bot_movestate_t *ms, aas_reachability_t *
 		else
 		{
 			MoverBottomCenter(reach, bottomcenter);
-			VectorSubtract(bottomcenter, ms->origin, hordir);
+			vec_sub(3,bottomcenter, ms->origin, hordir);
 			hordir[2] = 0;
 			dist = VectorNormalize(hordir);
 			//
@@ -2337,7 +2337,7 @@ bot_moveresult_t BotTravel_FuncBobbing(bot_movestate_t *ms, aas_reachability_t *
 		botimport.Print(PRT_MESSAGE, "bot not ontop of func_bobbing\n");
 #endif
 		//if very near the reachability end
-		VectorSubtract(reach->end, ms->origin, dir);
+		vec_sub(3,reach->end, ms->origin, dir);
 		dist = VectorLength(dir);
 		if (dist < 64)
 		{
@@ -2359,11 +2359,11 @@ bot_moveresult_t BotTravel_FuncBobbing(bot_movestate_t *ms, aas_reachability_t *
 			return result;
 		} //end if
 		//get direction and distance to reachability start
-		VectorSubtract(reach->start, ms->origin, dir1);
+		vec_sub(3,reach->start, ms->origin, dir1);
 		if (!(ms->moveflags & MFL_SWIMMING)) dir1[2] = 0;
 		dist1 = VectorNormalize(dir1);
 		//if func_bobbing is Not its start position
-		VectorSubtract(bob_origin, bob_start, dir);
+		vec_sub(3,bob_origin, bob_start, dir);
 		if (VectorLength(dir) > 16)
 		{
 #ifdef DEBUG_FUNCBOB
@@ -2391,7 +2391,7 @@ bot_moveresult_t BotTravel_FuncBobbing(bot_movestate_t *ms, aas_reachability_t *
 		} //end if
 		//get direction and distance to func_bob bottom center
 		MoverBottomCenter(reach, bottomcenter);
-		VectorSubtract(bottomcenter, ms->origin, dir2);
+		vec_sub(3,bottomcenter, ms->origin, dir2);
 		if (!(ms->moveflags & MFL_SWIMMING)) dir2[2] = 0;
 		dist2 = VectorNormalize(dir2);
 		//if very close to the reachability start or
@@ -2444,12 +2444,12 @@ bot_moveresult_t BotFinishTravel_FuncBobbing(bot_movestate_t *ms, aas_reachabili
 	//
 	BotFuncBobStartEnd(reach, bob_start, bob_end, bob_origin);
 	//
-	VectorSubtract(bob_origin, bob_end, dir);
+	vec_sub(3,bob_origin, bob_end, dir);
 	dist = VectorLength(dir);
 	//if the func_bobbing is near the end
 	if (dist < 16)
 	{
-		VectorSubtract(reach->end, ms->origin, hordir);
+		vec_sub(3,reach->end, ms->origin, hordir);
 		if (!(ms->moveflags & MFL_SWIMMING)) hordir[2] = 0;
 		dist = VectorNormalize(hordir);
 		//
@@ -2464,7 +2464,7 @@ bot_moveresult_t BotFinishTravel_FuncBobbing(bot_movestate_t *ms, aas_reachabili
 	else
 	{
 		MoverBottomCenter(reach, bottomcenter);
-		VectorSubtract(bottomcenter, ms->origin, hordir);
+		vec_sub(3,bottomcenter, ms->origin, hordir);
 		if (!(ms->moveflags & MFL_SWIMMING)) hordir[2] = 0;
 		dist = VectorNormalize(hordir);
 		//
@@ -2582,7 +2582,7 @@ bot_moveresult_t BotTravel_Grapple(bot_movestate_t *ms, aas_reachability_t *reac
 		//
 		state = GrappleState(ms, reach);
 		//
-		VectorSubtract(reach->end, ms->origin, dir);
+		vec_sub(3,reach->end, ms->origin, dir);
 		dir[2] = 0;
 		dist = VectorLength(dir);
 		//if very close to the grapple end or the grappled is hooked and
@@ -2639,10 +2639,10 @@ bot_moveresult_t BotTravel_Grapple(bot_movestate_t *ms, aas_reachability_t *reac
 		//
 		ms->grapplevisible_time = AAS_Time();
 		//
-		VectorSubtract(reach->start, ms->origin, dir);
+		vec_sub(3, reach->start, ms->origin, dir);
 		if (!(ms->moveflags & MFL_SWIMMING)) dir[2] = 0;
-		VectorAdd(ms->origin, ms->viewoffset, org);
-		VectorSubtract(reach->end, org, viewdir);
+		vec_add(3, ms->origin, ms->viewoffset, org);
+		vec_sub(3, reach->end, org, viewdir);
 		//
 		dist = VectorNormalize(dir);
 		Vector2Angles(viewdir, result.ideal_viewangles);
@@ -2656,9 +2656,9 @@ bot_moveresult_t BotTravel_Grapple(bot_movestate_t *ms, aas_reachability_t *reac
 			botimport.Print(PRT_MESSAGE, "BotTravel_Grapple: activating grapple\n");
 #endif //DEBUG_GRAPPLE
 			//check if the grapple missile path is clear
-			VectorAdd(ms->origin, ms->viewoffset, org);
+			vec_add(3, ms->origin, ms->viewoffset, org);
 			trace = AAS_Trace(org, NULL, NULL, reach->end, ms->entitynum, CONTENTS_SOLID);
-			VectorSubtract(reach->end, trace.endpos, dir);
+			vec_sub(3, reach->end, trace.endpos, dir);
 			if (VectorLength(dir) > 16)
 			{
 				result.failure = qtrue;
@@ -2844,7 +2844,7 @@ bot_moveresult_t BotFinishTravel_WeaponJump(bot_movestate_t *ms, aas_reachabilit
 	if (!BotAirControl(ms->origin, ms->velocity, reach->end, hordir, &speed))
 	{
 		//go straight to the reachability end
-		VectorSubtract(reach->end, ms->origin, hordir);
+		vec_sub(3,reach->end, ms->origin, hordir);
 		hordir[2] = 0;
 		VectorNormalize(hordir);
 		speed = 400;

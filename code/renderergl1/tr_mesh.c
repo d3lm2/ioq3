@@ -254,7 +254,7 @@ int R_ComputeFogNum( md3Header_t *header, trRefEntity_t *ent ) {
 
 	// FIXME: non-normalized axis issues
 	md3Frame = ( md3Frame_t * ) ( ( byte * ) header + header->ofsFrames ) + ent->e.frame;
-	VectorAdd( ent->e.origin, md3Frame->localOrigin, localOrigin );
+	vec_add(3,  ent->e.origin, md3Frame->localOrigin, localOrigin );
 	for ( i = 1 ; i < tr.world->numfogs ; i++ ) {
 		fog = &tr.world->fogs[i];
 		for ( j = 0 ; j < 3 ; j++ ) {

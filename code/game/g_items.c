@@ -91,7 +91,7 @@ int Pickup_Powerup( gentity_t *ent, gentity_t *other ) {
     }
 
 		// if too far away, no sound
-		VectorSubtract( ent->s.pos.trBase, client->ps.origin, delta );
+		vec_sub(3, ent->s.pos.trBase, client->ps.origin, delta );
 		len = VectorNormalize( delta );
 		if ( len > 192 ) {
 			continue;
@@ -943,7 +943,7 @@ void G_BounceItem( gentity_t *ent, trace_t *trace ) {
 		return;
 	}
 
-	VectorAdd( ent->r.currentOrigin, trace->plane.normal, ent->r.currentOrigin);
+	vec_add(3,  ent->r.currentOrigin, trace->plane.normal, ent->r.currentOrigin);
 	VectorCopy( ent->r.currentOrigin, ent->s.pos.trBase );
 	ent->s.pos.trTime = level.time;
 }

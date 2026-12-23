@@ -192,7 +192,7 @@ void locateCamera( gentity_t *ent ) {
 	// see if the portal_camera has a target
 	target = G_PickTarget( owner->target );
 	if ( target ) {
-		VectorSubtract( target->s.origin, owner->s.origin, dir );
+		vec_sub(3, target->s.origin, owner->s.origin, dir );
 		VectorNormalize( dir );
 	} else {
 		G_SetMovedir( owner->s.angles, dir );
@@ -252,7 +252,7 @@ void Use_Shooter( gentity_t *ent, gentity_t *other, gentity_t *activator ) {
 
 	// see if we have a target
 	if ( ent->enemy ) {
-		VectorSubtract( ent->enemy->r.currentOrigin, ent->s.origin, dir );
+		vec_sub(3, ent->enemy->r.currentOrigin, ent->s.origin, dir );
 		VectorNormalize( dir );
 	} else {
 		VectorCopy( ent->movedir, dir );

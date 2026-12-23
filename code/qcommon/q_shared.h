@@ -789,14 +789,14 @@ static ID_INLINE vec_t VectorLengthSquared( const vec3_t v ) {
 static ID_INLINE vec_t Distance( const vec3_t p1, const vec3_t p2 ) {
 	vec3_t	v;
 
-	VectorSubtract (p2, p1, v);
+	vec_sub(3, p2, p1, v);
 	return VectorLength( v );
 }
 
 static ID_INLINE vec_t DistanceSquared( const vec3_t p1, const vec3_t p2 ) {
 	vec3_t	v;
 
-	VectorSubtract (p2, p1, v);
+	vec_sub(3, p2, p1, v);
 	return v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
 }
 
@@ -1069,7 +1069,7 @@ static ID_INLINE void AnglesToAxis( const vec3_t angles, vec3_t axis[3] ) {
 
 	// angle vectors returns "right" instead of "y axis"
 	AngleVectors( angles, axis[0], right, axis[2] );
-	VectorSubtract( vec3_origin, right, axis[1] );
+	vec_sub(3, vec3_origin, right, axis[1] );
 }
 
 static ID_INLINE void AxisClear( vec3_t axis[3] ) {
@@ -1399,8 +1399,8 @@ The normal will point out of the clock for clockwise ordered points
 static ID_INLINE qboolean PlaneFromPoints( vec4_t plane, const vec3_t a, const vec3_t b, const vec3_t c ) {
 	vec3_t	d1, d2;
 
-	VectorSubtract( b, a, d1 );
-	VectorSubtract( c, a, d2 );
+	vec_sub(3, b, a, d1 );
+	vec_sub(3, c, a, d2 );
 	CrossProduct( d2, d1, plane );
 	if ( VectorNormalize( plane ) == 0 ) {
 		return qfalse;

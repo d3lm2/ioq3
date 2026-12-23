@@ -312,9 +312,9 @@ float AAS_WeaponJumpZVelocity(vec3_t origin, float radiusdamage)
 	//trace a line to get the impact point
 	bsptrace = AAS_Trace(start, NULL, NULL, end, 1, CONTENTS_SOLID);
 	//calculate the damage the bot will get from the rocket impact
-	VectorAdd(botmins, botmaxs, v);
+	vec_add(3, botmins, botmaxs, v);
 	VectorMA(origin, 0.5, v, v);
-	VectorSubtract(bsptrace.endpos, v, v);
+	vec_sub(3,bsptrace.endpos, v, v);
 	//
 	points = radiusdamage - 0.5 * VectorLength(v);
 	if (points < 0) points = 0;
@@ -325,7 +325,7 @@ float AAS_WeaponJumpZVelocity(vec3_t origin, float radiusdamage)
 	//knockback is the same as the damage points
 	knockback = points;
 	//direction of the damage (from trace.endpos to bot origin)
-	VectorSubtract(origin, bsptrace.endpos, dir);
+	vec_sub(3,origin, bsptrace.endpos, dir);
 	VectorNormalize(dir);
 	//damage velocity
 	VectorScale(dir, 1600.0 * (float)knockback / mass, kvel);	//the rocket jump hack...
@@ -418,8 +418,8 @@ int AAS_ClipToBBox(aas_trace_t *trace, vec3_t start, vec3_t end, int presencetyp
 	vec3_t bboxmins, bboxmaxs, absmins, absmaxs, dir, mid;
 
 	AAS_PresenceTypeBoundingBox(presencetype, bboxmins, bboxmaxs);
-	VectorSubtract(mins, bboxmaxs, absmins);
-	VectorSubtract(maxs, bboxmins, absmaxs);
+	vec_sub(3,mins, bboxmaxs, absmins);
+	vec_sub(3,maxs, bboxmins, absmaxs);
 	//
 	VectorCopy(end, trace->endpos);
 	trace->fraction = 1;
@@ -429,7 +429,7 @@ int AAS_ClipToBBox(aas_trace_t *trace, vec3_t start, vec3_t end, int presencetyp
 		if (start[i] > absmaxs[i] && end[i] > absmaxs[i]) return qfalse;
 	} //end for
 	//check bounding box collision
-	VectorSubtract(end, start, dir);
+	vec_sub(3,end, start, dir);
 	frac = 1;
 	for (i = 0; i < 3; i++)
 	{
@@ -637,7 +637,7 @@ int AAS_ClientMovementPrediction(struct aas_clientmove_s *move,
 		j = 0;
 		do
 		{
-			VectorAdd(org, left_test_vel, end);
+			vec_add(3, org, left_test_vel, end);
 			//trace a bounding box
 			trace = AAS_TraceClientBBox(org, end, presencetype, entnum);
 			//
@@ -783,7 +783,7 @@ int AAS_ClientMovementPrediction(struct aas_clientmove_s *move,
 						plane2 = AAS_PlaneFromNum(steptrace.planenum);
 						if (DotProduct(plane2->normal, up) > phys_maxsteepness)
 						{
-							VectorSubtract(end, steptrace.endpos, left_test_vel);
+							vec_sub(3,end, steptrace.endpos, left_test_vel);
 							left_test_vel[2] = 0;
 							frame_test_vel[2] = 0;
 //#ifdef AAS_MOVE_DEBUG
@@ -1072,7 +1072,7 @@ int AAS_HorizontalVelocityForJump(float zvel, vec3_t start, vec3_t end, float *v
 	//time a player takes to fall the height
 	t = sqrt(height2fall / (0.5 * phys_gravity));
   	//direction from start to end
-	VectorSubtract(end, start, dir);
+	vec_sub(3,end, start, dir);
 	//
 	if ( (t + zvel / phys_gravity) == 0.0f ) {
 		*velocity = phys_maxvelocity;

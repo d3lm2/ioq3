@@ -263,7 +263,7 @@ static void PM_Accelerate( vec3_t wishdir, float wishspeed, float accel ) {
 	float		canPush;
 
 	VectorScale( wishdir, wishspeed, wishVelocity );
-	VectorSubtract( wishVelocity, pm->ps->velocity, pushDir );
+	vec_sub(3, wishVelocity, pm->ps->velocity, pushDir );
 	pushLen = VectorNormalize( pushDir );
 
 	canPush = accel*pml.frametime*wishspeed;
@@ -667,8 +667,8 @@ static void PM_GrappleMove( void ) {
 	float vlen;
 
 	VectorScale(pml.forward, -16, v);
-	VectorAdd(pm->ps->grapplePoint, v, v);
-	VectorSubtract(v, pm->ps->origin, vel);
+	vec_add(3, pm->ps->grapplePoint, v, v);
+	vec_sub(3,v, pm->ps->origin, vel);
 	vlen = VectorLength(vel);
 	VectorNormalize( vel );
 

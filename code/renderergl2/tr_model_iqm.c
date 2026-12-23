@@ -1192,9 +1192,9 @@ int R_ComputeIQMFogNum( iqmData_t *data, trRefEntity_t *ent ) {
 	} else {
 		bounds = defaultBounds;
 	}
-	VectorSubtract( bounds+3, bounds, diag );
+	vec_sub(3, bounds+3, bounds, diag );
 	VectorMA( bounds, 0.5f, diag, center );
-	VectorAdd( ent->e.origin, center, localOrigin );
+	vec_add(3,  ent->e.origin, center, localOrigin );
 	radius = 0.5f * VectorLength( diag );
 
 	for ( i = 1 ; i < tr.world->numfogs ; i++ ) {

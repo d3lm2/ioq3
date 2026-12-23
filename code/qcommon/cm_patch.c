@@ -86,8 +86,8 @@ The normal will point out of the clock for clockwise ordered points
 static qboolean CM_PlaneFromPoints( vec4_t plane, vec3_t a, vec3_t b, vec3_t c ) {
 	vec3_t	d1, d2;
 
-	VectorSubtract( b, a, d1 );
-	VectorSubtract( c, a, d2 );
+	vec_sub(3, b, a, d1 );
+	vec_sub(3, c, a, d2 );
 	CrossProduct( d2, d1, plane );
 	if ( VectorNormalize( plane ) == 0 ) {
 		return qfalse;
@@ -132,7 +132,7 @@ static qboolean	CM_NeedsSubdivision( vec3_t a, vec3_t b, vec3_t c ) {
 	}
 
 	// see if the curve is far enough away from the linear mid
-	VectorSubtract( cmid, lmid, delta );
+	vec_sub(3, cmid, lmid, delta );
 	dist = VectorLength( delta );
 	
 	return dist >= SUBDIVIDE_DISTANCE;
@@ -400,7 +400,7 @@ int CM_PlaneEqual(patchPlane_t *p, float plane[4], int *flipped) {
 		return qtrue;
 	}
 
-	VectorNegate(plane, invplane);
+	vec_neg(3, plane, invplane);
 	invplane[3] = -plane[3];
 
 	if (
@@ -749,7 +749,7 @@ static qboolean CM_ValidateFacet( facet_t *facet ) {
 		}
 		Vector4Copy( planes[ facet->borderPlanes[j] ].plane, plane );
 		if ( !facet->borderInward[j] ) {
-			VectorSubtract( vec3_origin, plane, plane );
+			vec_sub(3, vec3_origin, plane, plane );
 			plane[3] = -plane[3];
 		}
 		ChopWindingInPlace( &w, plane, plane[3], 0.1f );
@@ -798,7 +798,7 @@ void CM_AddFacetBevels( facet_t *facet ) {
 		Vector4Copy( planes[ facet->borderPlanes[j] ].plane, plane );
 
 		if ( !facet->borderInward[j] ) {
-			VectorSubtract( vec3_origin, plane, plane );
+			vec_sub(3, vec3_origin, plane, plane );
 			plane[3] = -plane[3];
 		}
 
@@ -852,7 +852,7 @@ void CM_AddFacetBevels( facet_t *facet ) {
 	for ( j = 0 ; j < w->numpoints ; j++ )
 	{
 		k = (j+1)%w->numpoints;
-		VectorSubtract (w->p[j], w->p[k], vec);
+		vec_sub(3,w->p[j], w->p[k], vec);
 		//if it's a degenerate edge
 		if (VectorNormalize (vec) < 0.5)
 			continue;
@@ -917,7 +917,7 @@ void CM_AddFacetBevels( facet_t *facet ) {
 					Vector4Copy(planes[facet->borderPlanes[facet->numBorders]].plane, newplane);
 					if (!facet->borderInward[facet->numBorders])
 					{
-						VectorNegate(newplane, newplane);
+						vec_neg(3, newplane, newplane);
 						newplane[3] = -newplane[3];
 					} //end if
 					ChopWindingInPlace( &w2, newplane, newplane[3], 0.1f );
@@ -1398,12 +1398,12 @@ void CM_TraceThroughPatchCollide( traceWork_t *tw, const struct patchCollide_s *
 			// find the closest point on the capsule to the plane
 			t = DotProduct( plane, tw->sphere.offset );
 			if ( t > 0.0f ) {
-				VectorSubtract( tw->start, tw->sphere.offset, startp );
-				VectorSubtract( tw->end, tw->sphere.offset, endp );
+				vec_sub(3, tw->start, tw->sphere.offset, startp );
+				vec_sub(3, tw->end, tw->sphere.offset, endp );
 			}
 			else {
-				VectorAdd( tw->start, tw->sphere.offset, startp );
-				VectorAdd( tw->end, tw->sphere.offset, endp );
+				vec_add(3, tw->start, tw->sphere.offset, startp );
+				vec_add(3, tw->end, tw->sphere.offset, endp );
 			}
 		}
 		else {
@@ -1423,7 +1423,7 @@ void CM_TraceThroughPatchCollide( traceWork_t *tw, const struct patchCollide_s *
 		for ( j = 0; j < facet->numBorders; j++ ) {
 			pcPlanes = &pc->planes[ facet->borderPlanes[j] ];
 			if (facet->borderInward[j]) {
-				VectorNegate(pcPlanes->plane, plane);
+				vec_neg(3, pcPlanes->plane, plane);
 				plane[3] = -pcPlanes->plane[3];
 			}
 			else {
@@ -1437,12 +1437,12 @@ void CM_TraceThroughPatchCollide( traceWork_t *tw, const struct patchCollide_s *
 				// find the closest point on the capsule to the plane
 				t = DotProduct( plane, tw->sphere.offset );
 				if ( t > 0.0f ) {
-					VectorSubtract( tw->start, tw->sphere.offset, startp );
-					VectorSubtract( tw->end, tw->sphere.offset, endp );
+					vec_sub(3, tw->start, tw->sphere.offset, startp );
+					vec_sub(3, tw->end, tw->sphere.offset, endp );
 				}
 				else {
-					VectorAdd( tw->start, tw->sphere.offset, startp );
-					VectorAdd( tw->end, tw->sphere.offset, endp );
+					vec_add(3, tw->start, tw->sphere.offset, startp );
+					vec_add(3, tw->end, tw->sphere.offset, endp );
 				}
 			}
 			else {
@@ -1526,10 +1526,10 @@ qboolean CM_PositionTestInPatchCollide( traceWork_t *tw, const struct patchColli
 			// find the closest point on the capsule to the plane
 			t = DotProduct( plane, tw->sphere.offset );
 			if ( t > 0 ) {
-				VectorSubtract( tw->start, tw->sphere.offset, startp );
+				vec_sub(3, tw->start, tw->sphere.offset, startp );
 			}
 			else {
-				VectorAdd( tw->start, tw->sphere.offset, startp );
+				vec_add(3, tw->start, tw->sphere.offset, startp );
 			}
 		}
 		else {
@@ -1545,7 +1545,7 @@ qboolean CM_PositionTestInPatchCollide( traceWork_t *tw, const struct patchColli
 		for ( j = 0; j < facet->numBorders; j++ ) {
 			pcPlanes = &pc->planes[ facet->borderPlanes[j] ];
 			if (facet->borderInward[j]) {
-				VectorNegate(pcPlanes->plane, plane);
+				vec_neg(3, pcPlanes->plane, plane);
 				plane[3] = -pcPlanes->plane[3];
 			}
 			else {
@@ -1559,10 +1559,10 @@ qboolean CM_PositionTestInPatchCollide( traceWork_t *tw, const struct patchColli
 				// find the closest point on the capsule to the plane
 				t = DotProduct( plane, tw->sphere.offset );
 				if ( t > 0.0f ) {
-					VectorSubtract( tw->start, tw->sphere.offset, startp );
+					vec_sub(3, tw->start, tw->sphere.offset, startp );
 				}
 				else {
-					VectorAdd( tw->start, tw->sphere.offset, startp );
+					vec_add(3, tw->start, tw->sphere.offset, startp );
 				}
 			}
 			else {
@@ -1662,7 +1662,7 @@ void CM_DrawDebugSurface( void (*drawPoly)(int color, int numPoints, float *poin
 
 			//planenum = facet->surfacePlane;
 			if ( inward ) {
-				VectorSubtract( vec3_origin, plane, plane );
+				vec_sub(3, vec3_origin, plane, plane );
 				plane[3] = -plane[3];
 			}
 
@@ -1673,7 +1673,7 @@ void CM_DrawDebugSurface( void (*drawPoly)(int color, int numPoints, float *poin
 				if (plane[n] > 0) v1[n] = maxs[n];
 				else v1[n] = mins[n];
 			} //end for
-			VectorNegate(plane, v2);
+			vec_neg(3, plane, v2);
 			plane[3] += fabs(DotProduct(v1, v2));
 			//*/
 
@@ -1694,7 +1694,7 @@ void CM_DrawDebugSurface( void (*drawPoly)(int color, int numPoints, float *poin
 
 				Vector4Copy( pc->planes[ curplanenum ].plane, plane );
 				if ( !curinward ) {
-					VectorSubtract( vec3_origin, plane, plane );
+					vec_sub(3, vec3_origin, plane, plane );
 					plane[3] = -plane[3];
 				}
 		//			if ( !facet->borderNoAdjust[j] ) {
@@ -1705,7 +1705,7 @@ void CM_DrawDebugSurface( void (*drawPoly)(int color, int numPoints, float *poin
 					if (plane[n] > 0) v1[n] = maxs[n];
 					else v1[n] = mins[n];
 				} //end for
-				VectorNegate(plane, v2);
+				vec_neg(3, plane, v2);
 				plane[3] -= fabs(DotProduct(v1, v2));
 
 				ChopWindingInPlace( &w, plane, plane[3], 0.1f );

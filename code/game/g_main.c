@@ -975,7 +975,7 @@ void FindIntermissionPoint( void ) {
 		if ( ent->target ) {
 			target = G_PickTarget( ent->target );
 			if ( target ) {
-				VectorSubtract( target->s.origin, level.intermission_origin, dir );
+				vec_sub(3, target->s.origin, level.intermission_origin, dir );
 				vectoangles( dir, level.intermission_angle );
 			}
 		}

@@ -117,7 +117,7 @@ static worldSector_t *SV_CreateworldSector( int depth, vec3_t mins, vec3_t maxs 
 		return anode;
 	}
 	
-	VectorSubtract (maxs, mins, size);
+	vec_sub(3,maxs, mins, size);
 	if (size[0] > size[1]) {
 		anode->axis = 0;
 	} else {
@@ -265,8 +265,8 @@ void SV_LinkEntity( sharedEntity_t *gEnt ) {
 		}
 	} else {
 		// normal
-		VectorAdd (origin, gEnt->r.mins, gEnt->r.absmin);	
-		VectorAdd (origin, gEnt->r.maxs, gEnt->r.absmax);
+		vec_add(3, origin, gEnt->r.mins, gEnt->r.absmin);	
+		vec_add(3, origin, gEnt->r.maxs, gEnt->r.absmax);
 	}
 
 	// because movement is clipped an epsilon away from an actual edge,

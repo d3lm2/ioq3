@@ -84,8 +84,8 @@ qboolean SpotWouldTelefrag( gentity_t *spot ) {
 	gentity_t	*hit;
 	vec3_t		mins, maxs;
 
-	VectorAdd( spot->s.origin, playerMins, mins );
-	VectorAdd( spot->s.origin, playerMaxs, maxs );
+	vec_add(3,  spot->s.origin, playerMins, mins );
+	vec_add(3,  spot->s.origin, playerMaxs, maxs );
 	num = trap_EntitiesInBox( mins, maxs, touch, MAX_GENTITIES );
 
 	for (i=0 ; i<num ; i++) {
@@ -120,7 +120,7 @@ gentity_t *SelectNearestDeathmatchSpawnPoint( vec3_t from ) {
 
 	while ((spot = G_Find (spot, FOFS(classname), "info_player_deathmatch")) != NULL) {
 
-		VectorSubtract( spot->s.origin, from, delta );
+		vec_sub(3, spot->s.origin, from, delta );
 		dist = VectorLength( delta );
 		if ( dist < nearestDist ) {
 			nearestDist = dist;
@@ -203,7 +203,7 @@ gentity_t *SelectRandomFurthestSpawnPoint ( vec3_t avoidPoint, vec3_t origin, ve
 			continue;
 		}
 
-		VectorSubtract( spot->s.origin, avoidPoint, delta );
+		vec_sub(3, spot->s.origin, avoidPoint, delta );
 		dist = VectorLength( delta );
 
 		for (i = 0; i < numSpots; i++)

@@ -127,7 +127,7 @@ static	int	neighbors[8][2] = {
 
 	wrapWidth = qfalse;
 	for ( i = 0 ; i < height ; i++ ) {
-		VectorSubtract( ctrl[i][0].xyz, ctrl[i][width-1].xyz, delta );
+		vec_sub(3, ctrl[i][0].xyz, ctrl[i][width-1].xyz, delta );
 		len = VectorLengthSquared( delta );
 		if ( len > 1.0 ) {
 			break;
@@ -139,7 +139,7 @@ static	int	neighbors[8][2] = {
 
 	wrapHeight = qfalse;
 	for ( i = 0 ; i < width ; i++ ) {
-		VectorSubtract( ctrl[0][i].xyz, ctrl[height-1][i].xyz, delta );
+		vec_sub(3, ctrl[0][i].xyz, ctrl[height-1][i].xyz, delta );
 		len = VectorLengthSquared( delta );
 		if ( len > 1.0 ) {
 			break;
@@ -179,7 +179,7 @@ static	int	neighbors[8][2] = {
 					if ( x < 0 || x >= width || y < 0 || y >= height ) {
 						break;					// edge of patch
 					}
-					VectorSubtract( ctrl[y][x].xyz, base, temp );
+					vec_sub(3, ctrl[y][x].xyz, base, temp );
 					if ( VectorNormalize( temp ) < 0.001f ) {
 						continue;				// degenerate edge, get more dist
 					} else {
@@ -199,7 +199,7 @@ static	int	neighbors[8][2] = {
 				if ( VectorNormalize( normal ) < 0.001f ) {
 					continue;
 				}
-				VectorAdd( normal, sum, sum );
+				vec_add(3,  normal, sum, sum );
 			}
 			//if ( count == 0 ) {
 			//	printf("bad normal\n");
@@ -326,9 +326,9 @@ srfGridMesh_t *R_CreateSurfaceGridMesh(int width, int height,
 	}
 
 	// compute local origin and bounds
-	VectorAdd( grid->meshBounds[0], grid->meshBounds[1], grid->localOrigin );
+	vec_add(3,  grid->meshBounds[0], grid->meshBounds[1], grid->localOrigin );
 	VectorScale( grid->localOrigin, 0.5f, grid->localOrigin );
-	VectorSubtract( grid->meshBounds[0], grid->localOrigin, tmpVec );
+	vec_sub(3, grid->meshBounds[0], grid->localOrigin, tmpVec );
 	grid->meshRadius = VectorLength( tmpVec );
 
 	VectorCopy( grid->localOrigin, grid->lodOrigin );
@@ -402,13 +402,13 @@ srfGridMesh_t *R_SubdividePatchToGrid( int width, int height,
 				// using dist-from-line will not account for internal
 				// texture warping, but it gives a lot less polygons than
 				// dist-from-midpoint
-				VectorSubtract( midxyz, ctrl[i][j].xyz, midxyz );
-				VectorSubtract( ctrl[i][j+2].xyz, ctrl[i][j].xyz, dirVector );
+				vec_sub(3, midxyz, ctrl[i][j].xyz, midxyz );
+				vec_sub(3, ctrl[i][j+2].xyz, ctrl[i][j].xyz, dirVector );
 				VectorNormalize( dirVector );
 
 				d = DotProduct( midxyz, dirVector );
 				VectorScale( dirVector, d, projected );
-				VectorSubtract( midxyz, projected, midxyz2);
+				vec_sub(3, midxyz, projected, midxyz2);
 				len = VectorLengthSquared( midxyz2 );			// we will do the sqrt later
 				if ( len > maxLen ) {
 					maxLen = len;

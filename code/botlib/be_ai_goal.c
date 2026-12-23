@@ -994,7 +994,7 @@ void BotFindEntityForLevelItem(levelitem_t *li)
 		if (ic->iteminfo[li->iteminfo].modelindex == modelindex)
 		{
 			//check if the entity is very close
-			VectorSubtract(li->origin, entinfo.origin, dir);
+			vec_sub(3,li->origin, entinfo.origin, dir);
 			if (VectorLength(dir) < 30)
 			{
 				//found an entity for this level item
@@ -1107,7 +1107,7 @@ void BotUpdateEntityItems(void)
 			if (ic->iteminfo[li->iteminfo].modelindex == modelindex)
 			{
 				//check if the entity is very close
-				VectorSubtract(li->origin, entinfo.origin, dir);
+				vec_sub(3,li->origin, entinfo.origin, dir);
 				if (VectorLength(dir) < 30)
 				{
 					//found an entity for this level item
@@ -1621,13 +1621,13 @@ int BotTouchingGoal(vec3_t origin, bot_goal_t *goal)
 	vec3_t safety_mins = {0, 0, 0}; //{-4, -4, 0};
 
 	AAS_PresenceTypeBoundingBox(PRESENCE_NORMAL, boxmins, boxmaxs);
-	VectorSubtract(goal->mins, boxmaxs, absmins);
-	VectorSubtract(goal->maxs, boxmins, absmaxs);
-	VectorAdd(absmins, goal->origin, absmins);
-	VectorAdd(absmaxs, goal->origin, absmaxs);
+	vec_sub(3,goal->mins, boxmaxs, absmins);
+	vec_sub(3,goal->maxs, boxmins, absmaxs);
+	vec_add(3, absmins, goal->origin, absmins);
+	vec_add(3, absmaxs, goal->origin, absmaxs);
 	//make the box a little smaller for safety
-	VectorSubtract(absmaxs, safety_maxs, absmaxs);
-	VectorSubtract(absmins, safety_mins, absmins);
+	vec_sub(3,absmaxs, safety_maxs, absmaxs);
+	vec_sub(3,absmins, safety_mins, absmins);
 
 	for (i = 0; i < 3; i++)
 	{
@@ -1649,9 +1649,9 @@ int BotItemGoalInVisButNotVisible(int viewer, vec3_t eye, vec3_t viewangles, bot
 
 	if (!(goal->flags & GFL_ITEM)) return qfalse;
 	//
-	VectorAdd(goal->mins, goal->mins, middle);
+	vec_add(3, goal->mins, goal->mins, middle);
 	VectorScale(middle, 0.5, middle);
-	VectorAdd(goal->origin, middle, middle);
+	vec_add(3, goal->origin, middle, middle);
 	//
 	trace = AAS_Trace(eye, NULL, NULL, middle, viewer, CONTENTS_SOLID);
 	//if the goal middle point is visible

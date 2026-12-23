@@ -511,8 +511,8 @@ void BotCTFSeekGoals(bot_state_t *bs) {
 			bs->ordered = qfalse;
 			//
 			switch(BotTeam(bs)) {
-				case TEAM_RED: VectorSubtract(bs->origin, ctf_blueflag.origin, dir); break;
-				case TEAM_BLUE: VectorSubtract(bs->origin, ctf_redflag.origin, dir); break;
+				case TEAM_RED: vec_sub(3,bs->origin, ctf_blueflag.origin, dir); break;
+				case TEAM_BLUE: vec_sub(3,bs->origin, ctf_redflag.origin, dir); break;
 				default: VectorSet(dir, 999, 999, 999); break;
 			}
 			// if the bot picked up the flag very close to the enemy base
@@ -1793,7 +1793,7 @@ void BotUpdateBattleInventory(bot_state_t *bs, int enemy) {
 	aas_entityinfo_t entinfo;
 
 	BotEntityInfo(enemy, &entinfo);
-	VectorSubtract(entinfo.origin, bs->origin, dir);
+	vec_sub(3,entinfo.origin, bs->origin, dir);
 	bs->inventory[ENEMY_HEIGHT] = (int) dir[2];
 	dir[2] = 0;
 	bs->inventory[ENEMY_HORIZONTAL_DIST] = (int) VectorLength(dir);
@@ -1828,14 +1828,14 @@ void BotUseKamikaze(bot_state_t *bs) {
 		c = BotTeamFlagCarrierVisible(bs);
 		if (c >= 0) {
 			BotEntityInfo(c, &entinfo);
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(KAMIKAZE_DIST))
 				return;
 		}
 		c = BotEnemyFlagCarrierVisible(bs);
 		if (c >= 0) {
 			BotEntityInfo(c, &entinfo);
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(KAMIKAZE_DIST)) {
 				trap_EA_Use(bs->client);
 				return;
@@ -1849,14 +1849,14 @@ void BotUseKamikaze(bot_state_t *bs) {
 		c = BotTeamFlagCarrierVisible(bs);
 		if (c >= 0) {
 			BotEntityInfo(c, &entinfo);
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(KAMIKAZE_DIST))
 				return;
 		}
 		c = BotEnemyFlagCarrierVisible(bs);
 		if (c >= 0) {
 			BotEntityInfo(c, &entinfo);
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(KAMIKAZE_DIST)) {
 				trap_EA_Use(bs->client);
 				return;
@@ -1871,7 +1871,7 @@ void BotUseKamikaze(bot_state_t *bs) {
 		//if the obelisk is visible
 		VectorCopy(goal->origin, target);
 		target[2] += 1;
-		VectorSubtract(bs->origin, target, dir);
+		vec_sub(3,bs->origin, target, dir);
 		if (VectorLengthSquared(dir) < Square(KAMIKAZE_DIST * 0.9)) {
 			BotAI_Trace(&trace, bs->eye, NULL, NULL, target, bs->client, CONTENTS_SOLID);
 			if (trace.fraction >= 1 || trace.ent == goal->entitynum) {
@@ -1888,14 +1888,14 @@ void BotUseKamikaze(bot_state_t *bs) {
 		c = BotTeamCubeCarrierVisible(bs);
 		if (c >= 0) {
 			BotEntityInfo(c, &entinfo);
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(KAMIKAZE_DIST))
 				return;
 		}
 		c = BotEnemyCubeCarrierVisible(bs);
 		if (c >= 0) {
 			BotEntityInfo(c, &entinfo);
-			VectorSubtract(entinfo.origin, bs->origin, dir);
+			vec_sub(3,entinfo.origin, bs->origin, dir);
 			if (VectorLengthSquared(dir) < Square(KAMIKAZE_DIST)) {
 				trap_EA_Use(bs->client);
 				return;
@@ -1943,7 +1943,7 @@ void BotUseInvulnerability(bot_state_t *bs) {
 		//if the obelisk is visible
 		VectorCopy(goal->origin, target);
 		target[2] += 1;
-		VectorSubtract(bs->origin, target, dir);
+		vec_sub(3,bs->origin, target, dir);
 		if (VectorLengthSquared(dir) < Square(200)) {
 			BotAI_Trace(&trace, bs->eye, NULL, NULL, target, bs->client, CONTENTS_SOLID);
 			if (trace.fraction >= 1 || trace.ent == goal->entitynum) {
@@ -1967,7 +1967,7 @@ void BotUseInvulnerability(bot_state_t *bs) {
 		//if the obelisk is visible
 		VectorCopy(goal->origin, target);
 		target[2] += 1;
-		VectorSubtract(bs->origin, target, dir);
+		vec_sub(3,bs->origin, target, dir);
 		if (VectorLengthSquared(dir) < Square(200)) {
 			BotAI_Trace(&trace, bs->eye, NULL, NULL, target, bs->client, CONTENTS_SOLID);
 			if (trace.fraction >= 1 || trace.ent == goal->entitynum) {
@@ -1984,7 +1984,7 @@ void BotUseInvulnerability(bot_state_t *bs) {
 		//if the obelisk is visible
 		VectorCopy(goal->origin, target);
 		target[2] += 1;
-		VectorSubtract(bs->origin, target, dir);
+		vec_sub(3,bs->origin, target, dir);
 		if (VectorLengthSquared(dir) < Square(300)) {
 			BotAI_Trace(&trace, bs->eye, NULL, NULL, target, bs->client, CONTENTS_SOLID);
 			if (trace.fraction >= 1 || trace.ent == goal->entitynum) {
@@ -2008,7 +2008,7 @@ void BotUseInvulnerability(bot_state_t *bs) {
 		//if the obelisk is visible
 		VectorCopy(goal->origin, target);
 		target[2] += 1;
-		VectorSubtract(bs->origin, target, dir);
+		vec_sub(3,bs->origin, target, dir);
 		if (VectorLengthSquared(dir) < Square(200)) {
 			BotAI_Trace(&trace, bs->eye, NULL, NULL, target, bs->client, CONTENTS_SOLID);
 			if (trace.fraction >= 1 || trace.ent == goal->entitynum) {
@@ -2598,13 +2598,13 @@ void BotRoamGoal(bot_state_t *bs, vec3_t goal) {
 		//trace a line from the origin to the roam target
 		BotAI_Trace(&trace, bs->origin, NULL, NULL, bestorg, bs->entitynum, MASK_SOLID);
 		//direction and length towards the roam target
-		VectorSubtract(trace.endpos, bs->origin, dir);
+		vec_sub(3,trace.endpos, bs->origin, dir);
 		len = VectorNormalize(dir);
 		//if the roam target is far away enough
 		if (len > 200) {
 			//the roam target is in the given direction before walls
 			VectorScale(dir, len * trace.fraction - 40, dir);
-			VectorAdd(bs->origin, dir, bestorg);
+			vec_add(3, bs->origin, dir, bestorg);
 			//get the coordinates of the floor below the roam target
 			belowbestorg[0] = bestorg[0];
 			belowbestorg[1] = bestorg[1];
@@ -2666,10 +2666,10 @@ bot_moveresult_t BotAttackMove(bot_state_t *bs, int tfl) {
 	//get the enemy entity info
 	BotEntityInfo(attackentity, &entinfo);
 	//direction towards the enemy
-	VectorSubtract(entinfo.origin, bs->origin, forward);
+	vec_sub(3,entinfo.origin, bs->origin, forward);
 	//the distance towards the enemy
 	dist = VectorNormalize(forward);
-	VectorNegate(forward, backward);
+	vec_neg(3, forward, backward);
 	//walk, crouch or jump
 	movetype = MOVE_WALK;
 	//
@@ -2735,18 +2735,18 @@ bot_moveresult_t BotAttackMove(bot_state_t *bs, int tfl) {
 		//get the sideward vector
 		CrossProduct(hordir, up, sideward);
 		//reverse the vector depending on the strafe direction
-		if (bs->flags & BFL_STRAFERIGHT) VectorNegate(sideward, sideward);
+		if (bs->flags & BFL_STRAFERIGHT) vec_neg(3, sideward, sideward);
 		//randomly go back a little
 		if (random() > 0.9) {
-			VectorAdd(sideward, backward, sideward);
+			vec_add(3, sideward, backward, sideward);
 		}
 		else {
 			//walk forward or backward to get at the ideal attack distance
 			if (dist > attack_dist + attack_range) {
-				VectorAdd(sideward, forward, sideward);
+				vec_add(3, sideward, forward, sideward);
 			}
 			else if (dist < attack_dist - attack_range) {
-				VectorAdd(sideward, backward, sideward);
+				vec_add(3, sideward, backward, sideward);
 			}
 		}
 		//perform the movement
@@ -2833,11 +2833,11 @@ float BotEntityVisible(int viewer, vec3_t eye, vec3_t viewangles, float fov, int
 	}
 
 	//calculate middle of bounding box
-	VectorAdd(entinfo.mins, entinfo.maxs, middle);
+	vec_add(3, entinfo.mins, entinfo.maxs, middle);
 	VectorScale(middle, 0.5, middle);
-	VectorAdd(entinfo.origin, middle, middle);
+	vec_add(3, entinfo.origin, middle, middle);
 	//check if entity is within field of vision
-	VectorSubtract(middle, eye, dir);
+	vec_sub(3,middle, eye, dir);
 	vectoangles(dir, entangles);
 	if (!InFieldOfVision(viewangles, fov, entangles)) return 0;
 	//
@@ -2889,19 +2889,19 @@ float BotEntityVisible(int viewer, vec3_t eye, vec3_t viewangles, float fov, int
 			//either the viewer or the entity is in or both are in
 			otherinfog = (trap_AAS_PointContents(middle) & CONTENTS_FOG);
 			if (infog && otherinfog) {
-				VectorSubtract(trace.endpos, eye, dir);
+				vec_sub(3,trace.endpos, eye, dir);
 				squaredfogdist = VectorLengthSquared(dir);
 			}
 			else if (infog) {
 				VectorCopy(trace.endpos, start);
 				BotAI_Trace(&trace, start, NULL, NULL, eye, viewer, CONTENTS_FOG);
-				VectorSubtract(eye, trace.endpos, dir);
+				vec_sub(3,eye, trace.endpos, dir);
 				squaredfogdist = VectorLengthSquared(dir);
 			}
 			else if (otherinfog) {
 				VectorCopy(trace.endpos, end);
 				BotAI_Trace(&trace, eye, NULL, NULL, end, viewer, CONTENTS_FOG);
-				VectorSubtract(end, trace.endpos, dir);
+				vec_sub(3,end, trace.endpos, dir);
 				squaredfogdist = VectorLengthSquared(dir);
 			}
 			else {
@@ -2946,7 +2946,7 @@ int BotFindEnemy(bot_state_t *bs, int curenemy) {
 	if (curenemy >= 0) {
 		BotEntityInfo(curenemy, &curenemyinfo);
 		if (EntityCarriesFlag(&curenemyinfo)) return qfalse;
-		VectorSubtract(curenemyinfo.origin, bs->origin, dir);
+		vec_sub(3,curenemyinfo.origin, bs->origin, dir);
 		cursquaredist = VectorLengthSquared(dir);
 	}
 	else {
@@ -3003,11 +3003,11 @@ int BotFindEnemy(bot_state_t *bs, int curenemy) {
 		if (easyfragger < 0.5 && EntityIsChatting(&entinfo)) continue;
 		//
 		if (lastteleport_time > FloatTime() - 3) {
-			VectorSubtract(entinfo.origin, lastteleport_origin, dir);
+			vec_sub(3,entinfo.origin, lastteleport_origin, dir);
 			if (VectorLengthSquared(dir) < Square(70)) continue;
 		}
 		//calculate the distance towards the enemy
-		VectorSubtract(entinfo.origin, bs->origin, dir);
+		vec_sub(3,entinfo.origin, bs->origin, dir);
 		squaredist = VectorLengthSquared(dir);
 		//if this entity is not carrying a flag
 		if (!EntityCarriesFlag(&entinfo))
@@ -3031,7 +3031,7 @@ int BotFindEnemy(bot_state_t *bs, int curenemy) {
 		if (curenemy < 0 && squaredist > Square(100) && !healthdecrease && !EntityIsShooting(&entinfo))
 		{
 			//check if we can avoid this enemy
-			VectorSubtract(bs->origin, entinfo.origin, dir);
+			vec_sub(3,bs->origin, entinfo.origin, dir);
 			vectoangles(dir, angles);
 			//if the bot isn't in the fov of the enemy
 			if (!InFieldOfVision(entinfo.angles, 90, angles)) {
@@ -3177,7 +3177,7 @@ void BotVisibleTeamMatesAndEnemies(bot_state_t *bs, int *teammates, int *enemies
 		if (!EntityCarriesFlag(&entinfo))
 			continue;
 		//if not within range
-		VectorSubtract(entinfo.origin, bs->origin, dir);
+		vec_sub(3,entinfo.origin, bs->origin, dir);
 		if (VectorLengthSquared(dir) > Square(range))
 			continue;
 		//if the flag carrier is not visible
@@ -3294,7 +3294,7 @@ void BotAimAtEnemy(bot_state_t *bs) {
 		}
 #endif
 		//aim at the obelisk
-		VectorSubtract(target, bs->eye, dir);
+		vec_sub(3,target, bs->eye, dir);
 		vectoangles(dir, bs->ideal_viewangles);
 		//set the aim target before trying to attack
 		VectorCopy(target, bs->aimtarget);
@@ -3353,7 +3353,7 @@ void BotAimAtEnemy(bot_state_t *bs) {
 		if (random() > 0.1) aim_accuracy *= 0.4f;
 	}
 	//
-	VectorSubtract(entinfo.origin, entinfo.lastvisorigin, enemyvelocity);
+	vec_sub(3,entinfo.origin, entinfo.lastvisorigin, enemyvelocity);
 	VectorScale(enemyvelocity, 1 / entinfo.update_time, enemyvelocity);
 	//enemy origin and velocity is remembered every 0.5 seconds
 	if (bs->enemyposition_time < FloatTime()) {
@@ -3364,7 +3364,7 @@ void BotAimAtEnemy(bot_state_t *bs) {
 	}
 	//if not extremely skilled
 	if (aim_skill < 0.9) {
-		VectorSubtract(entinfo.origin, bs->enemyorigin, dir);
+		vec_sub(3,entinfo.origin, bs->enemyorigin, dir);
 		//if the enemy moved a bit
 		if (VectorLengthSquared(dir) > Square(48)) {
 			//if the enemy changed direction
@@ -3395,9 +3395,9 @@ void BotAimAtEnemy(bot_state_t *bs) {
 		//if it is not an instant hit weapon the bot might want to predict the enemy
 		if (wi.speed) {
 			//
-			VectorSubtract(bestorigin, bs->origin, dir);
+			vec_sub(3,bestorigin, bs->origin, dir);
 			dist = VectorLength(dir);
-			VectorSubtract(entinfo.origin, bs->enemyorigin, dir);
+			vec_sub(3,entinfo.origin, bs->enemyorigin, dir);
 			//if the enemy is NOT pretty far away and strafing just small steps left and right
 			if (!(dist > 100 && VectorLengthSquared(dir) < Square(32))) {
 				//if skilled enough do exact prediction
@@ -3407,11 +3407,11 @@ void BotAimAtEnemy(bot_state_t *bs) {
 					aas_clientmove_t move;
 					vec3_t origin;
 
-					VectorSubtract(entinfo.origin, bs->origin, dir);
+					vec_sub(3,entinfo.origin, bs->origin, dir);
 					//distance towards the enemy
 					dist = VectorLength(dir);
 					//direction the enemy is moving in
-					VectorSubtract(entinfo.origin, entinfo.lastvisorigin, dir);
+					vec_sub(3,entinfo.origin, entinfo.lastvisorigin, dir);
 					//
 					VectorScale(dir, 1 / entinfo.update_time, dir);
 					//
@@ -3429,11 +3429,11 @@ void BotAimAtEnemy(bot_state_t *bs) {
 				}
 				//if not that skilled do linear prediction
 				else if (aim_skill > 0.4) {
-					VectorSubtract(entinfo.origin, bs->origin, dir);
+					vec_sub(3,entinfo.origin, bs->origin, dir);
 					//distance towards the enemy
 					dist = VectorLength(dir);
 					//direction the enemy is moving in
-					VectorSubtract(entinfo.origin, entinfo.lastvisorigin, dir);
+					vec_sub(3,entinfo.origin, entinfo.lastvisorigin, dir);
 					dir[2] = 0;
 					//
 					speed = VectorNormalize(dir) / entinfo.update_time;
@@ -3459,10 +3459,10 @@ void BotAimAtEnemy(bot_state_t *bs) {
 				BotAI_Trace(&trace, start, NULL, NULL, groundtarget, bs->entitynum, MASK_SHOT);
 				//if hitpoint is not vertically too far from the ground target
 				if (fabs(trace.endpos[2] - groundtarget[2]) < 50) {
-					VectorSubtract(trace.endpos, groundtarget, dir);
+					vec_sub(3,trace.endpos, groundtarget, dir);
 					//if the hitpoint is near enough the ground target
 					if (VectorLengthSquared(dir) < Square(60)) {
-						VectorSubtract(trace.endpos, start, dir);
+						vec_sub(3,trace.endpos, start, dir);
 						//if the hitpoint is far enough from the bot
 						if (VectorLengthSquared(dir) > Square(100)) {
 							//check if the bot is visible from the ground target
@@ -3499,7 +3499,7 @@ void BotAimAtEnemy(bot_state_t *bs) {
 				VectorSet(goal.maxs, 8, 8, 8);
 				//
 				if (trap_BotPredictVisiblePosition(bs->lastenemyorigin, bs->lastenemyareanum, &goal, TFL_DEFAULT, target)) {
-					VectorSubtract(target, bs->eye, dir);
+					vec_sub(3,target, bs->eye, dir);
 					if (VectorLengthSquared(dir) > Square(80)) {
 						VectorCopy(target, bestorigin);
 						bestorigin[2] -= 20;
@@ -3518,7 +3518,7 @@ void BotAimAtEnemy(bot_state_t *bs) {
 		VectorCopy(bestorigin, bs->aimtarget);
 	}
 	//get aim direction
-	VectorSubtract(bestorigin, bs->eye, dir);
+	vec_sub(3,bestorigin, bs->eye, dir);
 	//
 	if (wi.number == WP_MACHINEGUN ||
 		wi.number == WP_SHOTGUN ||
@@ -3608,7 +3608,7 @@ void BotCheckAttack(bot_state_t *bs) {
 	}
 	//
 	//
-	VectorSubtract(bs->aimtarget, bs->eye, dir);
+	vec_sub(3,bs->aimtarget, bs->eye, dir);
 	//
 	if (bs->weaponnum == WP_GAUNTLET) {
 		if (VectorLengthSquared(dir) > Square(60)) {
@@ -3738,7 +3738,7 @@ void BotMapScripts(bot_state_t *bs) {
 		}
 		if (shootbutton) {
 			bs->flags |= BFL_IDEALVIEWSET;
-			VectorSubtract(buttonorg, bs->eye, dir);
+			vec_sub(3,buttonorg, bs->eye, dir);
 			vectoangles(dir, bs->ideal_viewangles);
 			aim_accuracy = trap_Characteristic_BFloat(bs->character, CHARACTERISTIC_AIM_ACCURACY, 0, 1);
 			bs->ideal_viewangles[PITCH] += 8 * crandom() * (1 - aim_accuracy);
@@ -3799,9 +3799,9 @@ int BotModelMinsMaxs(int modelindex, int eType, int contents, vec3_t mins, vec3_
 		}
 		if (ent->s.modelindex == modelindex) {
 			if (mins)
-				VectorAdd(ent->r.currentOrigin, ent->r.mins, mins);
+				vec_add(3, ent->r.currentOrigin, ent->r.mins, mins);
 			if (maxs)
-				VectorAdd(ent->r.currentOrigin, ent->r.maxs, maxs);
+				vec_add(3, ent->r.currentOrigin, ent->r.maxs, maxs);
 			return i;
 		}
 	}
@@ -3844,9 +3844,9 @@ int BotFuncButtonActivateGoal(bot_state_t *bs, int bspent, bot_activategoal_t *a
 	VectorSet(angles, 0, angle, 0);
 	BotSetMovedir(angles, movedir);
 	//button size
-	VectorSubtract(maxs, mins, size);
+	vec_sub(3,maxs, mins, size);
 	//button origin
-	VectorAdd(mins, maxs, origin);
+	vec_add(3, mins, maxs, origin);
 	VectorScale(origin, 0.5, origin);
 	//touch distance of the button
 	dist = fabs(movedir[0]) * size[0] + fabs(movedir[1]) * size[1] + fabs(movedir[2]) * size[2];
@@ -3946,8 +3946,8 @@ int BotFuncButtonActivateGoal(bot_state_t *bs, int bspent, bot_activategoal_t *a
 			//
 			VectorCopy(origin, activategoal->goal.origin);
 			activategoal->goal.areanum = areas[i];
-			VectorSubtract(mins, origin, activategoal->goal.mins);
-			VectorSubtract(maxs, origin, activategoal->goal.maxs);
+			vec_sub(3,mins, origin, activategoal->goal.mins);
+			vec_sub(3,maxs, origin, activategoal->goal.maxs);
 			//
 			for (i = 0; i < 3; i++)
 			{
@@ -3983,7 +3983,7 @@ int BotFuncDoorActivateGoal(bot_state_t *bs, int bspent, bot_activategoal_t *act
 		return qfalse;
 	entitynum = BotModelMinsMaxs(modelindex, ET_MOVER, 0, mins, maxs);
 	//door origin
-	VectorAdd(mins, maxs, origin);
+	vec_add(3, mins, maxs, origin);
 	VectorScale(origin, 0.5, origin);
 	VectorCopy(origin, activategoal->target);
 	activategoal->shoot = qtrue;
@@ -4020,7 +4020,7 @@ int BotTriggerMultipleActivateGoal(bot_state_t *bs, int bspent, bot_activategoal
 		return qfalse;
 	entitynum = BotModelMinsMaxs(modelindex, 0, CONTENTS_TRIGGER, mins, maxs);
 	//trigger origin
-	VectorAdd(mins, maxs, origin);
+	vec_add(3, mins, maxs, origin);
 	VectorScale(origin, 0.5, origin);
 	VectorCopy(origin, goalorigin);
 	//
@@ -4038,8 +4038,8 @@ int BotTriggerMultipleActivateGoal(bot_state_t *bs, int bspent, bot_activategoal
 	if (i < numareas) {
 		VectorCopy(origin, activategoal->goal.origin);
 		activategoal->goal.areanum = areas[i];
-		VectorSubtract(mins, origin, activategoal->goal.mins);
-		VectorSubtract(maxs, origin, activategoal->goal.maxs);
+		vec_sub(3,mins, origin, activategoal->goal.mins);
+		vec_sub(3,maxs, origin, activategoal->goal.maxs);
 		//
 		activategoal->goal.entitynum = entitynum;
 		activategoal->goal.number = 0;
@@ -4508,7 +4508,7 @@ void BotAIBlocked(bot_state_t *bs, bot_moveresult_t *moveresult, int activate) {
 	// get the sideward vector
 	CrossProduct(hordir, up, sideward);
 	//
-	if (bs->flags & BFL_AVOIDRIGHT) VectorNegate(sideward, sideward);
+	if (bs->flags & BFL_AVOIDRIGHT) vec_neg(3, sideward, sideward);
 	// try to crouch straight forward?
 	if (movetype != MOVE_CROUCH || !trap_BotMoveInDirection(bs->ms, hordir, 400, movetype)) {
 		// perform the movement
@@ -4516,7 +4516,7 @@ void BotAIBlocked(bot_state_t *bs, bot_moveresult_t *moveresult, int activate) {
 			// flip the avoid direction flag
 			bs->flags ^= BFL_AVOIDRIGHT;
 			// flip the direction
-			// VectorNegate(sideward, sideward);
+			// vec_neg(3, sideward, sideward);
 			VectorMA(sideward, -1, hordir, sideward);
 			// move in the other direction
 			trap_BotMoveInDirection(bs->ms, sideward, 400, movetype);
@@ -5319,7 +5319,7 @@ void BotSetEntityNumForGoalWithModel(bot_goal_t *goal, int eType, char *modelnam
 		if (ent->s.modelindex != modelindex) {
 			continue;
 		}
-		VectorSubtract(goal->origin, ent->s.origin, dir);
+		vec_sub(3,goal->origin, ent->s.origin, dir);
 		if (VectorLengthSquared(dir) < Square(10)) {
 			goal->entitynum = i;
 			return;
@@ -5345,7 +5345,7 @@ void BotSetEntityNumForGoal(bot_goal_t *goal, char *classname) {
 		if ( Q_stricmp(ent->classname, classname) != 0 ) {
 			continue;
 		}
-		VectorSubtract(goal->origin, ent->s.origin, dir);
+		vec_sub(3,goal->origin, ent->s.origin, dir);
 		if (VectorLengthSquared(dir) < Square(10)) {
 			goal->entitynum = i;
 			return;
@@ -5371,7 +5371,7 @@ void BotSetEntityNumForGoalWithActivator(bot_goal_t *goal, char *classname) {
 		if ( Q_stricmp(ent->activator->classname, classname) != 0 ) {
 			continue;
 		}
-		VectorSubtract(goal->origin, ent->s.origin, dir);
+		vec_sub(3,goal->origin, ent->s.origin, dir);
 		if (VectorLengthSquared(dir) < Square(10)) {
 			goal->entitynum = i;
 			return;

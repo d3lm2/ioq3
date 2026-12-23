@@ -1800,7 +1800,7 @@ static void CG_PlayerTokens( centity_t *cent, int renderfx ) {
 	// move all the skulls along the trail
 	VectorCopy(cent->lerpOrigin, origin);
 	for (i = 0; i < trail->numpositions; i++) {
-		VectorSubtract(trail->positions[i], origin, dir);
+		vec_sub(3,trail->positions[i], origin, dir);
 		if (VectorNormalize(dir) > 30) {
 			VectorMA(origin, 30, dir, trail->positions[i]);
 		}
@@ -1817,7 +1817,7 @@ static void CG_PlayerTokens( centity_t *cent, int renderfx ) {
 
 	VectorCopy(cent->lerpOrigin, origin);
 	for (i = 0; i < trail->numpositions; i++) {
-		VectorSubtract(origin, trail->positions[i], ent.axis[0]);
+		vec_sub(3,origin, trail->positions[i], ent.axis[0]);
 		ent.axis[0][2] = 0;
 		VectorNormalize(ent.axis[0]);
 		VectorSet(ent.axis[2], 0, 0, 1);
@@ -2370,7 +2370,7 @@ void CG_Player( centity_t *cent ) {
 			dir[1] = cos(angle) * 20;
 			angle = ((cg.time / 4) & 255) * (M_PI * 2) / 255;
 			dir[2] = 15 + sin(angle) * 8;
-			VectorAdd(torso.origin, dir, skull.origin);
+			vec_add(3, torso.origin, dir, skull.origin);
 			
 			dir[2] = 0;
 			VectorCopy(dir, skull.axis[1]);
@@ -2389,7 +2389,7 @@ void CG_Player( centity_t *cent ) {
 			dir[0] = cos(angle) * 20;
 			dir[1] = sin(angle) * 20;
 			dir[2] = cos(angle) * 20;
-			VectorAdd(torso.origin, dir, skull.origin);
+			vec_add(3, torso.origin, dir, skull.origin);
 
 			angles[0] = sin(angle) * 30;
 			angles[1] = (angle * 180 / M_PI) + 90;
@@ -2420,7 +2420,7 @@ void CG_Player( centity_t *cent ) {
 			dir[0] = sin(angle) * 20;
 			dir[1] = cos(angle) * 20;
 			dir[2] = cos(angle) * 20;
-			VectorAdd(torso.origin, dir, skull.origin);
+			vec_add(3, torso.origin, dir, skull.origin);
 
 			angles[0] = cos(angle - 0.5 * M_PI) * 30;
 			angles[1] = 360 - (angle * 180 / M_PI);
@@ -2448,7 +2448,7 @@ void CG_Player( centity_t *cent ) {
 			dir[0] = sin(angle) * 20;
 			dir[1] = cos(angle) * 20;
 			dir[2] = 0;
-			VectorAdd(torso.origin, dir, skull.origin);
+			vec_add(3, torso.origin, dir, skull.origin);
 			
 			VectorCopy(dir, skull.axis[1]);
 			VectorNormalize(skull.axis[1]);

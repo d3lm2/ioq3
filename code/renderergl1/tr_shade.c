@@ -464,7 +464,7 @@ static void ProjectDlightTexture_scalar( void ) {
 			int		clip = 0;
 			vec3_t	dist;
 			
-			VectorSubtract( origin, tess.xyz[i], dist );
+			vec_sub(3, origin, tess.xyz[i], dist );
 
 			backEnd.pc.c_dlightVertexes++;
 
@@ -752,7 +752,7 @@ static void ComputeColors( shaderStage_t *pStage )
 				float len;
 				vec3_t v;
 
-				VectorSubtract( tess.xyz[i], backEnd.viewParms.or.origin, v );
+				vec_sub(3, tess.xyz[i], backEnd.viewParms.or.origin, v );
 				len = VectorLength( v );
 
 				len /= tess.shader->portalRange;

@@ -39,23 +39,72 @@ typedef	ivec_t	fixed4_t;
 typedef	ivec_t	fixed8_t;
 typedef	ivec_t	fixed16_t;
 
-
-static ID_INLINE vec_t vec_dot(size_t n, const vec_t a[n], const vec_t b[n])
+static ID_INLINE double vec_dot(size_t n, const vec_t a[n], const vec_t b[n])
 {
-	vec_t dst = 0.0f;
+	double dst = 0.0f;
 	#pragma omp simd reduction(+:dst)
 	for(size_t i = 0; i < n; i++)
 		dst += a[i] * b[i];
 	return dst;
 }
 
-#define DotProduct(x,y) vec_dot(3,x,y)
-#define VectorSubtract(a,b,c)	((c)[0]=(a)[0]-(b)[0],(c)[1]=(a)[1]-(b)[1],(c)[2]=(a)[2]-(b)[2])
-#define VectorAdd(a,b,c)		((c)[0]=(a)[0]+(b)[0],(c)[1]=(a)[1]+(b)[1],(c)[2]=(a)[2]+(b)[2])
-#define	VectorScale(v, s, o)	((o)[0]=(v)[0]*(s),(o)[1]=(v)[1]*(s),(o)[2]=(v)[2]*(s))
+static ID_INLINE int64_t ivec_dot(size_t n, const ivec_t a[n], const ivec_t b[n])
+{
+	int64_t dst = 0;
+	#pragma omp simd reduction(+:dst)
+	for(size_t i = 0; i < n; i++)
+		dst += a[i] * b[i];
+	return dst;
+}
+
+#define vec_bop(n,op,a,b,out) \
+do { \
+_Pragma("omp simd") \
+for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+	(out)[_i] = (a)[_i] op (b)[_i]; \
+} while(0)
+#define vec_bops(n,op,a,s,out) \
+do { \
+_Pragma("omp simd") \
+for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+	(out)[_i] = (a)[_i] op (s); \
+} while(0)
+
+#define vec_uop(n,op,a,out) \
+do { \
+_Pragma("omp simd") \
+for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+	(out)[_i] = op (a)[_i]; \
+} while(0)
+#define vec_uops(n,op,s,out) \
+do { \
+_Pragma("omp simd") \
+for(size_t _i = 0; _i < (size_t)n; (_i)++) \
+	(out)[_i] = op (s); \
+} while(0)
+
+#define vec_set1(n,s,out) \
+do { \
+_Pragma("omp simd") \
+for(size_t _i = 0; _i < n; _i++) \
+	(out)[_i] = (s); \
+} while(0)
+
+#define vec_ne(n,out) vec_set1(n,0,out)
+#define vec_id(n,out) vec_set1(n,1,out)
+#define vec_neg(n,a,b)        vec_uop(n,-,a,b)
+#define vec_add(n,a,b,c)      vec_bop(3,+,a,b,c)
+#define vec_sub(n,a,b,c)      vec_bop(n,-,a,b,c)
+
+#define VectorClear(a)        vec_ne(3,a)
+#define VectorClear4(a)       vec_ne(4,a)
+#define DotProduct(x,y)       vec_dot(3,x,y)
+#define DotProduct4(x,y)      vec_dot(4,x,y)
+#define VectorMul(a,b,c)      vec_bop(3,*,a,b,c)
+#define VectorDiv(a,b,c)      vec_bop(3,/,a,b,c)
+#define	VectorScale(v,s,o)    vec_bops(3,*,v,s,o)
+
 #define	VectorMA(v, s, b, o)	((o)[0]=(v)[0]+(b)[0]*(s),(o)[1]=(v)[1]+(b)[1]*(s),(o)[2]=(v)[2]+(b)[2]*(s))
-#define VectorClear(a)			((a)[0]=(a)[1]=(a)[2]=0)
-#define VectorNegate(a,b)		((b)[0]=-(a)[0],(b)[1]=-(a)[1],(b)[2]=-(a)[2])
 #define VectorSet(v, x, y, z)	((v)[0]=(x), (v)[1]=(y), (v)[2]=(z))
 
 #define Vector2Copy(a,b)	(*(vec2struct_t *)(b)=*(vec2struct_t *)(a))

@@ -393,7 +393,7 @@ vec_t AAS_BoxOriginDistanceFromPlane(vec3_t normal, vec3_t mins, vec3_t maxs, in
 	//
 	VectorCopy(normal, v2);
 	VectorInverse(v2);
-//	VectorNegate(normal, v2);
+//	vec_neg(3, normal, v2);
 	return DotProduct(v1, v2);
 } //end of the function AAS_BoxOriginDistanceFromPlane
 //===========================================================================
@@ -521,15 +521,15 @@ aas_trace_t AAS_TraceClientBBox(vec3_t start, vec3_t end, int presencetype,
 				else
 				{
 					trace.startsolid = qfalse;
-					VectorSubtract(end, start, v1);
-					VectorSubtract(tstack_p->start, start, v2);
+					vec_sub(3,end, start, v1);
+					vec_sub(3,tstack_p->start, start, v2);
 					trace.fraction = VectorLength(v2) / VectorNormalize(v1);
 					VectorMA(tstack_p->start, -0.125, v1, tstack_p->start);
 				} //end else
 				VectorCopy(tstack_p->start, trace.endpos);
 				trace.ent = 0;
 				trace.area = -nodenum;
-//				VectorSubtract(end, start, v1);
+//				vec_sub(3,end, start, v1);
 				trace.planenum = tstack_p->planenum;
 				//always take the plane with normal facing towards the trace start
 				plane = &aasworld.planes[trace.planenum];
@@ -546,8 +546,8 @@ aas_trace_t AAS_TraceClientBBox(vec3_t start, vec3_t end, int presencetype,
 					{
 						if (!trace.startsolid)
 						{
-							VectorSubtract(end, start, v1);
-							VectorSubtract(trace.endpos, start, v2);
+							vec_sub(3,end, start, v1);
+							vec_sub(3,trace.endpos, start, v2);
 							trace.fraction = VectorLength(v2) / VectorLength(v1);
 						} //end if
 						return trace;
@@ -574,15 +574,15 @@ aas_trace_t AAS_TraceClientBBox(vec3_t start, vec3_t end, int presencetype,
 			else
 			{
 				trace.startsolid = qfalse;
-				VectorSubtract(end, start, v1);
-				VectorSubtract(tstack_p->start, start, v2);
+				vec_sub(3,end, start, v1);
+				vec_sub(3,tstack_p->start, start, v2);
 				trace.fraction = VectorLength(v2) / VectorNormalize(v1);
 				VectorMA(tstack_p->start, -0.125, v1, tstack_p->start);
 			} //end else
 			VectorCopy(tstack_p->start, trace.endpos);
 			trace.ent = 0;
 			trace.area = 0;	//hit solid leaf
-//			VectorSubtract(end, start, v1);
+//			vec_sub(3,end, start, v1);
 			trace.planenum = tstack_p->planenum;
 			//always take the plane with normal facing towards the trace start
 			plane = &aasworld.planes[trace.planenum];
@@ -942,7 +942,7 @@ qboolean AAS_InsideFace(aas_face_t *face, vec3_t pnormal, vec3_t point, float ep
 		firstvertex = edgenum < 0;
 		VectorCopy(aasworld.vertexes[edge->v[firstvertex]], v0);
 		//edge vector
-		VectorSubtract(aasworld.vertexes[edge->v[!firstvertex]], v0, edgevec);
+		vec_sub(3,aasworld.vertexes[edge->v[!firstvertex]], v0, edgevec);
 		//
 #ifdef AAS_SAMPLE_DEBUG
 		if (lastvertex && lastvertex != edge->v[firstvertex])
@@ -952,7 +952,7 @@ qboolean AAS_InsideFace(aas_face_t *face, vec3_t pnormal, vec3_t point, float ep
 		lastvertex = edge->v[!firstvertex];
 #endif //AAS_SAMPLE_DEBUG
 		//vector from first edge point to point possible in face
-		VectorSubtract(point, v0, pointvec);
+		vec_sub(3,point, v0, pointvec);
 		//get a vector pointing inside the face orthogonal to both the
 		//edge vector and the normal vector of the plane the face is in
 		//this vector defines a plane through the origin (first vertex of
@@ -997,9 +997,9 @@ qboolean AAS_PointInsideFace(int facenum, vec3_t point, float epsilon)
 		v1 = aasworld.vertexes[edge->v[firstvertex]];
 		v2 = aasworld.vertexes[edge->v[!firstvertex]];
 		//edge vector
-		VectorSubtract(v2, v1, edgevec);
+		vec_sub(3,v2, v1, edgevec);
 		//vector from first edge point to point possible in face
-		VectorSubtract(point, v1, pointvec);
+		vec_sub(3,point, v1, pointvec);
 		//
 		CrossProduct(edgevec, plane->normal, sepnormal);
 		//
@@ -1033,7 +1033,7 @@ aas_face_t *AAS_AreaGroundFace(int areanum, vec3_t point)
 		if (face->faceflags & FACE_GROUND)
 		{
 			//get the up or down normal
-			if (aasworld.planes[face->planenum].normal[2] < 0) VectorNegate(up, normal);
+			if (aasworld.planes[face->planenum].normal[2] < 0) vec_neg(3, up, normal);
 			else VectorCopy(up, normal);
 			//check if the point is in the face
 			if (AAS_InsideFace(face, normal, point, 0.01f)) return face;
@@ -1325,8 +1325,8 @@ aas_link_t *AAS_LinkEntityClientBBox(vec3_t absmins, vec3_t absmaxs, int entnum,
 	vec3_t newabsmins, newabsmaxs;
 
 	AAS_PresenceTypeBoundingBox(presencetype, mins, maxs);
-	VectorSubtract(absmins, maxs, newabsmins);
-	VectorSubtract(absmaxs, mins, newabsmaxs);
+	vec_sub(3,absmins, maxs, newabsmins);
+	vec_sub(3,absmaxs, mins, newabsmaxs);
 	//relink the entity
 	return AAS_AASLinkEntity(newabsmins, newabsmaxs, entnum);
 } //end of the function AAS_LinkEntityClientBBox

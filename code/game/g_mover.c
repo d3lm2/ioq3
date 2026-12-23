@@ -144,20 +144,20 @@ qboolean	G_TryPushingEntity( gentity_t *check, gentity_t *pusher, vec3_t move, v
 	G_CreateRotationMatrix( amove, transpose );
 	G_TransposeMatrix( transpose, matrix );
 	if ( check->client ) {
-		VectorSubtract (check->client->ps.origin, pusher->r.currentOrigin, org);
+		vec_sub(3,check->client->ps.origin, pusher->r.currentOrigin, org);
 	}
 	else {
-		VectorSubtract (check->s.pos.trBase, pusher->r.currentOrigin, org);
+		vec_sub(3,check->s.pos.trBase, pusher->r.currentOrigin, org);
 	}
 	VectorCopy( org, org2 );
 	G_RotatePoint( org2, matrix );
-	VectorSubtract (org2, org, move2);
+	vec_sub(3,org2, org, move2);
 	// add movement
-	VectorAdd (check->s.pos.trBase, move, check->s.pos.trBase);
-	VectorAdd (check->s.pos.trBase, move2, check->s.pos.trBase);
+	vec_add(3, check->s.pos.trBase, move, check->s.pos.trBase);
+	vec_add(3, check->s.pos.trBase, move2, check->s.pos.trBase);
 	if ( check->client ) {
-		VectorAdd (check->client->ps.origin, move, check->client->ps.origin);
-		VectorAdd (check->client->ps.origin, move2, check->client->ps.origin);
+		vec_add(3, check->client->ps.origin, move, check->client->ps.origin);
+		vec_add(3, check->client->ps.origin, move2, check->client->ps.origin);
 		// make sure the client's view rotates when on a rotating mover
 		check->client->ps.delta_angles[YAW] += ANGLE2SHORT(amove[YAW]);
 	}
@@ -228,19 +228,19 @@ qboolean G_TryPushingProxMine( gentity_t *check, gentity_t *pusher, vec3_t move,
 	int ret;
 
 	// we need this for pushing things later
-	VectorSubtract (vec3_origin, amove, org);
+	vec_sub(3,vec3_origin, amove, org);
 	AngleVectors (org, forward, right, up);
 
 	// try moving the contacted entity 
-	VectorAdd (check->s.pos.trBase, move, check->s.pos.trBase);
+	vec_add(3, check->s.pos.trBase, move, check->s.pos.trBase);
 
 	// figure movement due to the pusher's amove
-	VectorSubtract (check->s.pos.trBase, pusher->r.currentOrigin, org);
+	vec_sub(3,check->s.pos.trBase, pusher->r.currentOrigin, org);
 	org2[0] = DotProduct (org, forward);
 	org2[1] = -DotProduct (org, right);
 	org2[2] = DotProduct (org, up);
-	VectorSubtract (org2, org, move2);
-	VectorAdd (check->s.pos.trBase, move2, check->s.pos.trBase);
+	vec_sub(3,org2, org, move2);
+	vec_add(3, check->s.pos.trBase, move2, check->s.pos.trBase);
 
 	ret = G_CheckProxMinePosition( check );
 	if (ret) {
@@ -309,8 +309,8 @@ qboolean G_MoverPush( gentity_t *pusher, vec3_t move, vec3_t amove, gentity_t **
 	listedEntities = trap_EntitiesInBox( totalMins, totalMaxs, entityList, MAX_GENTITIES );
 
 	// move the pusher to its final position
-	VectorAdd( pusher->r.currentOrigin, move, pusher->r.currentOrigin );
-	VectorAdd( pusher->r.currentAngles, amove, pusher->r.currentAngles );
+	vec_add(3, pusher->r.currentOrigin, move, pusher->r.currentOrigin );
+	vec_add(3, pusher->r.currentAngles, amove, pusher->r.currentAngles );
 	trap_LinkEntity( pusher );
 
 	// see if any solid entities are inside the final position
@@ -432,8 +432,8 @@ void G_MoverTeam( gentity_t *ent ) {
 		// get current position
 		BG_EvaluateTrajectory( &part->s.pos, level.time, origin );
 		BG_EvaluateTrajectory( &part->s.apos, level.time, angles );
-		VectorSubtract( origin, part->r.currentOrigin, move );
-		VectorSubtract( angles, part->r.currentAngles, amove );
+		vec_sub(3, origin, part->r.currentOrigin, move );
+		vec_sub(3, angles, part->r.currentAngles, amove );
 		if ( !G_MoverPush( part, move, amove, &obstacle ) ) {
 			break;	// move was blocked
 		}
@@ -524,14 +524,14 @@ void SetMoverState( gentity_t *ent, moverState_t moverState, int time ) {
 		break;
 	case MOVER_1TO2:
 		VectorCopy( ent->pos1, ent->s.pos.trBase );
-		VectorSubtract( ent->pos2, ent->pos1, delta );
+		vec_sub(3, ent->pos2, ent->pos1, delta );
 		f = 1000.0 / ent->s.pos.trDuration;
 		VectorScale( delta, f, ent->s.pos.trDelta );
 		ent->s.pos.trType = TR_LINEAR_STOP;
 		break;
 	case MOVER_2TO1:
 		VectorCopy( ent->pos2, ent->s.pos.trBase );
-		VectorSubtract( ent->pos1, ent->pos2, delta );
+		vec_sub(3, ent->pos1, ent->pos2, delta );
 		f = 1000.0 / ent->s.pos.trDuration;
 		VectorScale( delta, f, ent->s.pos.trDelta );
 		ent->s.pos.trType = TR_LINEAR_STOP;
@@ -768,7 +768,7 @@ void InitMover( gentity_t *ent ) {
 	VectorCopy( ent->pos1, ent->s.pos.trBase );
 
 	// calculate time to reach second position from speed
-	VectorSubtract( ent->pos2, ent->pos1, move );
+	vec_sub(3, ent->pos2, ent->pos1, move );
 	distance = VectorLength( move );
 	if ( ! ent->speed ) {
 		ent->speed = 100;
@@ -980,7 +980,7 @@ void SP_func_door (gentity_t *ent) {
 	abs_movedir[0] = fabs(ent->movedir[0]);
 	abs_movedir[1] = fabs(ent->movedir[1]);
 	abs_movedir[2] = fabs(ent->movedir[2]);
-	VectorSubtract( ent->r.maxs, ent->r.mins, size );
+	vec_sub(3, ent->r.maxs, ent->r.mins, size );
 	distance = DotProduct( abs_movedir, size ) - lip;
 	VectorMA( ent->pos1, distance, ent->movedir, ent->pos2 );
 
@@ -1226,7 +1226,7 @@ void SP_func_button( gentity_t *ent ) {
 	abs_movedir[0] = fabs(ent->movedir[0]);
 	abs_movedir[1] = fabs(ent->movedir[1]);
 	abs_movedir[2] = fabs(ent->movedir[2]);
-	VectorSubtract( ent->r.maxs, ent->r.mins, size );
+	vec_sub(3, ent->r.maxs, ent->r.mins, size );
 	distance = abs_movedir[0] * size[0] + abs_movedir[1] * size[1] + abs_movedir[2] * size[2] - lip;
 	VectorMA (ent->pos1, distance, ent->movedir, ent->pos2);
 
@@ -1305,7 +1305,7 @@ void Reached_Train( gentity_t *ent ) {
 	}
 
 	// calculate duration
-	VectorSubtract( ent->pos2, ent->pos1, move );
+	vec_sub(3, ent->pos2, ent->pos1, move );
 	length = VectorLength( move );
 
 	ent->s.pos.trDuration = length * 1000 / speed;

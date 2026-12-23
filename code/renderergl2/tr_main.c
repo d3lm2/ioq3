@@ -157,7 +157,7 @@ qboolean R_CalcTangentVectors(srfVert_t * dv[3])
 		tangent[1] = bary[0] * dv[0]->xyz[1] + bary[1] * dv[1]->xyz[1] + bary[2] * dv[2]->xyz[1];
 		tangent[2] = bary[0] * dv[0]->xyz[2] + bary[1] * dv[1]->xyz[2] + bary[2] * dv[2]->xyz[2];
 
-		VectorSubtract(tangent, dv[i]->xyz, tangent);
+		vec_sub(3,tangent, dv[i]->xyz, tangent);
 		VectorNormalize(tangent);
 
 		// calculate t tangent vector
@@ -171,7 +171,7 @@ qboolean R_CalcTangentVectors(srfVert_t * dv[3])
 		bitangent[1] = bary[0] * dv[0]->xyz[1] + bary[1] * dv[1]->xyz[1] + bary[2] * dv[2]->xyz[1];
 		bitangent[2] = bary[0] * dv[0]->xyz[2] + bary[1] * dv[1]->xyz[2] + bary[2] * dv[2]->xyz[2];
 
-		VectorSubtract(bitangent, dv[i]->xyz, bitangent);
+		vec_sub(3,bitangent, dv[i]->xyz, bitangent);
 		VectorNormalize(bitangent);
 
 		// store bitangent handedness
@@ -537,7 +537,7 @@ void R_RotateForEntity( const trRefEntity_t *ent, const viewParms_t *viewParms,
 
 	// calculate the viewer origin in the model's space
 	// needed for fog, specular, and environment mapping
-	VectorSubtract( viewParms->or.origin, or->origin, delta );
+	vec_sub(3, viewParms->or.origin, or->origin, delta );
 
 	// compensate for scale in the axes if necessary
 	if ( ent->e.nonNormalizedAxes ) {
@@ -657,7 +657,7 @@ static void R_SetFarClip( void )
 			v[2] = tr.viewParms.visBounds[1][2];
 		}
 
-		VectorSubtract( v, tr.viewParms.or.origin, vecTo );
+		vec_sub(3, v, tr.viewParms.or.origin, vecTo );
 
 		distance = vecTo[0] * vecTo[0] + vecTo[1] * vecTo[1] + vecTo[2] * vecTo[2];
 
@@ -941,7 +941,7 @@ void R_MirrorPoint (vec3_t in, orientation_t *surface, orientation_t *camera, ve
 	vec3_t	transformed;
 	float	d;
 
-	VectorSubtract( in, surface->origin, local );
+	vec_sub(3, in, surface->origin, local );
 
 	VectorClear( transformed );
 	for ( i = 0 ; i < 3 ; i++ ) {
@@ -949,7 +949,7 @@ void R_MirrorPoint (vec3_t in, orientation_t *surface, orientation_t *camera, ve
 		VectorMA( transformed, d, camera->axis[i], transformed );
 	}
 
-	VectorAdd( transformed, camera->origin, out );
+	vec_add(3,  transformed, camera->origin, out );
 }
 
 void R_MirrorVector (vec3_t in, orientation_t *surface, orientation_t *camera, vec3_t out) {
@@ -1074,7 +1074,7 @@ qboolean R_GetPortalOrientations( drawSurf_t *drawSurf, int entityNum,
 			e->e.oldorigin[2] == e->e.origin[2] ) {
 			VectorScale( plane.normal, plane.dist, surface->origin );
 			VectorCopy( surface->origin, camera->origin );
-			VectorSubtract( vec3_origin, surface->axis[0], camera->axis[0] );
+			vec_sub(3, vec3_origin, surface->axis[0], camera->axis[0] );
 			VectorCopy( surface->axis[1], camera->axis[1] );
 			VectorCopy( surface->axis[2], camera->axis[2] );
 
@@ -1090,8 +1090,8 @@ qboolean R_GetPortalOrientations( drawSurf_t *drawSurf, int entityNum,
 		// now get the camera origin and orientation
 		VectorCopy( e->e.oldorigin, camera->origin );
 		AxisCopy( e->e.axis, camera->axis );
-		VectorSubtract( vec3_origin, camera->axis[0], camera->axis[0] );
-		VectorSubtract( vec3_origin, camera->axis[1], camera->axis[1] );
+		vec_sub(3, vec3_origin, camera->axis[0], camera->axis[0] );
+		vec_sub(3, vec3_origin, camera->axis[1], camera->axis[1] );
 
 		// optionally rotate
 		if ( e->e.oldframe ) {
@@ -1256,7 +1256,7 @@ static qboolean SurfIsOffscreen( const drawSurf_t *drawSurf, vec4_t clipDest[128
 
 		float len;
 
-		VectorSubtract( tess.xyz[tess.indexes[i]], tr.viewParms.or.origin, normal );
+		vec_sub(3, tess.xyz[tess.indexes[i]], tr.viewParms.or.origin, normal );
 
 		len = VectorLengthSquared( normal );			// lose the sqrt
 		if ( len < shortest )
@@ -1336,7 +1336,7 @@ qboolean R_MirrorViewBySurface (drawSurf_t *drawSurf, int entityNum) {
 
 	R_MirrorPoint (oldParms.or.origin, &surface, &camera, newParms.or.origin );
 
-	VectorSubtract( vec3_origin, camera.axis[0], newParms.portalPlane.normal );
+	vec_sub(3, vec3_origin, camera.axis[0], newParms.portalPlane.normal );
 	newParms.portalPlane.dist = DotProduct( camera.origin, newParms.portalPlane.normal );
 	
 	R_MirrorVector (oldParms.or.axis[0], &surface, &camera, newParms.or.axis[0]);
@@ -1916,7 +1916,7 @@ void R_RenderPshadowMaps(const refdef_t *fd)
 					float *framebounds;
 
 					framebounds = data->bounds + 6*ent->e.frame;
-					VectorSubtract( framebounds+3, framebounds, diag );
+					vec_sub(3, framebounds+3, framebounds, diag );
 					radius = 0.5f * VectorLength( diag );
 				}
 				break;
@@ -1929,7 +1929,7 @@ void R_RenderPshadowMaps(const refdef_t *fd)
 				continue;
 
 			// Cull entities that are behind the viewer by more than lightRadius
-			VectorSubtract(ent->e.origin, fd->vieworg, diff);
+			vec_sub(3,ent->e.origin, fd->vieworg, diff);
 			if (DotProduct(diff, fd->viewaxis[0]) < -r_pshadowDist->value)
 				continue;
 
@@ -2288,7 +2288,7 @@ void R_RenderSunShadowMaps(const refdef_t *fd, int level)
 	{
 		// Level 0 tries to use a diamond texture orientation relative to camera view
 		// Use halfway between camera view forward and left for light view up
-		VectorAdd(fd->viewaxis[0], fd->viewaxis[1], lightViewAxis[2]);
+		vec_add(3, fd->viewaxis[0], fd->viewaxis[1], lightViewAxis[2]);
 	}
 	else
 	{
@@ -2308,7 +2308,7 @@ void R_RenderSunShadowMaps(const refdef_t *fd, int level)
 		{
 			// Level 0 tries to use a diamond texture orientation relative to camera view
 			// Use halfway between camera view forward and up for light view up
-			VectorAdd(fd->viewaxis[0], fd->viewaxis[2], lightViewAxis[2]);
+			vec_add(3, fd->viewaxis[0], fd->viewaxis[2], lightViewAxis[2]);
 		}
 		else
 		{

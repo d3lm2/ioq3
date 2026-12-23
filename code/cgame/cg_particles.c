@@ -1909,7 +1909,7 @@ void CG_ParticleDust (centity_t *cent, vec3_t origin, vec3_t dir)
 	
 	dist = 0;
 
-	VectorNegate (dir, dir);
+	vec_neg(3, dir, dir);
 	length = VectorLength (dir);
 	vectoangles (dir, angles);
 	AngleVectors (angles, forward, NULL, NULL);

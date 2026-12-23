@@ -1481,7 +1481,7 @@ float BotNearestVisibleItem(bot_state_t *bs, char *itemname, bot_goal_t *goal) {
 		trap_BotGoalName(tmpgoal.number, name, sizeof(name));
 		if (Q_stricmp(itemname, name) != 0)
 			continue;
-		VectorSubtract(tmpgoal.origin, bs->origin, dir);
+		vec_sub(3,tmpgoal.origin, bs->origin, dir);
 		dist = VectorLength(dir);
 		if (dist < bestdist) {
 			//trace from start to end

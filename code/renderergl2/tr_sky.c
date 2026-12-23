@@ -89,7 +89,7 @@ static void AddSkyPolygon (int nump, vec3_t vecs)
 	VectorCopy (vec3_origin, v);
 	for (i=0, vp=vecs ; i<nump ; i++, vp+=3)
 	{
-		VectorAdd (vp, v, v);
+		vec_add(3, vp, v, v);
 	}
 	av[0] = fabs(v[0]);
 	av[1] = fabs(v[1]);
@@ -280,7 +280,7 @@ void RB_ClipSkyPolygons( shaderCommands_t *input )
 	{
 		for (j = 0 ; j < 3 ; j++) 
 		{
-			VectorSubtract( input->xyz[input->indexes[i+j]],
+			vec_sub(3, input->xyz[input->indexes[i+j]],
 							backEnd.viewParms.or.origin, 
 							p[j] );
 		}
@@ -574,7 +574,7 @@ static void FillCloudySkySide( const int mins[2], const int maxs[2], qboolean ad
 	{
 		for ( s = mins[0]+HALF_SKY_SUBDIVISIONS; s <= maxs[0]+HALF_SKY_SUBDIVISIONS; s++ )
 		{
-			VectorAdd( s_skyPoints[t][s], backEnd.viewParms.or.origin, tess.xyz[tess.numVertexes] );
+			vec_add(3,  s_skyPoints[t][s], backEnd.viewParms.or.origin, tess.xyz[tess.numVertexes] );
 			tess.texCoords[tess.numVertexes][0] = s_skyTexCoords[t][s][0];
 			tess.texCoords[tess.numVertexes][1] = s_skyTexCoords[t][s][1];
 

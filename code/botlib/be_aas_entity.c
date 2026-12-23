@@ -148,8 +148,8 @@ int AAS_UpdateEntity(int entnum, bot_entitystate_t *state)
 		if (entnum != ENTITYNUM_WORLD)
 		{
 			//absolute mins and maxs
-			VectorAdd(ent->i.mins, ent->i.origin, absmins);
-			VectorAdd(ent->i.maxs, ent->i.origin, absmaxs);
+			vec_add(3, ent->i.mins, ent->i.origin, absmins);
+			vec_add(3, ent->i.maxs, ent->i.origin, absmaxs);
 			//unlink the entity
 			AAS_UnlinkFromAreas(ent->areas);
 			//relink the entity to the AAS areas (use the larges bbox)
@@ -312,8 +312,8 @@ void AAS_EntityBSPData(int entnum, bsp_entdata_t *entdata)
 	ent = &aasworld.entities[entnum];
 	VectorCopy(ent->i.origin, entdata->origin);
 	VectorCopy(ent->i.angles, entdata->angles);
-	VectorAdd(ent->i.origin, ent->i.mins, entdata->absmins);
-	VectorAdd(ent->i.origin, ent->i.maxs, entdata->absmaxs);
+	vec_add(3, ent->i.origin, ent->i.mins, entdata->absmins);
+	vec_add(3, ent->i.origin, ent->i.maxs, entdata->absmaxs);
 	entdata->solid = ent->i.solid;
 	entdata->modelnum = ent->i.modelindex - 1;
 } //end of the function AAS_EntityBSPData
@@ -389,7 +389,7 @@ int AAS_NearestEntity(vec3_t origin, int modelindex)
 	{
 		ent = &aasworld.entities[i];
 		if (ent->i.modelindex != modelindex) continue;
-		VectorSubtract(ent->i.origin, origin, dir);
+		vec_sub(3,ent->i.origin, origin, dir);
 		if (fabsf(dir[0]) < 40)
 		{
 			if (fabsf(dir[1]) < 40)

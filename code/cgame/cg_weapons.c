@@ -63,7 +63,7 @@ static void CG_MachineGunEjectBrass( centity_t *cent ) {
 	xoffset[0] = offset[0] * v[0][0] + offset[1] * v[1][0] + offset[2] * v[2][0];
 	xoffset[1] = offset[0] * v[0][1] + offset[1] * v[1][1] + offset[2] * v[2][1];
 	xoffset[2] = offset[0] * v[0][2] + offset[1] * v[1][2] + offset[2] * v[2][2];
-	VectorAdd( cent->lerpOrigin, xoffset, re->origin );
+	vec_add(3,  cent->lerpOrigin, xoffset, re->origin );
 
 	VectorCopy( re->origin, le->pos.trBase );
 
@@ -142,7 +142,7 @@ static void CG_ShotgunEjectBrass( centity_t *cent ) {
 		xoffset[0] = offset[0] * v[0][0] + offset[1] * v[1][0] + offset[2] * v[2][0];
 		xoffset[1] = offset[0] * v[0][1] + offset[1] * v[1][1] + offset[2] * v[2][1];
 		xoffset[2] = offset[0] * v[0][2] + offset[1] * v[1][2] + offset[2] * v[2][2];
-		VectorAdd( cent->lerpOrigin, xoffset, re->origin );
+		vec_add(3,  cent->lerpOrigin, xoffset, re->origin );
 		VectorCopy( re->origin, le->pos.trBase );
 		if ( CG_PointContents( re->origin, -1 ) & CONTENTS_WATER ) {
 			waterScale = 0.10f;
@@ -196,7 +196,7 @@ static void CG_NailgunEjectBrass( centity_t *cent ) {
 	xoffset[0] = offset[0] * v[0][0] + offset[1] * v[1][0] + offset[2] * v[2][0];
 	xoffset[1] = offset[0] * v[0][1] + offset[1] * v[1][1] + offset[2] * v[2][1];
 	xoffset[2] = offset[0] * v[0][2] + offset[1] * v[1][2] + offset[2] * v[2][2];
-	VectorAdd( cent->lerpOrigin, xoffset, origin );
+	vec_add(3,  cent->lerpOrigin, xoffset, origin );
 
 	VectorSet( up, 0, 0, 64 );
 
@@ -262,7 +262,7 @@ void CG_RailTrail (clientInfo_t *ci, vec3_t start, vec3_t end) {
 	}
 
 	VectorCopy (start, move);
-	VectorSubtract (end, start, vec);
+	vec_sub(3,end, start, vec);
 	len = VectorNormalize (vec);
 	PerpendicularVector(temp, vec);
 	for (i = 0 ; i < 36; i++)
@@ -316,7 +316,7 @@ void CG_RailTrail (clientInfo_t *ci, vec3_t start, vec3_t end) {
 			le->pos.trDelta[2] = axis[j][2]*6;
 		}
 
-		VectorAdd (move, vec, move);
+		vec_add(3, move, vec, move);
 
 		j = (j + ROTATION) % 36;
 	}
@@ -509,7 +509,7 @@ static void CG_PlasmaTrail( centity_t *cent, const weaponInfo_t *wi ) {
 	xoffset[1] = offset[0] * v[0][1] + offset[1] * v[1][1] + offset[2] * v[2][1];
 	xoffset[2] = offset[0] * v[0][2] + offset[1] * v[1][2] + offset[2] * v[2][2];
 
-	VectorAdd( origin, xoffset, re->origin );
+	vec_add(3,  origin, xoffset, re->origin );
 	VectorCopy( re->origin, le->pos.trBase );
 
 	if ( CG_PointContents( re->origin, -1 ) & CONTENTS_WATER ) {
@@ -1041,7 +1041,7 @@ static void CG_LightningBolt( centity_t *cent, vec3_t origin ) {
 		vec3_t	angles;
 		vec3_t	dir;
 
-		VectorSubtract( beam.oldorigin, beam.origin, dir );
+		vec_sub(3, beam.oldorigin, beam.origin, dir );
 		VectorNormalize( dir );
 
 		memset( &beam, 0, sizeof( beam ) );
@@ -1103,7 +1103,7 @@ static void CG_LightningBolt( centity_t *cent, vec3_t origin ) {
 		vec3_t	angles;
 		vec3_t	dir;
 
-		VectorSubtract( beam.oldorigin, beam.origin, dir );
+		vec_sub(3, beam.oldorigin, beam.origin, dir );
 		VectorNormalize( dir );
 
 		memset( &beam, 0, sizeof( beam ) );
@@ -2063,10 +2063,10 @@ void CG_ShotgunFire( entityState_t *es ) {
 	vec3_t	v;
 	int		contents;
 
-	VectorSubtract( es->origin2, es->pos.trBase, v );
+	vec_sub(3, es->origin2, es->pos.trBase, v );
 	VectorNormalize( v );
 	VectorScale( v, 32, v );
-	VectorAdd( es->pos.trBase, v, v );
+	vec_add(3,  es->pos.trBase, v, v );
 	if ( cgs.glconfig.hardwareType != GLHW_RAGEPRO ) {
 		// ragepro can't alpha fade, so don't even bother with smoke
 		vec3_t			up;
@@ -2103,7 +2103,7 @@ void CG_Tracer( vec3_t source, vec3_t dest ) {
 	vec3_t		midpoint;
 
 	// tracer
-	VectorSubtract( dest, source, forward );
+	vec_sub(3, dest, source, forward );
 	len = VectorNormalize( forward );
 
 	// start at least a little ways from the muzzle

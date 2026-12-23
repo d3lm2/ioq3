@@ -51,7 +51,7 @@ void G_BounceMissile( gentity_t *ent, trace_t *trace ) {
 		}
 	}
 
-	VectorAdd( ent->r.currentOrigin, trace->plane.normal, ent->r.currentOrigin);
+	vec_add(3,  ent->r.currentOrigin, trace->plane.normal, ent->r.currentOrigin);
 	VectorCopy( ent->r.currentOrigin, ent->s.pos.trBase );
 	ent->s.pos.trTime = level.time;
 }
@@ -132,7 +132,7 @@ void ProximityMine_Trigger( gentity_t *trigger, gentity_t *other, trace_t *trace
 	}
 
 	// trigger is a cube, do a distance test now to act as if it's a sphere
-	VectorSubtract( trigger->s.pos.trBase, other->s.pos.trBase, v );
+	vec_sub(3, trigger->s.pos.trBase, other->s.pos.trBase, v );
 	if( VectorLength( v ) > trigger->parent->splashRadius ) {
 		return;
 	}
@@ -749,7 +749,7 @@ gentity_t *fire_nail( gentity_t *self, vec3_t start, vec3_t forward, vec3_t righ
 	VectorMA( start, 8192 * 16, forward, end);
 	VectorMA (end, r, right, end);
 	VectorMA (end, u, up, end);
-	VectorSubtract( end, start, dir );
+	vec_sub(3, end, start, dir );
 	VectorNormalize( dir );
 
 	scale = 555 + random() * 1800;

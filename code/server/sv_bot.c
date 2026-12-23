@@ -401,7 +401,7 @@ static void BotImport_DebugLineShow(int line, vec3_t start, vec3_t end, int colo
 	VectorCopy(end, points[3]);
 
 
-	VectorSubtract(end, start, dir);
+	vec_sub(3,end, start, dir);
 	VectorNormalize(dir);
 	dot = DotProduct(dir, up);
 	if (dot > 0.99 || dot < -0.99) VectorSet(cross, 1, 0, 0);

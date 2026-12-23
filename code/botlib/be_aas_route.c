@@ -476,7 +476,7 @@ unsigned short int AAS_AreaTravelTime(int areanum, vec3_t start, vec3_t end)
 	float dist;
 	vec3_t dir;
 
-	VectorSubtract(start, end, dir);
+	vec_sub(3,start, end, dir);
 	dist = VectorLength(dir);
 	//if crouch only area
 	if (AAS_AreaCrouch(areanum)) dist *= DISTANCEFACTOR_CROUCH;
@@ -2076,7 +2076,7 @@ float DistancePointToLine(vec3_t v1, vec3_t v2, vec3_t point)
 	vec3_t vec, p2;
 
 	AAS_ProjectPointOntoVector(point, v1, v2, p2);
-	VectorSubtract(point, p2, vec);
+	vec_sub(3,point, p2, vec);
 	return VectorLength(vec);
 } //end of the function DistancePointToLine
 //===========================================================================
@@ -2160,17 +2160,17 @@ int AAS_NearestHideArea(int srcnum, vec3_t origin, int areanum, int enemynum, ve
 					break;
 			if (j < 3)
 			{
-				VectorSubtract(enemyorigin, reach->end, v2);
+				vec_sub(3,enemyorigin, reach->end, v2);
 			} //end if
 			else
 			{
-				VectorSubtract(enemyorigin, p, v2);
+				vec_sub(3,enemyorigin, p, v2);
 			} //end else
 			dist2 = VectorLength(v2);
 			//never go through the enemy
 			if (dist2 < 40) continue;
 			//
-			VectorSubtract(enemyorigin, curupdate->start, v1);
+			vec_sub(3,enemyorigin, curupdate->start, v1);
 			dist1 = VectorLength(v1);
 			//
 			if (dist2 < dist1)

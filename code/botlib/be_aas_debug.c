@@ -581,7 +581,7 @@ void AAS_DrawArrow(vec3_t start, vec3_t end, int linecolor, int arrowcolor)
 	vec3_t dir, cross, p1, p2, up = {0, 0, 1};
 	float dot;
 
-	VectorSubtract(end, start, dir);
+	vec_sub(3,end, start, dir);
 	VectorNormalize(dir);
 	dot = DotProduct(dir, up);
 	if (dot > 0.99 || dot < -0.99) VectorSet(cross, 1, 0, 0);
@@ -617,7 +617,7 @@ void AAS_ShowReachability(aas_reachability_t *reach)
 	{
 		AAS_HorizontalVelocityForJump(aassettings.phys_jumpvel, reach->start, reach->end, &speed);
 		//
-		VectorSubtract(reach->end, reach->start, dir);
+		vec_sub(3,reach->end, reach->start, dir);
 		dir[2] = 0;
 		VectorNormalize(dir);
 		//set the velocity
@@ -642,7 +642,7 @@ void AAS_ShowReachability(aas_reachability_t *reach)
 		zvel = AAS_RocketJumpZVelocity(reach->start);
 		AAS_HorizontalVelocityForJump(zvel, reach->start, reach->end, &speed);
 		//
-		VectorSubtract(reach->end, reach->start, dir);
+		vec_sub(3,reach->end, reach->start, dir);
 		dir[2] = 0;
 		VectorNormalize(dir);
 		//get command movement
@@ -659,7 +659,7 @@ void AAS_ShowReachability(aas_reachability_t *reach)
 	{
 		VectorSet(cmdmove, 0, 0, 0);
 		//
-		VectorSubtract(reach->end, reach->start, dir);
+		vec_sub(3,reach->end, reach->start, dir);
 		dir[2] = 0;
 		VectorNormalize(dir);
 		//set the velocity

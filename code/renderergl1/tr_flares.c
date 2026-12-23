@@ -138,7 +138,7 @@ void RB_AddFlare( void *surface, int fogNum, vec3_t point, vec3_t color, vec3_t 
 
 	if(normal && (normal[0] || normal[1] || normal[2]))
 	{
-		VectorSubtract( backEnd.viewParms.or.origin, point, local );
+		vec_sub(3, backEnd.viewParms.or.origin, point, local );
 		VectorNormalizeFast(local);
 		d = DotProduct(local, normal);
 

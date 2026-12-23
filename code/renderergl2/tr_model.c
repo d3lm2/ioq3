@@ -631,12 +631,12 @@ static qboolean R_LoadMD3(model_t * mod, int lod, void *buffer, int bufferSize, 
 
 					R_CalcTexDirs(sdir, tdir, v0, v1, v2, t0, t1, t2);
 
-					VectorAdd(sdir, sdirs[index0], sdirs[index0]);
-					VectorAdd(sdir, sdirs[index1], sdirs[index1]);
-					VectorAdd(sdir, sdirs[index2], sdirs[index2]);
-					VectorAdd(tdir, tdirs[index0], tdirs[index0]);
-					VectorAdd(tdir, tdirs[index1], tdirs[index1]);
-					VectorAdd(tdir, tdirs[index2], tdirs[index2]);
+					vec_add(3, sdir, sdirs[index0], sdirs[index0]);
+					vec_add(3, sdir, sdirs[index1], sdirs[index1]);
+					vec_add(3, sdir, sdirs[index2], sdirs[index2]);
+					vec_add(3, tdir, tdirs[index0], tdirs[index0]);
+					vec_add(3, tdir, tdirs[index1], tdirs[index1]);
+					vec_add(3, tdir, tdirs[index2], tdirs[index2]);
 				}
 			}
 

@@ -163,7 +163,7 @@ void AimAtTarget( gentity_t *self ) {
 	float		height, gravity, time, forward;
 	float		dist;
 
-	VectorAdd( self->r.absmin, self->r.absmax, origin );
+	vec_add(3,  self->r.absmin, self->r.absmax, origin );
 	VectorScale ( origin, 0.5, origin );
 
 	ent = G_PickTarget( self->target );
@@ -181,7 +181,7 @@ void AimAtTarget( gentity_t *self ) {
 	}
 
 	// set s.origin2 to the push velocity
-	VectorSubtract ( ent->s.origin, origin, self->s.origin2 );
+	vec_sub(3, ent->s.origin, origin, self->s.origin2 );
 	self->s.origin2[2] = 0;
 	dist = VectorNormalize( self->s.origin2);
 

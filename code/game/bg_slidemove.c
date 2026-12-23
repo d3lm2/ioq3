@@ -129,7 +129,7 @@ qboolean	PM_SlideMove( qboolean gravity ) {
 		//
 		for ( i = 0 ; i < numplanes ; i++ ) {
 			if ( DotProduct( trace.plane.normal, planes[i] ) > 0.99 ) {
-				VectorAdd( trace.plane.normal, pm->ps->velocity, pm->ps->velocity );
+				vec_add(3,  trace.plane.normal, pm->ps->velocity, pm->ps->velocity );
 				break;
 			}
 		}

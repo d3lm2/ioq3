@@ -192,8 +192,8 @@ void RB_ShadowTessEnd( void ) {
 		v2 = tess.xyz[ i2 ];
 		v3 = tess.xyz[ i3 ];
 
-		VectorSubtract( v2, v1, d1 );
-		VectorSubtract( v3, v1, d2 );
+		vec_sub(3, v2, v1, d1 );
+		vec_sub(3, v3, v1, d2 );
 		CrossProduct( d1, d2, normal );
 
 		d = DotProduct( normal, lightDir );

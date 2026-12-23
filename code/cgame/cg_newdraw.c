@@ -539,7 +539,7 @@ static void CG_DrawSelectedPlayerHead( rectDef_t *rect, qboolean draw2D, qboolea
   		origin[0] = len / 0.268;	// len / tan( fov/2 )
 
   		// allow per-model tweaking
-  		VectorAdd( origin, ci->headOffset, origin );
+  		vec_add(3,  origin, ci->headOffset, origin );
 
     	angles[PITCH] = 0;
     	angles[YAW] = 180;

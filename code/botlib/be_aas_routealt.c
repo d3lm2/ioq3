@@ -168,7 +168,7 @@ int AAS_AlternativeRouteGoals(vec3_t start, int startareanum, vec3_t goal, int g
 		VectorClear(mid);
 		for (j = 0; j < numclusterareas; j++)
 		{
-			VectorAdd(mid, aasworld.areas[clusterareas[j]].center, mid);
+			vec_add(3, mid, aasworld.areas[clusterareas[j]].center, mid);
 		} //end for
 		VectorScale(mid, 1.0 / numclusterareas, mid);
 		//get the area closest to the center of the cluster
@@ -176,7 +176,7 @@ int AAS_AlternativeRouteGoals(vec3_t start, int startareanum, vec3_t goal, int g
 		bestareanum = 0;
 		for (j = 0; j < numclusterareas; j++)
 		{
-			VectorSubtract(mid, aasworld.areas[clusterareas[j]].center, dir);
+			vec_sub(3,mid, aasworld.areas[clusterareas[j]].center, dir);
 			dist = VectorLength(dir);
 			if (dist < bestdist)
 			{

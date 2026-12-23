@@ -44,7 +44,7 @@ void CG_BubbleTrail( vec3_t start, vec3_t end, float spacing ) {
 	}
 
 	VectorCopy (start, move);
-	VectorSubtract (end, start, vec);
+	vec_sub(3,end, start, vec);
 	len = VectorNormalize (vec);
 
 	// advance a random amount first
@@ -85,7 +85,7 @@ void CG_BubbleTrail( vec3_t start, vec3_t end, float spacing ) {
 		le->pos.trDelta[1] = crandom()*5;
 		le->pos.trDelta[2] = crandom()*5 + 6;
 
-		VectorAdd (move, vec, move);
+		vec_add(3, move, vec, move);
 	}
 }
 
@@ -452,7 +452,7 @@ localEntity_t *CG_MakeExplosion( vec3_t origin, vec3_t dir,
 		// randomly rotate sprite orientation
 		ex->refEntity.rotation = rand() % 360;
 		VectorScale( dir, 16, tmpVec );
-		VectorAdd( tmpVec, origin, newOrigin );
+		vec_add(3,  tmpVec, origin, newOrigin );
 	} else {
 		ex->leType = LE_EXPLOSION;
 		VectorCopy( origin, newOrigin );

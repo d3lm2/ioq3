@@ -593,8 +593,8 @@ qboolean AAS_NonConvexEdges(aas_edge_t *edge1, aas_edge_t *edge2, int side1, int
 	aas_plane_t *plane;
 
 	plane = &aasworld.planes[planenum];
-	VectorSubtract(aasworld.vertexes[edge1->v[1]], aasworld.vertexes[edge1->v[0]], edgevec1);
-	VectorSubtract(aasworld.vertexes[edge2->v[1]], aasworld.vertexes[edge2->v[0]], edgevec2);
+	vec_sub(3,aasworld.vertexes[edge1->v[1]], aasworld.vertexes[edge1->v[0]], edgevec1);
+	vec_sub(3,aasworld.vertexes[edge2->v[1]], aasworld.vertexes[edge2->v[0]], edgevec2);
 	if (side1) VectorInverse(edgevec1);
 	if (side2) VectorInverse(edgevec2);
 	//
@@ -1285,11 +1285,11 @@ void AAS_AddTeleporterPortals(void)
 			//
 			AAS_PresenceTypeBoundingBox(PRESENCE_CROUCH, bbmins, bbmaxs);
 			//
-			VectorAdd(origin, mins, mins);
-			VectorAdd(origin, maxs, maxs);
+			vec_add(3, origin, mins, mins);
+			vec_add(3, origin, maxs, maxs);
 			//add bounding box size
-			VectorSubtract(mins, bbmaxs, mins);
-			VectorSubtract(maxs, bbmins, maxs);
+			vec_sub(3,mins, bbmaxs, mins);
+			vec_sub(3,maxs, bbmins, maxs);
 			//link an invalid (-1) entity
 			areas = AAS_AASLinkEntity(mins, maxs, -1);
 			//

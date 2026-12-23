@@ -532,8 +532,8 @@ void G_KillBox (gentity_t *ent) {
 	gentity_t	*hit;
 	vec3_t		mins, maxs;
 
-	VectorAdd( ent->client->ps.origin, ent->r.mins, mins );
-	VectorAdd( ent->client->ps.origin, ent->r.maxs, maxs );
+	vec_add(3,  ent->client->ps.origin, ent->r.mins, mins );
+	vec_add(3,  ent->client->ps.origin, ent->r.maxs, maxs );
 	num = trap_EntitiesInBox( mins, maxs, touch, MAX_GENTITIES );
 
 	for (i=0 ; i<num ; i++) {
@@ -653,7 +653,7 @@ int DebugLine(vec3_t start, vec3_t end, int color) {
 	VectorCopy(end, points[3]);
 
 
-	VectorSubtract(end, start, dir);
+	vec_sub(3,end, start, dir);
 	VectorNormalize(dir);
 	dot = DotProduct(dir, up);
 	if (dot > 0.99 || dot < -0.99) VectorSet(cross, 1, 0, 0);

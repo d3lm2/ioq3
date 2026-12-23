@@ -107,7 +107,7 @@ void CG_SetEntitySoundPosition( centity_t *cent ) {
 		float	*v;
 
 		v = cgs.inlineModelMidpoints[ cent->currentState.modelindex ];
-		VectorAdd( cent->lerpOrigin, v, origin );
+		vec_add(3,  cent->lerpOrigin, v, origin );
 		trap_S_UpdateEntityPosition( cent->currentState.number, origin );
 	} else {
 		trap_S_UpdateEntityPosition( cent->currentState.number, cent->lerpOrigin );
@@ -651,7 +651,7 @@ static void CG_Portal( centity_t *cent ) {
 
 	// negating this tends to get the directions like they want
 	// we really should have a camera roll value
-	VectorSubtract( vec3_origin, ent.axis[1], ent.axis[1] );
+	vec_sub(3, vec3_origin, ent.axis[1], ent.axis[1] );
 
 	CrossProduct( ent.axis[0], ent.axis[1], ent.axis[2] );
 	ent.reType = RT_PORTALSURFACE;
@@ -735,20 +735,20 @@ void CG_AdjustPositionForMover(const vec3_t in, int moverNum, int fromTime, int 
 	BG_EvaluateTrajectory( &cent->currentState.pos, toTime, origin );
 	BG_EvaluateTrajectory( &cent->currentState.apos, toTime, angles );
 
-	VectorSubtract( origin, oldOrigin, deltaOrigin );
-	VectorSubtract( angles, oldAngles, deltaAngles );
+	vec_sub(3, origin, oldOrigin, deltaOrigin );
+	vec_sub(3, angles, oldAngles, deltaAngles );
 
 	// origin change when on a rotating object
 	CG_CreateRotationMatrix( deltaAngles, transpose );
 	CG_TransposeMatrix( transpose, matrix );
-	VectorSubtract( in, oldOrigin, org );
+	vec_sub(3, in, oldOrigin, org );
 	VectorCopy( org, org2 );
 	CG_RotatePoint( org2, matrix );
-	VectorSubtract( org2, org, move2 );
-	VectorAdd( deltaOrigin, move2, deltaOrigin );
+	vec_sub(3, org2, org, move2 );
+	vec_add(3,  deltaOrigin, move2, deltaOrigin );
 
-	VectorAdd( in, deltaOrigin, out );
-	VectorAdd( angles_in, deltaAngles, angles_out );
+	vec_add(3,  in, deltaOrigin, out );
+	vec_add(3,  angles_in, deltaAngles, angles_out );
 }
 
 

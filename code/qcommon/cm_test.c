@@ -286,7 +286,7 @@ int	CM_TransformedPointContents( const vec3_t p, clipHandle_t model, const vec3_
 	vec3_t		forward, right, up;
 
 	// subtract origin offset
-	VectorSubtract (p, origin, p_l);
+	vec_sub(3,p, origin, p_l);
 
 	// rotate start and end into the models frame of reference
 	if ( model != BOX_MODEL_HANDLE && 

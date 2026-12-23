@@ -736,7 +736,7 @@ static void ComputeFogValues(vec4_t fogDistanceVector, vec4_t fogDepthVector, fl
 
 	fog = tr.world->fogs + tess.fogNum;
 
-	VectorSubtract( backEnd.or.origin, backEnd.viewParms.or.origin, local );
+	vec_sub(3, backEnd.or.origin, backEnd.viewParms.or.origin, local );
 	fogDistanceVector[0] = -backEnd.or.modelMatrix[2];
 	fogDistanceVector[1] = -backEnd.or.modelMatrix[6];
 	fogDistanceVector[2] = -backEnd.or.modelMatrix[10];
@@ -1537,7 +1537,7 @@ static void RB_IterateStagesGeneric( shaderCommands_t *input )
 			if (cubemap->image)
 				GL_BindToTMU( cubemap->image, TB_CUBEMAP);
 
-			VectorSubtract(cubemap->origin, backEnd.viewParms.or.origin, vec);
+			vec_sub(3,cubemap->origin, backEnd.viewParms.or.origin, vec);
 			vec[3] = 1.0f;
 
 			VectorScale4(vec, 1.0f / cubemap->parallaxRadius, vec);

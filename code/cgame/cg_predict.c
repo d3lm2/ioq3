@@ -545,7 +545,7 @@ void CG_PredictPlayerState( void ) {
 						CG_Printf("prediction error\n");
 					}
 				}
-				VectorSubtract( oldPlayerState.origin, adjusted, delta );
+				vec_sub(3, oldPlayerState.origin, adjusted, delta );
 				len = VectorLength( delta );
 				if ( len > 0.1 ) {
 					if ( cg_showmiss.integer ) {
@@ -567,7 +567,7 @@ void CG_PredictPlayerState( void ) {
 					} else {
 						VectorClear( cg.predictedError );
 					}
-					VectorAdd( delta, cg.predictedError, cg.predictedError );
+					vec_add(3,  delta, cg.predictedError, cg.predictedError );
 					cg.predictedErrorTime = cg.oldTime;
 				}
 			}
