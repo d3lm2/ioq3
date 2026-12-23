@@ -721,10 +721,10 @@ void RE_StretchRaw (int x, int y, int w, int h, int cols, int rows, const byte *
 	Vector4Set(quadVerts[2], x + w, y + h, 0.0f, 1.0f);
 	Vector4Set(quadVerts[3], x,     y + h, 0.0f, 1.0f);
 
-	Vector2Set(texCoords[0], 0.5f / cols,          0.5f / rows);
-	Vector2Set(texCoords[1], (cols - 0.5f) / cols, 0.5f / rows);
-	Vector2Set(texCoords[2], (cols - 0.5f) / cols, (rows - 0.5f) / rows);
-	Vector2Set(texCoords[3], 0.5f / cols,          (rows - 0.5f) / rows);
+	Vector2Set(texCoords[0], ((0.0f + 0.5f) / cols), ((0.0f + 0.5f) / rows));
+	Vector2Set(texCoords[1], ((cols - 0.5f) / cols), ((0.0f + 0.5f) / rows));
+	Vector2Set(texCoords[2], ((cols - 0.5f) / cols), ((rows - 0.5f) / rows));
+	Vector2Set(texCoords[3], ((0.0f + 0.5f) / cols), ((rows - 0.5f) / rows));
 
 	GLSL_BindProgram(&tr.textureColorShader);
 	

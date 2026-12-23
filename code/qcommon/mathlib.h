@@ -137,26 +137,37 @@ for(size_t _i = 0; _i < n; _i++) \
 	(out)[_i] = (s); \
 } while(0)
 
+/* unary operators */
 #define vec_ne(n,out)         vec_set1(n,0,out)
 #define vec_id(n,out)         vec_set1(n,1,out)
 #define vec_neg(n,a,b)        vec_uop(n,-,a,b)
-#define vec_add(n,a,b,c)      vec_bop(n,+,a,b,c)
-#define vec_sub(n,a,b,c)      vec_bop(n,-,a,b,c)
-
 #define VectorClear(a)        vec_ne(3,a)
 #define VectorClear4(a)       vec_ne(4,a)
+
+#define Vector2Set(v,x,y)      ((v)[0] = x,(v)[1] = y)
+#define VectorSet(v,x,y,z)     ((v)[0] = x,(v)[1] = y,(v)[2] = z)
+#define Vector4Set(v,x,y,z,w)  ((v)[0] = x,(v)[1] = y,(v)[2] = z,(v)[3] = w)
+
+/* binary arithmetic operators */
+#define vec_add(n,a,b,c)      vec_bop(n,+,a,b,c)
+#define vec_sub(n,a,b,c)      vec_bop(n,-,a,b,c)
+#define vec_mul(n,a,b,c)      vec_bop(n,*,a,b,c)
+#define vec_div(n,a,b,c)      vec_bop(n,/,a,b,c)
+#define vec_scale(n,v,s,o)    vec_bops(n,*,v,s,o)
+
+#define VectorAdd(a,b,c)      vec_add(3,a,b,c)
+#define VectorSub(a,b,c)      vec_sub(3,a,b,c)
+#define VectorMul(a,b,c)      vec_mul(3,a,b,c)
+#define VectorDiv(a,b,c)      vec_div(3,a,b,c)
+#define	Vector2Scale(v,s,o)   vec_scale(2,v,s,o)
+#define	VectorScale(v,s,o)    vec_scale(3,v,s,o)
+#define	Vector4Scale(v,s,o)   vec_scale(4,v,s,o)
+
 #define DotProduct(x,y)       vec_dot(3,x,y)
 #define DotProduct4(x,y)      vec_dot(4,x,y)
-#define VectorMul(a,b,c)      vec_bop(3,*,a,b,c)
-#define VectorDiv(a,b,c)      vec_bop(3,/,a,b,c)
-#define	Vector2Scale(v,s,o)    vec_bops(2,*,v,s,o)
-#define	VectorScale(v,s,o)    vec_bops(3,*,v,s,o)
-#define	Vector4Scale(v,s,o)   vec_bops(4,*,v,s,o)
 
 #define	VectorMA(v, s, b, o)	  ((o)[0]=(v)[0]+(b)[0]*(s),(o)[1]=(v)[1]+(b)[1]*(s),(o)[2]=(v)[2]+(b)[2]*(s))
-#define Vector2Set(v, x, y)	  ((v)[0]=(x), (v)[1]=(y))
-#define VectorSet(v, x, y, z)	  ((v)[0]=(x), (v)[1]=(y), (v)[2]=(z))
-#define Vector4Set(v, x, y, z, w) ((v)[0]=(x), (v)[1]=(y), (v)[2]=(z), (v)[3]=(w))
+
 
 #define Vector2Copy(a,b)	(*(vec2struct_t *)(b)=*(vec2struct_t *)(a))
 #define VectorCopy(a,b)		(*(vec3struct_t *)(b)=*(vec3struct_t *)(a))
