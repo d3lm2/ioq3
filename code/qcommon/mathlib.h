@@ -4,13 +4,17 @@
 #include <stddef.h>
 #include <stdbool.h>
 
+/* floating-point types */
 typedef float vec_t;
 typedef vec_t vec2_t[2];
 typedef vec_t vec3_t[3];
 typedef vec_t vec4_t[4];
 typedef vec_t vec5_t[5];
-
 typedef vec_t quat_t[4];
+
+typedef vec2_t mat2_t[2];
+typedef vec3_t mat3_t[3];
+typedef vec4_t mat4_t[4];
 
 typedef struct {
 	vec_t	v[2];
@@ -25,19 +29,27 @@ typedef struct {
 	vec_t	v[5];
 } vec5struct_t;
 
-typedef vec2_t mat2_t[2];
-typedef vec3_t mat3_t[3];
-typedef vec4_t mat4_t[4];
+/* integer types */
+typedef int ivec_t;
+typedef ivec_t ivec2_t[2];
+typedef ivec_t ivec3_t[3];
+typedef ivec_t ivec4_t[4];
 
-typedef int ivec2_t[2];
-typedef int ivec3_t[3];
-typedef int ivec4_t[4];
+typedef	ivec_t	fixed4_t;
+typedef	ivec_t	fixed8_t;
+typedef	ivec_t	fixed16_t;
 
-typedef	int	fixed4_t;
-typedef	int	fixed8_t;
-typedef	int	fixed16_t;
 
-#define DotProduct(x,y)			((x)[0]*(y)[0]+(x)[1]*(y)[1]+(x)[2]*(y)[2])
+static ID_INLINE vec_t vec_dot(size_t n, const vec_t a[n], const vec_t b[n])
+{
+	vec_t dst = 0.0f;
+	#pragma omp simd reduction(+:dst)
+	for(size_t i = 0; i < n; i++)
+		dst += a[i] * b[i];
+	return dst;
+}
+
+#define DotProduct(x,y) vec_dot(3,x,y)
 #define VectorSubtract(a,b,c)	((c)[0]=(a)[0]-(b)[0],(c)[1]=(a)[1]-(b)[1],(c)[2]=(a)[2]-(b)[2])
 #define VectorAdd(a,b,c)		((c)[0]=(a)[0]+(b)[0],(c)[1]=(a)[1]+(b)[1],(c)[2]=(a)[2]+(b)[2])
 #define	VectorScale(v, s, o)	((o)[0]=(v)[0]*(s),(o)[1]=(v)[1]*(s),(o)[2]=(v)[2]*(s))
@@ -81,7 +93,6 @@ for(size_t R = 0; R < n; R++) \
 	for(size_t C = 0; C < n; C++) \
 		((vec##n##_t *)out)[R][C] = ((vec##n##_t *)in)[C][R]; \
 } while(0)
-
 
 #define mat_mul(n,in1,in2,out) \
 do { \
