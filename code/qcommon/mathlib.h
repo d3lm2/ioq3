@@ -78,31 +78,15 @@ static ID_INLINE int64_t ivec_dot(size_t n, const ivec_t a[n], const ivec_t b[n]
 	return dst;
 }
 
-static ID_INLINE int VectorCompare(const vec3_t v1, const vec3_t v2)
+static ID_INLINE int vec_cmp(size_t n, const vec_t v1[n], const vec_t v2[n])
 {
-	if(v1[0] != v2[0] || v1[1] != v2[1] || v1[2] != v2[2])
-	{
-		return 0;
-	}
-	return 1;
-}
-static ID_INLINE int VectorCompare4(const vec4_t v1, const vec4_t v2)
-{
-	if(v1[0] != v2[0] || v1[1] != v2[1] || v1[2] != v2[2] || v1[3] != v2[3])
-	{
-		return 0;
-	}
-	return 1;
+	while(n-- && v1[n] == v2[n]);
+	return n == 0;
 }
 
-static ID_INLINE int VectorCompare5(const vec5_t v1, const vec5_t v2)
-{
-	if(v1[0] != v2[0] || v1[1] != v2[1] || v1[2] != v2[2] || v1[3] != v2[3] || v1[4] != v2[4])
-	{
-		return 0;
-	}
-	return 1;
-}
+#define VectorCompare(v1,v2) vec_cmp(3,v1,v2)
+#define VectorCompare4(v1,v2) vec_cmp(4,v1,v2)
+#define VectorCompare5(v1,v2) vec_cmp(5,v1,v2)
 
 #define vec_bop(n,op,a,b,out) \
 do { \
